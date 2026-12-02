@@ -9,7 +9,7 @@ const SITE = (CAU_HINH.site_url || '').replace(/\/$/, '');      // ví dụ http
 const CHO_INDEX = !!CAU_HINH.cho_google_index;                 // false = thêm noindex
 const BASE_404 = (CAU_HINH.base_path || '/').replace(/\/?$/, '/'); // GitHub Pages dạng tên-repo thì đặt "/ten-repo/"
 const RA = path.join(__dirname, 'docs');
-const TEN = 'Dũng Ads Strategy';
+const TEN = 'Dũng Digital';
 
 /* ---------- Tiêu đề và mô tả của từng trang (sửa ở đây) ---------- */
 // Slug lấy từ src/index.html (SLUG_MUC, SLUG_DA) để chỉ phải sửa một chỗ
@@ -20,30 +20,30 @@ const DU_AN = layHang('SLUG_DA');
 
 const META = {
   vi: {
-    '': ['Dũng Ads Strategy · Performance marketing tại TP.HCM', 'Dũng giúp doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách, bằng cách đối chiếu số quảng cáo với lượt đăng ký, lịch hẹn, đơn đặt phòng.'],
-    toi: ['Giới thiệu · Dũng Ads Strategy', 'Đào Mạnh Dũng làm performance marketing tại Silverland Hospitality và nhận dự án freelance.'],
-    'dich-vu': ['Gói dịch vụ và bảng giá · Dũng Ads Strategy', 'Meta Ads từ 2,5 triệu, Google Ads từ 1,8 triệu mỗi tháng. SEO và GEO, chăm sóc fanpage và website từ 5 triệu. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
-    'du-an': ['Dự án · Dũng Ads Strategy', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: việc đã làm và kết quả đo được.'],
-    'cach-lam': ['Cách làm việc · Dũng Ads Strategy', '4 bước: chẩn đoán trong 3 ngày, sửa tracking, test mỗi tuần, báo cáo bằng số đã đối chiếu.'],
-    'lien-he': ['Liên hệ · Dũng Ads Strategy', 'Gửi thương hiệu và kênh đang chạy, Dũng trả lời trong 24 giờ kèm nhận xét miễn phí.'],
-    human: ['Human · K-Beauty Expo 2026 · Dũng Ads Strategy', '284.170 người tiếp cận trong 3 ngày hội chợ, với 4,9 triệu đồng chi phí quảng cáo.'],
-    kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Ads Strategy', 'Đợt 1, cùng 25,56 triệu đồng: Meta ghi nhận 128 lượt đăng ký, danh sách đối chiếu có 471. Tổng 1.274 lượt đăng ký từ quảng cáo qua 4 đợt.'],
-    kla: ['KLA Center · Phòng khám thẩm mỹ · Dũng Ads Strategy', 'Tháng 9/2026, Pico + Meso có 110 tin nhắn và 350.000 đ doanh thu, HIFU 5D có 23 tin nhắn và 15 triệu đồng. Doanh thu 84,93 triệu đồng từ 56 lượt khách, tháng 8 đến 10/2026.'],
-    cora: ['CORA · Phòng khám thẩm mỹ · Dũng Ads Strategy', '51 tin nhắn, gần như không có khách đến khám. Thông điệp được đổi thế nào, và kế hoạch 30 ngày đề xuất cho cắt mí.'],
-    silverland: ['Silverland Hotels · Dũng Ads Strategy', 'Phát hiện Google Ads tính một lượt đặt phòng hai lần, đối chiếu theo từng mã đặt phòng. Doanh thu web 3 khách sạn tháng 1 đến 10/2026 tăng 35,1% so với cùng kỳ, kết quả của cả đội.']
+    '': ['Đào Mạnh Dũng · Digital & Performance Marketing tại TP.HCM', 'Dũng giúp doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách, bằng cách đối chiếu số quảng cáo với lượt đăng ký, lịch hẹn, đơn đặt phòng.'],
+    toi: ['Giới thiệu · Dũng Digital', 'Đào Mạnh Dũng làm Digital & Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking và dữ liệu. Hiện làm tại Silverland Hospitality và nhận dự án freelance.'],
+    'dich-vu': ['Gói dịch vụ và bảng giá · Dũng Digital', 'Meta Ads từ 2,5 triệu, Google Ads từ 1,8 triệu mỗi tháng. SEO và GEO, chăm sóc fanpage và website từ 5 triệu. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
+    'du-an': ['Dự án · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: việc đã làm và kết quả đo được.'],
+    'cach-lam': ['Cách làm việc · Dũng Digital', '4 bước: chẩn đoán trong 3 ngày, sửa tracking, test mỗi tuần, báo cáo bằng số đã đối chiếu.'],
+    'lien-he': ['Liên hệ · Dũng Digital', 'Gửi thương hiệu và kênh đang chạy, Dũng trả lời trong 24 giờ kèm nhận xét miễn phí.'],
+    human: ['Human · K-Beauty Expo 2026 · Dũng Digital', '284.170 người tiếp cận trong 3 ngày hội chợ, với 4,9 triệu đồng chi phí quảng cáo.'],
+    kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Digital', 'Đợt 1, cùng 25,56 triệu đồng: Meta ghi nhận 128 lượt đăng ký, danh sách đối chiếu có 471. Tổng 1.274 lượt đăng ký từ quảng cáo qua 4 đợt.'],
+    kla: ['KLA Center · Phòng khám thẩm mỹ · Dũng Digital', 'Tháng 9/2026, Pico + Meso có 110 tin nhắn và 350.000 đ doanh thu, HIFU 5D có 23 tin nhắn và 15 triệu đồng. Doanh thu 84,93 triệu đồng từ 56 lượt khách, tháng 8 đến 10/2026.'],
+    cora: ['CORA · Phòng khám thẩm mỹ · Dũng Digital', '51 tin nhắn, gần như không có khách đến khám. Thông điệp được đổi thế nào, và kế hoạch 30 ngày đề xuất cho cắt mí.'],
+    silverland: ['Silverland Hotels · Dũng Digital', 'Phát hiện Google Ads tính một lượt đặt phòng hai lần, đối chiếu theo từng mã đặt phòng. Doanh thu web 3 khách sạn tháng 1 đến 10/2026 tăng 35,1% so với cùng kỳ.']
   },
   en: {
-    '': ['Dũng Ads Strategy · Performance marketing in HCMC', 'Dũng helps service businesses see which ads lead to bookings and sales, by matching ad numbers against real sign-ups, appointments and bookings.'],
-    toi: ['About · Dũng Ads Strategy', 'Đào Mạnh Dũng works in performance marketing at Silverland Hospitality and takes on freelance projects.'],
-    'dich-vu': ['Service plans and pricing · Dũng Ads Strategy', 'Meta Ads from VND 2.5M, Google Ads from VND 1.8M a month. SEO and GEO, page and site care from VND 5M. Data analysis and dashboards, sales websites and brand content as projects.'],
-    'du-an': ['Projects · Dũng Ads Strategy', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: the work and the measured results.'],
-    'cach-lam': ['Process · Dũng Ads Strategy', '4 steps: a 3-day diagnosis, tracking fixes, weekly tests, and reports with reconciled numbers.'],
-    'lien-he': ['Contact · Dũng Ads Strategy', 'Send your brand and the channels you run. Dũng replies within 24 hours with free first feedback.'],
-    human: ['Human · K-Beauty Expo 2026 · Dũng Ads Strategy', '284,170 people reached over a 3-day trade show, on VND 4.9 million in ad spend.'],
-    kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Ads Strategy', 'Flight 1, same VND 25.56M: Meta recorded 128 sign-ups, the matched list had 471. 1,274 sign-ups from ads across 4 flights.'],
-    kla: ['KLA Center · Aesthetic clinic · Dũng Ads Strategy', 'Sep 2026: Pico + Meso drew 110 messages and VND 350,000, HIFU 5D drew 23 messages and VND 15M. VND 84.93M from 56 clinic visits, Aug to Oct 2026.'],
-    cora: ['CORA · Aesthetic clinic · Dũng Ads Strategy', '51 messages, almost no clinic visits. How the message changed, and the proposed 30-day plan for eyelid surgery.'],
-    silverland: ['Silverland Hotels · Dũng Ads Strategy', 'Found Google Ads counting each booking twice and matched results by booking number. Web booking revenue at the 3 hotels up 35.1% in Jan to Oct 2026, a team result.']
+    '': ['Đào Mạnh Dũng · Digital & Performance Marketing in HCMC', 'Dũng helps service businesses see which ads lead to bookings and sales, by matching ad numbers against real sign-ups, appointments and bookings.'],
+    toi: ['About · Dũng Digital', 'Đào Mạnh Dũng works in digital and performance marketing: Meta and Google Ads, SEO, GEO, tracking and data. Currently at Silverland Hospitality, with freelance projects on the side.'],
+    'dich-vu': ['Service plans and pricing · Dũng Digital', 'Meta Ads from VND 2.5M, Google Ads from VND 1.8M a month. SEO and GEO, page and site care from VND 5M. Data analysis and dashboards, sales websites and brand content as projects.'],
+    'du-an': ['Projects · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: the work and the measured results.'],
+    'cach-lam': ['Process · Dũng Digital', '4 steps: a 3-day diagnosis, tracking fixes, weekly tests, and reports with reconciled numbers.'],
+    'lien-he': ['Contact · Dũng Digital', 'Send your brand and the channels you run. Dũng replies within 24 hours with free first feedback.'],
+    human: ['Human · K-Beauty Expo 2026 · Dũng Digital', '284,170 people reached over a 3-day trade show, on VND 4.9 million in ad spend.'],
+    kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Digital', 'Flight 1, same VND 25.56M: Meta recorded 128 sign-ups, the matched list had 471. 1,274 sign-ups from ads across 4 flights.'],
+    kla: ['KLA Center · Aesthetic clinic · Dũng Digital', 'Sep 2026: Pico + Meso drew 110 messages and VND 350,000, HIFU 5D drew 23 messages and VND 15M. VND 84.93M from 56 clinic visits, Aug to Oct 2026.'],
+    cora: ['CORA · Aesthetic clinic · Dũng Digital', '51 messages, almost no clinic visits. How the message changed, and the proposed 30-day plan for eyelid surgery.'],
+    silverland: ['Silverland Hotels · Dũng Digital', 'Found Google Ads counting each booking twice and matched results by booking number. Web booking revenue at the 3 hotels up 35.1% in Jan to Oct 2026.']
   }
 };
 
@@ -83,7 +83,7 @@ function metaCho(t, root) {
     `<link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">`,
     `<link rel="icon" href="${root}assets/favicon-32.png" sizes="32x32" type="image/png">`,
     `<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">`,
-    SITE ? `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Dũng Ads Strategy', url: SITE + '/', image: `${SITE}/assets/og/${t.lang}-home.png`, email: 'dungdm.mkt@outlook.com', telephone: '+84961618862', areaServed: t.lang === 'vi' ? 'TP.HCM, Việt Nam' : 'Ho Chi Minh City, Vietnam', founder: {'@type': 'Person', name: 'Đào Mạnh Dũng', jobTitle: 'Performance Marketer', sameAs: ['https://www.linkedin.com/in/manhdungdigital/', 'https://www.facebook.com/michael.jung03']}, sameAs: ['https://www.linkedin.com/in/manhdungdigital/'], knowsLanguage: ['vi', 'en']})}</script>` : ''
+    SITE ? `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Dũng Digital', url: SITE + '/', image: `${SITE}/assets/og/${t.lang}-home.png`, email: 'dungdm.mkt@outlook.com', telephone: '+84961618862', areaServed: t.lang === 'vi' ? 'TP.HCM, Việt Nam' : 'Ho Chi Minh City, Vietnam', founder: {'@type': 'Person', name: 'Đào Mạnh Dũng', jobTitle: 'Digital & Performance Marketer', knowsAbout: ['Performance marketing', 'Meta Ads', 'Google Ads', 'SEO', 'GEO', 'Marketing analytics'], sameAs: ['https://www.linkedin.com/in/manhdungdigital/', 'https://www.facebook.com/michael.jung03']}, sameAs: ['https://www.linkedin.com/in/manhdungdigital/'], knowsLanguage: ['vi', 'en']})}</script>` : ''
   ].filter(Boolean);
   return dong.join('\n');
 }
