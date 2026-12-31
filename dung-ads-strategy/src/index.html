@@ -172,7 +172,29 @@ body[data-xem] .da{padding-top:clamp(80px,12vw,150px)}
 .lt.da-hien .lt-thanh,.lt.da-hien .lt-cham{transform:none}
 .lt.da-hien .lt-truc em,.lt.da-hien .lt-noi{opacity:1}
 @media (prefers-reduced-motion:reduce){.lt-thanh,.lt-cham{transform:none;transition:none}.lt-truc em,.lt-noi{opacity:1;transition:none}}
-@media (max-width:820px){.lt-dau,.lt li{grid-template-columns:1fr;gap:14px}.lt-dau>span{display:none}.lt-truc{margin-left:54px}.lt-dau .lt-tuan{margin-left:54px}.lt-tuan span{font-size:9.5px;padding-left:4px}.lt-truc{height:78px}.lt-thanh{top:12px}.lt-truc em,.lt-truc em.cuoi{top:auto;bottom:4px;transform:none;left:calc(var(--a) * var(--c))}.lt-truc em.trong{left:calc(var(--a) * var(--c));color:var(--muc)}.lt-cham{top:28px}.lt-noi{top:28px}}
+.lt li{row-gap:16px}
+.lt-tg{display:none}
+/* bạn đưa, bạn nhận: máy rộng chia theo hai cột của lịch, nhãn viền và nhãn đặc để phân biệt */
+.lt-doi{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:12px clamp(20px,4vw,64px);align-items:start;margin:0}
+.lt-doi div:first-child{padding-left:54px}
+.lt-doi dt{display:inline-block;margin:0 0 8px;padding:5px 10px;border:1.5px solid var(--muc);border-radius:999px;font:600 11px/1 var(--f-so);letter-spacing:.08em;text-transform:uppercase}
+.lt-doi div+div dt{border-color:var(--nhan);background:var(--nhan);color:var(--tren-nhan)}
+.lt-doi dd{margin:0;font-size:16px;line-height:1.5}
+.lt-cuoi{margin-top:clamp(36px,5vw,56px)}
+@media (max-width:480px){.lt-cuoi .dac{width:100%;justify-content:center;text-align:center;line-height:1.4;padding-block:14px}}
+/* điện thoại và tablet: bỏ lịch ngang, 4 bước nối bằng một đường dọc */
+@media (max-width:860px){
+  .lt-dau,.lt-truc{display:none}
+  .lt li{display:block;position:relative;padding:0 0 32px 48px;border:0}
+  .lt li:last-child{padding-bottom:0}
+  .lt li:not(:last-child)::before{content:"";position:absolute;left:15px;top:38px;bottom:6px;width:2px;background:rgba(14,17,22,.3)}
+  .lt-ten{display:block}
+  .lt-ten .so{position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;padding:0;border:2px solid var(--muc);border-radius:50%;background:var(--giay);color:var(--muc)}
+  .lt-tieu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:32px;margin-bottom:10px}
+  .lt-tg{display:inline-block;padding:5px 9px;border:1px solid var(--vien);border-radius:6px;font:500 12px/1 var(--f-so);white-space:nowrap}
+  .lt-doi{grid-template-columns:1fr;gap:14px;margin-top:16px}
+  .lt-doi div:first-child{padding-left:0}
+}
 /* dashboard theo ngành */
 .bc-tren{flex-wrap:wrap}
 .dn-phai{display:flex;align-items:center;gap:10px;margin-left:auto}
@@ -470,16 +492,16 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .pheu .tg-ten{font:500 12px var(--f-so);fill:var(--xam)}
 .pheu .tg-noi{stroke:var(--vien);stroke-dasharray:2 3}
 .pheu .tg.roi .tg-mat,.pheu .tg.roi .tg-than{transition:stroke .4s,fill .4s}
-.pheu[data-pha="1"] .tg.roi .tg-mat{stroke:#D9572B;fill:rgba(217,87,43,.12);animation:nhay 1s ease-in-out infinite}
-.pheu[data-pha="1"] .tg.roi .tg-than{stroke:#D9572B}
+.pheu[data-pha="0"] .tg.roi .tg-mat{stroke:#D9572B;fill:rgba(217,87,43,.12);animation:nhay 1s ease-in-out infinite}
+.pheu[data-pha="0"] .tg.roi .tg-than{stroke:#D9572B}
 .pheu:is([data-pha="2"],[data-pha="3"]) .tg.roi .tg-mat{stroke:var(--nhan);fill:rgba(46,75,255,.14)}
 .pheu:is([data-pha="2"],[data-pha="3"]) .tg.roi .tg-than{stroke:var(--nhan)}
 @keyframes nhay{50%{fill:rgba(217,87,43,.28)}}
 .pheu .the-roi{opacity:0;transition:opacity .4s}
 .pheu .the-roi rect{fill:#D9572B}.pheu .the-roi text{font:500 9.5px var(--f-so);fill:#fff;letter-spacing:.04em}
-.pheu[data-pha="1"] .the-roi{opacity:1}
+.pheu[data-pha="0"] .the-roi{opacity:1}
 .pheu .pheu-quet{stroke:var(--nhan);stroke-width:1.5;opacity:0}
-.pheu[data-pha="0"] .pheu-quet{animation:quetx 3.6s ease-in-out infinite}
+.pheu[data-pha="1"] .pheu-quet{animation:quetx 3.6s ease-in-out infinite}
 @keyframes quetx{0%{opacity:0;transform:translateY(0)}10%{opacity:.8}85%{opacity:.8}100%{opacity:0;transform:translateY(248px)}}
 .pheu .day.sang .tg-mat{fill:rgba(46,75,255,.32)}
 .pheu .hat circle{fill:var(--muc)}.pheu .hat circle.ro{fill:#D9572B}
@@ -496,7 +518,7 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .pheu-buoc i{position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--nhan);transform:scaleX(0);transform-origin:left}
 .pheu.chay .pheu-buoc button[aria-pressed="true"] i{animation:tien var(--t,3.8s) linear forwards}
 @keyframes tien{to{transform:none}}
-@media (max-width:560px){.pheu-dau{flex-direction:column;gap:4px}.pheu-than{grid-template-columns:1fr}.pheu svg{max-width:290px;margin:0 auto}.pheu{padding:16px}}
+@media (max-width:560px){.pheu-dau{flex-direction:column;gap:4px}.pheu-than{grid-template-columns:1fr}.pheu svg{max-width:290px;margin:0 auto}.pheu{padding:16px}.pheu .the-roi{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.pheu *{animation:none!important}}
 
 
@@ -899,7 +921,6 @@ td.tot{color:var(--nhan);font-weight:500}
   .dn-ky button{min-height:40px;padding:0 13px}
   .chip-so{position:relative}
   .chip-so::after{content:"";position:absolute;inset:-7px -2px}
-  .lt-tuan span{font-size:10.5px}
   .the-n,.bl-ma{font-size:11px}
 }
 
@@ -1069,8 +1090,9 @@ p,li,dd{text-wrap:pretty}
 <!-- 05 CÁCH LÀM -->
 <section class="muc" id="cach-lam" data-trang="cach-lam" aria-labelledby="h-cl">
   <div class="wrap">
-    <div class="muc-dau hien"><span class="muc-so">04 / 05</span><h2 id="h-cl" data-t="h_cl">Làm việc với mình <em>gồm 4 bước:</em></h2></div>
+    <div class="muc-dau hien"><span class="muc-so">04 / 05</span><h2 id="h-cl" data-t="h_cl">4 bước trong <em>30 ngày đầu</em></h2></div>
     <div class="lt hien" id="ds-buoc"></div>
+    <div class="lt-cuoi"><a class="nut dac" href="#lien-he"><span data-t="mo_nut0">Gửi fanpage để được góp ý miễn phí</span> <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -1258,10 +1280,10 @@ vi: {
       ]}
   },
   buoc: [
-    {ten: "Chẩn đoán",    thoi_gian: "3 ngày",       noi_dung: "Mình xem tài khoản quảng cáo, kênh nhận khách và số khách thật trong 30 ngày gần nhất, rồi chỉ ra bước khách rơi nhiều nhất."},
-    {ten: "Sửa tracking", thoi_gian: "Tuần 1",       noi_dung: "Gắn UTM và ID quảng cáo, gom lead về một bảng, đối chiếu với số lịch hẹn hoặc đơn đặt phòng thật."},
-    {ten: "Chạy test",    thoi_gian: "Tuần 2 đến 4", noi_dung: "Mỗi tuần test một giả thuyết. Ngân sách chỉ dồn vào nhóm quảng cáo đã ra khách thật."},
-    {ten: "Báo cáo",      thoi_gian: "Định kỳ",    noi_dung: "Báo cáo một trang theo tuần hoặc theo tháng tuỳ gói, số đã đối chiếu, ghi rõ điều gì đã kiểm chứng và điều gì còn là giả thuyết."}
+    {ten: "Tìm chỗ đang mất khách", thoi_gian: "3 ngày", noi_dung: "Mình xem quảng cáo, các kênh khách nhắn tới và số khách thật trong 30 ngày gần nhất.", dua: "Quyền xem tài khoản quảng cáo, số khách 30 ngày qua", duoc: "Biết khách rơi nhiều nhất ở bước nào"},
+    {ten: "Biết khách đến từ đâu", thoi_gian: "Tuần 1", noi_dung: "Mình gắn mã vào quảng cáo, gom khách về một bảng rồi so với lịch hẹn hoặc đơn đặt thật.", dua: "Số lịch hẹn hoặc đơn đặt thật", duoc: "Một bảng khách theo từng nguồn"},
+    {ten: "Thử và giữ cái ra khách", thoi_gian: "Tuần 2 đến 4", noi_dung: "Mỗi tuần mình thử một thay đổi. Tiền chỉ dồn vào nhóm quảng cáo đã ra khách thật.", dua: "Hình, video (phí quảng cáo không gồm làm hình, quay dựng)", duoc: "Biết quảng cáo nào ra khách thật"},
+    {ten: "Báo cáo, rồi mới tính tăng tiền", thoi_gian: "Định kỳ", noi_dung: "Mình ghi rõ điều gì đã kiểm chứng, điều gì còn là dự đoán. Chưa biết khách đến từ đâu thì chưa tăng ngân sách.", dua: "Số khách đã đến, đã mua", duoc: "Báo cáo một trang theo tuần hoặc tháng, tuỳ gói"}
   ],
   truc_tuan: {nhan: "30 ngày đầu", tuan: ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4", "Sau đó"]},
   giai_doan: ["Hiển thị", "Click", "Liên hệ", "Đặt lịch", "Doanh thu"],
@@ -1271,7 +1293,7 @@ vi: {
     {dich: "toi",      ten: "Giới thiệu", mo: "Mình là ai, quá trình làm việc, công cụ dùng hằng ngày."},
     {dich: "dich-vu",  ten: "Gói dịch vụ", mo: "Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website, chia theo gói tháng. Website bán hàng và nội dung thương hiệu làm theo dự án."},
     {dich: "du-an",    ten: "Dự án",      mo: "5 dự án có số liệu, xếp theo bước khách rơi khỏi phễu."},
-    {dich: "cach-lam", ten: "Cách làm",   mo: "4 bước, từ chẩn đoán tới báo cáo định kỳ."},
+    {dich: "cach-lam", ten: "Cách làm",   mo: "4 bước trong 30 ngày đầu."},
     {dich: "lien-he",  ten: "Liên hệ",    mo: "Trả lời trong 24 giờ, kèm nhận xét đầu tiên về phễu."}
   ],
   dv_nhan: {tu: "Từ", giao: "Bàn giao", vd: "Ví dụ thực tế", chon: "Chọn combo này", chon_goi: "Chọn gói này", muc_tieu: "Mục tiêu", chua_ro: "Chưa rõ, cần tư vấn",
@@ -1606,10 +1628,10 @@ en: {
       ]}
   },
   buoc: [
-    {ten: "Diagnose",     thoi_gian: "3 days",     noi_dung: "I review your ad accounts, lead channels and real customer numbers for the last 30 days, then show you the step where most people drop off."},
-    {ten: "Fix tracking", thoi_gian: "Week 1",     noi_dung: "Tag links with UTM and ad IDs, collect leads in one sheet, and check them against real appointments or bookings."},
-    {ten: "Test",         thoi_gian: "Weeks 2 to 4", noi_dung: "Test one hypothesis a week. Budget only goes to ad sets that bring in real customers."},
-    {ten: "Report",       thoi_gian: "Ongoing",     noi_dung: "A one-page report, weekly or monthly depending on the plan, with reconciled numbers, stating what has been verified and what is still a hypothesis."}
+    {ten: "Find where you lose customers", thoi_gian: "3 days", noi_dung: "I look at your ads, the channels customers reach you on and your real customer numbers for the last 30 days.", dua: "View access to your ad account, customer numbers for the last 30 days", duoc: "The step where you lose the most people"},
+    {ten: "Know where customers come from", thoi_gian: "Week 1", noi_dung: "I tag your ads, collect enquiries in one sheet and check them against real appointments or bookings.", dua: "Your real appointment or booking numbers", duoc: "One sheet of enquiries by source"},
+    {ten: "Test and keep what brings customers", thoi_gian: "Weeks 2 to 4", noi_dung: "I test one change a week. Budget only goes to ads that have brought real customers.", dua: "Images and video (ad fees do not cover design or video production)", duoc: "Which ads bring real customers"},
+    {ten: "Report, then decide on budget", thoi_gian: "Ongoing", noi_dung: "I mark what is verified and what is still a guess. No budget increase until we know where customers come from.", dua: "How many customers visited and bought", duoc: "A one-page report, weekly or monthly depending on the plan"}
   ],
   truc_tuan: {nhan: "First 30 days", tuan: ["Week 1", "Week 2", "Week 3", "Week 4", "After"]},
   giai_doan: ["Impression", "Click", "Lead", "Booking", "Revenue"],
@@ -1619,7 +1641,7 @@ en: {
     {dich: "toi",      ten: "About",    mo: "Who I am, my career so far, the tools I use every day."},
     {dich: "dich-vu",  ten: "Services", mo: "Meta Ads, Google Ads, SEO and GEO, page and site care, in monthly plans. Sales websites and brand content as projects."},
     {dich: "du-an",    ten: "Work",     mo: "5 projects with real numbers, ordered by where customers dropped off."},
-    {dich: "cach-lam", ten: "Process",  mo: "4 steps, from diagnosis to regular reporting."},
+    {dich: "cach-lam", ten: "Process",  mo: "4 steps in the first 30 days."},
     {dich: "lien-he",  ten: "Contact",  mo: "A reply within 24 hours, with a first take on your funnel."}
   ],
   dv_nhan: {tu: "From", giao: "You get", vd: "Real example", chon: "Choose this bundle", chon_goi: "Choose this plan", muc_tieu: "Goal", chua_ro: "Not sure yet, need advice",
@@ -1882,7 +1904,8 @@ en: {
 const UI_ALL = {
 vi: {
   pheu: {t: "Một đồng quảng cáo đi tới đâu", aria: "Minh hoạ phễu 5 bước và thứ tự 4 việc mình làm", tang: ["Hiển thị", "Click", "Tin nhắn", "Lịch hẹn", "Khách đến"], roi: "rơi nhiều nhất", lich: "Lịch làm 30 ngày đầu",
-    buoc: [["Kiểm số liệu", "Số nào cũng có nguồn và ngày lấy số."], ["Tìm bước rơi nhiều nhất", "Đo tỷ lệ qua từng bước, bước nào rơi mạnh nhất thì xử lý trước."], ["Sửa tracking", "Gắn nguồn cho từng lượt khách để biết khách đến từ quảng cáo nào."], ["Rồi mới tăng ngân sách", "Không tăng ngân sách khi chưa biết khách đến từ quảng cáo nào."]]},
+    buoc: [["Tìm chỗ đang mất khách", "Đo tỷ lệ qua từng bước, bước nào rơi mạnh nhất thì xử lý trước."], ["Biết khách đến từ đâu", "Gắn nguồn cho từng lượt khách để biết khách đến từ quảng cáo nào."], ["Thử và giữ cái ra khách", "Mỗi tuần thử một thay đổi, giữ cái ra khách thật."], ["Báo cáo, rồi mới tính tăng tiền", "Số nào cũng có nguồn và ngày lấy. Chưa biết khách đến từ đâu thì chưa tăng ngân sách."]]},
+  cl_dua: "Bạn đưa", cl_nhan: "Bạn nhận",
   tieu_de: document.title,
   so_gia_dinh: "SỐ MINH HOẠ", so_that: "SỐ THẬT",
   kiem: "ĐÃ KIỂM CHỨNG", suy: "GIẢ THUYẾT",
@@ -1904,7 +1927,7 @@ vi: {
     {ten: 'Giới thiệu', mo: 'Mình là ai, quá trình làm việc, công cụ', the: 'Trang 01', href: '#toi', tim: 'gioi thieu toi la ai kinh nghiem qua trinh cong cu'},
     {ten: 'Gói dịch vụ', mo: 'Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website, kéo để xem gói', the: 'Trang 02', href: '#dich-vu', tim: 'dich vu goi bang gia phi ngan sach tracking quang cao meta google seo geo dashboard cham soc fanpage website content viet bai thiet ke anh hashtag'},
     {ten: 'Phân tích dữ liệu', mo: 'Dashboard mẫu theo ngành, trong Gói dịch vụ', the: 'Dịch vụ', href: '#du-lieu', tim: 'du lieu phan tich data analyst dashboard bao cao power bi looker khach san tham my ban le nha hang'},
-    {ten: 'Cách làm', mo: 'Chẩn đoán, sửa tracking, chạy test, báo cáo', the: 'Trang 04', href: '#cach-lam', tim: 'cach lam quy trinh chan doan bao cao'},
+    {ten: 'Cách làm', mo: '4 bước trong 30 ngày đầu', the: 'Trang 04', href: '#cach-lam', tim: 'cach lam quy trinh chan doan bao cao mat khach nguon khach 30 ngay'},
     {ten: 'Liên hệ', mo: 'Zalo, điện thoại, email, LinkedIn, Facebook', the: 'Trang 05', href: '#lien-he', tim: 'lien he zalo email dien thoai linkedin facebook form'}
   ],
   lenh_rong: ["Chưa có dự án khớp", "Nhắn mình, có thể mình đã làm việc tương tự"],
@@ -1917,7 +1940,8 @@ en: {
   chua_ro_lk: "Not sure which service you need? <b>Tell me where you are, I will suggest a plan</b> <span aria-hidden=\"true\">→</span>",
   dl_so: "SERVICE DETAIL 01", h_dl: "Data analysis and dashboards",
   pheu: {t: "Where an ad dollar goes", aria: "Illustrated 5-step funnel and the 4 things I do, in order", tang: ["Impressions", "Clicks", "Messages", "Bookings", "Visits"], roi: "biggest drop", lich: "The first 30 days, week by week",
-    buoc: [["Check the numbers", "Every number has a source and a pull date."], ["Find the biggest drop", "Measure the rate between steps and fix the steepest drop first."], ["Fix tracking", "Tag every visit with its source so you know which ad brought it."], ["Then scale the budget", "Never scale before knowing which ads bring in customers."]]},
+    buoc: [["Find where you lose customers", "Measure the rate between steps and fix the steepest drop first."], ["Know where customers come from", "Tag every visit with its source so you know which ad brought it."], ["Test and keep what brings customers", "One change a week. Keep what brings real customers."], ["Report, then decide on budget", "Every number has a source and a pull date. No budget increase before we know which ads bring customers."]]},
+  cl_dua: "You share", cl_nhan: "You get",
   tieu_de: "Đào Mạnh Dũng · Digital &amp; Performance Marketing in HCMC",
   mo_ta_trang: "Dũng works in digital and performance marketing in Ho Chi Minh City: ads, SEO, GEO, tracking and reporting for aesthetics, beauty, dental, events and hotels. 5 projects, ordered by the funnel step where customers dropped off.",
   so_gia_dinh: "ILLUSTRATIVE FIGURES", so_that: "REAL FIGURES",
@@ -1940,7 +1964,7 @@ en: {
     {ten: 'About', mo: 'Who I am, career so far, tools', the: 'Page 01', href: '#toi', tim: 'about me experience career tools'},
     {ten: 'Services', mo: 'Meta Ads, Google Ads, SEO and GEO, page and site care, drag to see the plan', the: 'Page 02', href: '#dich-vu', tim: 'services package pricing price fee budget tracking ads meta google seo geo dashboard page care fanpage website content posts design hashtag'},
     {ten: 'Data analysis', mo: 'Sample industry dashboards, under Services', the: 'Service', href: '#du-lieu', tim: 'data analyst analysis dashboard report power bi looker hotel aesthetics retail restaurant'},
-    {ten: 'Process', mo: 'Diagnose, fix tracking, test, report', the: 'Page 04', href: '#cach-lam', tim: 'process how i work diagnose report'},
+    {ten: 'Process', mo: '4 steps in the first 30 days', the: 'Page 04', href: '#cach-lam', tim: 'process how i work diagnose report lose customers source budget 30 days'},
     {ten: 'Contact', mo: 'Zalo, phone, email, LinkedIn, Facebook', the: 'Page 05', href: '#lien-he', tim: 'contact zalo email phone linkedin facebook form'}
   ],
   lenh_rong: ["No matching project", "Message me, I may have done something similar"],
@@ -1969,7 +1993,7 @@ en: {
   toi_p2: "Most clients come to me with the same issue: the ads keep spending, but customers don't come. In the projects I have run, the money usually leaks after the ad: messages that never become bookings, bookings that never turn up.",
   h_nganh: "Industries and brands", h_th_khac: "Other brands I have worked with", h_qua_trinh: "Career so far", ds_tim: "quick search", h_ky_nang: "Skills", h_cong_cu: "Tools I use every day",
   h_da: "5 projects, <em>ordered by where customers dropped off</em>", phieu_ghi: "Scroll to see which step each project sits on.",
-  h_cl: "Working with me <em>takes 4 steps:</em>", dv_da: "Project-based services",
+  h_cl: "4 steps in the <em>first 30 days</em>",dv_da: "Project-based services",
   h_lh: "Where are your customers dropping off?",
   lh_dan: "All I need is three things: your brand name, a link to your website or Facebook page, and what's going wrong. I'll reply within 24 hours with a first take, free of charge.",
   goi: "Call", f_ten: "YOUR NAME", f_th: "BRAND AND WEBSITE OR FACEBOOK PAGE LINK", f_nganh: "INDUSTRY", f_vd: "WHAT'S GOING WRONG",
@@ -2234,9 +2258,10 @@ $('#ds-cong-cu').innerHTML = DATA.cong_cu.map((n, i) => `<li style="--i:${i}"><h
   const TRUC = [[0, .43], [.43, 1], [1, 4], null], T = DATA.truc_tuan;
   $('#ds-buoc').innerHTML = `<div class="lt-dau" aria-hidden="true"><span>${esc(T.nhan)}</span><div class="lt-tuan">${T.tuan.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
   <ol>${DATA.buoc.map((b, i) => `<li style="--i:${i}">
-    <div class="lt-ten"><span class="so">0${i + 1}</span><h2>${esc(b.ten)}</h2><p>${esc(b.noi_dung)}</p></div>
+    <div class="lt-ten"><span class="so">0${i + 1}</span><div class="lt-tieu"><h2>${esc(b.ten)}</h2><span class="lt-tg">${esc(b.thoi_gian)}</span></div><p>${esc(b.noi_dung)}</p></div>
     <div class="lt-truc">${TRUC[i] ? `<span class="lt-thanh${i === 2 ? ' chinh' : ''}" style="--a:${TRUC[i][0]};--b:${TRUC[i][1]}"></span><em class="${i === 2 ? 'trong' : ''}" style="--a:${TRUC[i][0]};--b:${TRUC[i][1]}">${esc(b.thoi_gian)}</em>`
       : `${[1, 2, 3, 4].map(k => `<span class="lt-cham" style="--x:${k};--k:${k}"></span>`).join('')}<span class="lt-noi"></span><em class="cuoi" style="--a:1;--b:4.15">${esc(b.thoi_gian)}</em>`}</div>
+    <dl class="lt-doi"><div><dt>${esc(UI.cl_dua)}</dt><dd>${esc(b.dua)}</dd></div><div><dt>${esc(UI.cl_nhan)}</dt><dd>${esc(b.duoc)}</dd></div></dl>
   </li>`).join('')}</ol>`;
 }
 
