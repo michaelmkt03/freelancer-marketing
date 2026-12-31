@@ -28,7 +28,7 @@ const META = {
     'lien-he': ['Liên hệ · Dũng Digital', 'Gửi thương hiệu và kênh đang chạy, Dũng trả lời trong 24 giờ kèm nhận xét miễn phí.'],
     human: ['Human · K-Beauty Expo 2026 · Dũng Digital', '284.170 người tiếp cận trong 3 ngày hội chợ, với 4,9 triệu đồng chi phí quảng cáo.'],
     kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Digital', 'Đợt 1, cùng 25,56 triệu đồng: Meta ghi nhận 128 lượt đăng ký, danh sách đối chiếu có 471. Tổng 1.274 lượt đăng ký từ quảng cáo qua 4 đợt.'],
-    kla: ['KLA Center · Phòng khám thẩm mỹ · Dũng Digital', 'Tháng 9/2026, Pico + Meso có 110 tin nhắn và 350.000 đ doanh thu, HIFU 5D có 23 tin nhắn và 15 triệu đồng. Doanh thu 84,93 triệu đồng từ 56 lượt khách, tháng 8 đến 10/2026.'],
+    kla: ['KLA Center · Phòng khám thẩm mỹ · Dũng Digital', 'Tháng 9/2026, Pico + Meso thu 25,92 triệu đồng từ 10,54 triệu đồng quảng cáo, còn triệt lông thu 2,16 triệu đồng từ 8,38 triệu đồng.'],
     cora: ['CORA · Phòng khám thẩm mỹ · Dũng Digital', '51 tin nhắn, gần như không có khách đến khám. Thông điệp được đổi thế nào, và kế hoạch 30 ngày đề xuất cho cắt mí.'],
     silverland: ['Silverland Hotels · Dũng Digital', 'Phát hiện Google Ads tính một lượt đặt phòng hai lần, đối chiếu theo từng mã đặt phòng. Doanh thu web 3 khách sạn tháng 1 đến 10/2026 tăng 35,1% so với cùng kỳ.']
   },
@@ -41,7 +41,7 @@ const META = {
     'lien-he': ['Contact · Dũng Digital', 'Send your brand and the channels you run. Dũng replies within 24 hours with free first feedback.'],
     human: ['Human · K-Beauty Expo 2026 · Dũng Digital', '284,170 people reached over a 3-day trade show, on VND 4.9 million in ad spend.'],
     kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Digital', 'Flight 1, same VND 25.56M: Meta recorded 128 sign-ups, the matched list had 471. 1,274 sign-ups from ads across 4 flights.'],
-    kla: ['KLA Center · Aesthetic clinic · Dũng Digital', 'Sep 2026: Pico + Meso drew 110 messages and VND 350,000, HIFU 5D drew 23 messages and VND 15M. VND 84.93M from 56 clinic visits, Aug to Oct 2026.'],
+    kla: ['KLA Center · Aesthetic clinic · Dũng Digital', 'Sep 2026: Pico + Meso brought in VND 25.92M from VND 10.54M in ads, while hair removal brought in VND 2.16M from VND 8.38M.'],
     cora: ['CORA · Aesthetic clinic · Dũng Digital', '51 messages, almost no clinic visits. How the message changed, and the proposed 30-day plan for eyelid surgery.'],
     silverland: ['Silverland Hotels · Dũng Digital', 'Found Google Ads counting each booking twice and matched results by booking number. Web booking revenue at the 3 hotels up 35.1% in Jan to Oct 2026.']
   }

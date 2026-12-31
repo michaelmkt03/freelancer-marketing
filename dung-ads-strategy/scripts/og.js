@@ -21,7 +21,7 @@ const ANH = {
     'dich-vu': {nhan: 'GÓI DỊCH VỤ · BẢNG GIÁ', tieu: 'Gói dịch vụ', nghieng: 'từ cơ bản tới nâng cao', so: '2,5 tr', so_nhan: 'gói Meta Ads mỗi tháng, không phí khởi tạo'},
     human: {nhan: 'DỰ ÁN 01 · LÀM ĐẸP', tieu: 'Human', nghieng: 'Gian hàng hội chợ làm đẹp 3 ngày', so: '284.170', so_nhan: 'người tiếp cận, 1.123 đ mỗi lượt xem trang'},
     kbit: {nhan: 'DỰ ÁN 02 · SỰ KIỆN', tieu: 'KBIT', nghieng: 'Sự kiện làm đẹp, 4 đợt đăng ký', so: '128 → 471', so_nhan: 'lượt đăng ký đợt 1: Meta ghi nhận và danh sách đối chiếu'},
-    kla: {nhan: 'DỰ ÁN 03 · THẨM MỸ', tieu: 'KLA Center', nghieng: 'Phòng khám thẩm mỹ', so: '110 và 23', so_nhan: 'tin nhắn Pico + Meso và HIFU 5D: 0,35 tr và 15 tr doanh thu'},
+    kla: {nhan: 'DỰ ÁN 03 · THẨM MỸ', tieu: 'KLA Center', nghieng: 'Phòng khám thẩm mỹ', so: '2,46 và 0,26', so_nhan: 'doanh thu trên mỗi đồng quảng cáo: Pico + Meso và triệt lông, tháng 9/2026'},
     cora: {nhan: 'DỰ ÁN 04 · THẨM MỸ', tieu: 'CORA', nghieng: 'Phòng khám phẫu thuật thẩm mỹ', so: '51 tin nhắn', so_nhan: 'gần như không có khách đến khám: đổi thông điệp thế nào'},
     silverland: {nhan: 'DỰ ÁN 05 · KHÁCH SẠN', tieu: 'Silverland Hotels', nghieng: 'Web đặt phòng khách sạn', so: '2 → 1', so_nhan: 'chuyển đổi chính mỗi lượt đặt phòng, sau khi sửa tracking Google Ads'}
   },
@@ -30,7 +30,7 @@ const ANH = {
     'dich-vu': {nhan: 'SERVICE PLANS · PRICING', tieu: 'Service plans', nghieng: 'from basic to advanced', so: 'VND 2.5M', so_nhan: 'Meta Ads plan per month, no setup fee'},
     human: {nhan: 'PROJECT 01 · BEAUTY', tieu: 'Human', nghieng: 'A booth at a 3-day beauty trade show', so: '284,170', so_nhan: 'people reached, VND 1,123 per landing page view'},
     kbit: {nhan: 'PROJECT 02 · EVENTS', tieu: 'KBIT', nghieng: 'A beauty event, 4 sign-up flights', so: '128 → 471', so_nhan: 'flight 1 sign-ups: Meta recorded vs the matched list'},
-    kla: {nhan: 'PROJECT 03 · AESTHETICS', tieu: 'KLA Center', nghieng: 'An aesthetics clinic', so: '110 vs 23', so_nhan: 'messages for Pico + Meso and HIFU 5D: VND 0.35M vs 15M revenue'},
+    kla: {nhan: 'PROJECT 03 · AESTHETICS', tieu: 'KLA Center', nghieng: 'An aesthetics clinic', so: '2.46 vs 0.26', so_nhan: 'revenue per VND of ad spend: Pico + Meso vs hair removal, Sep 2026'},
     cora: {nhan: 'PROJECT 04 · AESTHETICS', tieu: 'CORA', nghieng: 'An aesthetic surgery clinic', so: '51 messages', so_nhan: 'almost no clinic visits: how the message changed'},
     silverland: {nhan: 'PROJECT 05 · HOTELS', tieu: 'Silverland Hotels', nghieng: 'Direct bookings for a hotel group', so: '2 → 1', so_nhan: 'primary conversions per booking, after the Google Ads tracking fix'}
   }
