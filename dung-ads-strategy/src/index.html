@@ -1478,6 +1478,7 @@ vi: {
         ["kiem", "Tháng 9/2026, chiến dịch Pico + Meso chi 10,54 triệu đồng, có 180 tin nhắn, 12 lịch hẹn, 10 khách đến khám và thu 25,92 triệu đồng, tức 2,46 đồng doanh thu trên mỗi đồng quảng cáo."],
         ["kiem", "Cùng tháng, chiến dịch triệt lông chi 8,38 triệu đồng, có 97 tin nhắn, 5 lịch hẹn, 3 khách đến khám và thu 2,16 triệu đồng, tức 0,26 đồng doanh thu trên mỗi đồng quảng cáo."],
         ["kiem", "Tháng 10/2026, Pico + Meso có giá mỗi tin nhắn thấp hơn tháng 9 (50.656 đ so với 58.539 đ) nhưng doanh thu chỉ 3,6 triệu đồng."],
+        ["kiem", "Tháng 9, khách rơi nhiều nhất ở bước từ tin nhắn sang lịch hẹn: Pico + Meso 180 tin ra 12 lịch, triệt lông 97 tin ra 5 lịch."],
         ["kiem", "Bảng theo dõi ghi chiến dịch và dịch vụ, chưa ghi ID quảng cáo, nên chưa so được từng nhóm quảng cáo."]
       ],
       lam: ["Lập bảng theo dõi theo dịch vụ: tin nhắn, lịch hẹn, khách đến, doanh thu. So dịch vụ bằng doanh thu, không lấy giá mỗi tin nhắn làm thước đo chính.",
@@ -1487,7 +1488,7 @@ vi: {
         chu: "Doanh thu tính theo khách đã đến khám. Số tin nhắn chênh chưa tới 2 lần, doanh thu chênh 12 lần, nên ngân sách cần chia theo doanh thu từng dịch vụ."},
       bang_dau: "Tháng · dịch vụ", bang_cot: ["Khách đến khám", "Doanh thu"],
       bang: [["Tháng 8/2026 · Pico + Meso", "3", "3,28 triệu đ"], ["Tháng 8/2026 · Triệt lông", "11", "7,98 triệu đ"], ["Tháng 9/2026 · Pico + Meso", "10", "25,92 triệu đ"], ["Tháng 9/2026 · Triệt lông", "3", "2,16 triệu đ"], ["Tháng 10/2026 · Pico + Meso", "5", "3,6 triệu đ"], ["Tháng 10/2026 · Triệt lông", "0", "0 đ"]],
-      ghi_chu: "Đếm theo chiến dịch quảng cáo, mỗi khách tính một lần theo tháng nhắn tin đầu tiên. Chỉ gồm hai dịch vụ chính và chỉ khách từ chiến dịch quảng cáo.",
+      ghi_chu: "Đếm theo chiến dịch quảng cáo, mỗi khách tính một lần theo tháng nhắn tin đầu tiên. Chỉ gồm hai dịch vụ chính và chỉ khách từ chiến dịch quảng cáo. Doanh thu triệt lông chỉ tính lịch đầu, chưa gồm mua thêm.",
       bai_hoc: "Tin nhắn rẻ nhất chưa chắc ra tiền. Phải nhìn tới doanh thu từng dịch vụ rồi mới chia ngân sách."
     },
     {
@@ -1835,6 +1836,7 @@ en: {
         ["kiem", "In Sep 2026, the Pico + Meso campaign spent VND 10.54 million and got 180 messages, 12 appointments, 10 clinic visits and VND 25.92 million in revenue, or VND 2.46 for every VND 1 of ads."],
         ["kiem", "In the same month, the hair removal campaign spent VND 8.38 million and got 97 messages, 5 appointments, 3 clinic visits and VND 2.16 million in revenue, or VND 0.26 for every VND 1 of ads."],
         ["kiem", "In Oct 2026, Pico + Meso paid less per message than in Sep (VND 50,656 vs VND 58,539), but revenue was only VND 3.6 million."],
+        ["kiem", "In Sep, the biggest drop-off was between message and appointment: 180 messages became 12 appointments for Pico + Meso, and 97 became 5 for hair removal."],
         ["kiem", "The tracking sheet records campaign and treatment but not the ad ID, so individual ad sets cannot be compared yet."]
       ],
       lam: ["Built a tracking view by treatment: messages, appointments, visits, revenue. Treatments are compared on revenue, and cost per message is not the main yardstick.",
@@ -1844,7 +1846,7 @@ en: {
         chu: "Revenue counts only customers who visited the clinic. Message volume differs by less than 2 times and revenue by 12 times, so the budget should follow revenue per treatment."},
       bang_dau: "Month · treatment", bang_cot: ["Clinic visits", "Revenue"],
       bang: [["Aug 2026 · Pico + Meso", "3", "VND 3.28M"], ["Aug 2026 · Hair removal", "11", "VND 7.98M"], ["Sep 2026 · Pico + Meso", "10", "VND 25.92M"], ["Sep 2026 · Hair removal", "3", "VND 2.16M"], ["Oct 2026 · Pico + Meso", "5", "VND 3.6M"], ["Oct 2026 · Hair removal", "0", "VND 0"]],
-      ghi_chu: "Counted by ad campaign, with each customer counted once, in the month of their first message. Only the two main treatments and only customers from ad campaigns.",
+      ghi_chu: "Counted by ad campaign, with each customer counted once, in the month of their first message. Only the two main treatments and only customers from ad campaigns. Hair removal revenue covers the first appointment only, not repeat purchases.",
       bai_hoc: "The cheapest message is not always the one that pays. Look at revenue per treatment before you split the budget."
     },
     {
