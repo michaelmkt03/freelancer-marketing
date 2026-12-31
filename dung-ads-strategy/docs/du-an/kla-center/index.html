@@ -542,7 +542,8 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .dong .th:hover .g,.dong.mot:hover .g,.dong .th:focus-visible .g{background:var(--nhan);border-color:var(--nhan);color:var(--tren-nhan)}
 .dong:focus-within{background:var(--muc);color:var(--giay);padding-left:24px}
 .th:focus-visible{outline:none}
-@media (max-width:860px){.dong{grid-template-columns:40px 1fr;gap:6px 12px}.dong-th{grid-column:2;justify-items:start;gap:10px}.th{grid-template-columns:1fr;gap:8px}.dong .b{text-align:left}.dong .g{justify-self:start}}
+.th.khong-nut:hover .b,.th.khong-nut:focus-visible .b{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.dong{grid-template-columns:40px 1fr;gap:6px 12px}.dong-th{grid-column:2;justify-items:start;gap:10px}.th{grid-template-columns:1fr;gap:8px}.dong .b{text-align:left}.dong .g{justify-self:start}.dong .th.khong-nut{padding-block:7px;margin-block:-7px}}
 
 .th-khac{margin-top:30px}
 .th-khac h3{font:500 12px/1 var(--f-so);letter-spacing:.08em;text-transform:uppercase;color:var(--xam);margin:0 0 14px}
@@ -2235,8 +2236,9 @@ $('#ds-loi-tat').innerHTML = DATA.loi_tat.map((l, i) => `<a class="hien" href="#
 /* ngành */
 $('#ds-nganh').innerHTML = DATA.nganh.map((n, i) => {
   const ds = [{thuong_hieu: n.thuong_hieu, du_an: n.du_an}, ...(n.them || [])];
-  const th = x => { const d = DATA.du_an.find(y => y.id === x.du_an);
-    return `<a class="th" href="#/${x.du_an}"><span class="b">${LOGO[x.du_an] ? `<img class="logo-th" src="${tep(LOGO[x.du_an])}" alt="" loading="lazy">` : ''}${esc(x.thuong_hieu)}</span><span class="g">${UI.buoc_n(d.buoc + 1)}: ${esc(GD[d.buoc])} →</span></a>`; };
+  const buoc = x => DATA.du_an.find(y => y.id === x.du_an).buoc;
+  const th = (x, k) => { const b = buoc(x), lap = k > 0 && buoc(ds[k - 1]) === b; /* trùng bước với thương hiệu ngay trên thì không lặp nút */
+    return `<a class="th${lap ? ' khong-nut' : ''}" href="#/${x.du_an}"><span class="b">${LOGO[x.du_an] ? `<img class="logo-th" src="${tep(LOGO[x.du_an])}" alt="" loading="lazy">` : ''}${esc(x.thuong_hieu)}</span>${lap ? '' : `<span class="g">${UI.buoc_n(b + 1)}: ${esc(GD[b])} →</span>`}</a>`; };
   return `<div class="dong hien${ds.length > 1 ? ' nhieu' : ' mot'}"><span class="s">0${i + 1}</span><span class="t">${esc(n.ten)}</span><div class="dong-th">${ds.map(th).join('')}</div></div>`;
 }).join('');
 
