@@ -516,24 +516,6 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 @media (prefers-reduced-motion:reduce){.pheu *{animation:none!important}}
 
 
-/* trang chủ: 2 dự án nổi bật */
-.tc-noi{margin-bottom:clamp(70px,9vw,120px)}
-.tc-luoi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tc-the{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.6vw,32px);border:1.5px solid var(--muc);border-radius:20px;background:#FAFAF6;color:var(--muc);text-decoration:none;box-shadow:8px 8px 0 rgba(46,75,255,.14);transition:transform .2s,box-shadow .2s}
-.tc-the:hover,.tc-the:focus-visible{transform:translate(-2px,-2px);box-shadow:12px 12px 0 rgba(46,75,255,.22)}
-.tc-nhan{font:500 11.5px/1.3 var(--f-so);letter-spacing:.08em;text-transform:uppercase;color:var(--xam)}
-.tc-so{display:flex;align-items:baseline;gap:14px;margin-top:6px}
-.tc-so b{font:850 clamp(2.8rem,5vw,4.4rem)/1 var(--f-tieu);font-stretch:72%;color:var(--xam-s);text-decoration:line-through;text-decoration-thickness:3px}
-.tc-so b.moi{color:var(--nhan);text-decoration:none}
-.tc-so i{font-style:normal;font:400 28px/1 var(--f-so);color:var(--xam)}
-.tc-so-nhan{font:400 12px/1.4 var(--f-so);color:var(--xam);margin-top:-4px}
-.tc-the strong{font:600 clamp(19px,1.7vw,23px)/1.3 var(--f-van);margin-top:8px}
-.tc-ct{font-size:16px;line-height:1.55;color:#3A4048}
-.tc-lam{font:400 13.5px/1.5 var(--f-so);border-left:2px solid var(--nhan);padding-left:12px}
-.tc-ghi{font:italic 400 14px/1.45 var(--f-van);color:var(--xam)}
-.tc-xem{margin-top:auto;padding-top:8px;font:500 13.5px/1 var(--f-so);color:var(--nhan)}
-@media (max-width:860px){.tc-luoi{grid-template-columns:1fr}}
-
 .duan-vai{margin:-4px 0 14px;font:400 13.5px/1.5 var(--f-so);color:var(--xam)}
 .duan-vai b{font-weight:500;color:var(--giay)}
 .duan-vai{color:var(--xam-s)!important}
@@ -999,7 +981,6 @@ p,li,dd{text-wrap:pretty}
 <!-- TRANG CHỦ: TỔNG QUAN -->
 <section class="muc tq" id="tong-quan" data-trang="dau-trang" aria-labelledby="h-tq">
   <div class="wrap">
-    <div class="tc-noi hien" id="tc-noi"></div>
     <div class="muc-dau hien"><span class="muc-so" data-t="tq_so">TỔNG QUAN</span><h2 id="h-tq" data-t="h_tq">Tư duy dữ liệu, <em>tối ưu từng điểm chạm</em></h2></div>
     <div class="tq-luoi">
       <div class="bl-boc quet" id="bien-lai"></div>
@@ -1247,15 +1228,6 @@ vi: {
       {ma: "noi-dung", ten: "Nội dung thương hiệu", mo: "Xác định thương hiệu nói gì, với ai, rồi viết và tối ưu nội dung trên website, fanpage và Google.",
        gom: ["Thông điệp chính và giọng văn của thương hiệu", "Trụ cột nội dung và lịch nội dung theo tháng", "Viết lại nội dung website, trang dịch vụ, hồ sơ Google Business Profile", "Tối ưu để Google và các công cụ AI hiểu đúng thương hiệu"]}
     ]},
-  noi_bat_tc: {t: "Hai việc mình đã làm", xem: "Xem hồ sơ dự án", ds: [
-    {du_an: "silverland", nhan: "Khách sạn · Google Ads", so: ["2", "1"], so_nhan: "chuyển đổi chính cho mỗi lượt đặt phòng",
-     phat_hien: "Một lượt đặt phòng bị Google Ads tính hai lần.", chi_tiet: "Từ 08 đến 12/2025, tài khoản Bến Thành có 2 hành động mua hàng cùng là chuyển đổi chính, nên ROAS trên báo cáo cao hơn thực tế.",
-     lam: "Mình đối chiếu từng mã đặt phòng giữa Google Ads, GA4 và hệ thống đặt phòng, rồi chỉ giữ 1 chuyển đổi chính.",
-     ghi: "Doanh thu đặt phòng trên web 3 khách sạn tháng 1 đến 10/2026 tăng 35,1% so với cùng kỳ, theo ngày đặt."},
-    {du_an: "kbit", nhan: "Sự kiện · Meta Ads", so: ["128", "471"], so_nhan: "lượt đăng ký đợt 1: Meta báo, danh sách đối chiếu",
-     phat_hien: "Cùng 25,56 triệu đồng, Meta báo 128 lượt đăng ký, danh sách có 471.", chi_tiet: "Chi phí mỗi lượt vì thế là 199.697 đ theo Meta, nhưng chỉ 54.270 đ theo danh sách đăng ký thật.",
-     lam: "Mình gom form đăng ký về một bảng, tách nguồn quảng cáo theo UTM và báo chi phí thật mỗi lượt.",
-     ghi: "Cả 4 đợt: 1.274 lượt đăng ký từ quảng cáo."}]},
   du_lieu: {
     dan: "Số bán hàng, khách hàng, quảng cáo thường nằm rải rác ở Excel, phần mềm bán hàng, CRM, Meta và Google. Mỗi nơi báo một con số, nên dữ liệu có nhiều mà quyết định vẫn dựa vào cảm giác.",
     dh_t: "Bạn cần dịch vụ này khi",
@@ -1601,15 +1573,6 @@ en: {
       {ma: "noi-dung", ten: "Brand content", mo: "Decide what the brand says and to whom, then write and optimise content for the website, social pages and Google.",
        gom: ["Core message and brand voice", "Content pillars and a monthly content calendar", "Rewritten website, service pages and Google Business Profile", "Optimised so Google and AI tools understand the brand correctly"]}
     ]},
-  noi_bat_tc: {t: "Two things I found", xem: "Open the case study", ds: [
-    {du_an: "silverland", nhan: "Hotels · Google Ads", so: ["2", "1"], so_nhan: "primary conversions per booking",
-     phat_hien: "Google Ads was counting each booking twice.", chi_tiet: "From Aug to Dec 2025, the Bến Thành account had 2 purchase actions set as primary conversions, so reported ROAS ran higher than reality.",
-     lam: "I matched every booking number across Google Ads, GA4 and the booking engine, then kept a single primary conversion.",
-     ghi: "Web booking revenue at the 3 hotels grew 35.1% in Jan to Oct 2026 vs the same period of 2025, by booking date."},
-    {du_an: "kbit", nhan: "Events · Meta Ads", so: ["128", "471"], so_nhan: "flight 1 sign-ups: Meta reported, matched list",
-     phat_hien: "On the same VND 25.56M, Meta reported 128 sign-ups. The list had 471.", chi_tiet: "So the cost per sign-up was VND 199,697 by Meta's count, but only VND 54,270 by the real sign-up list.",
-     lam: "I pulled every form sign-up into one sheet, split ad traffic by UTM and reported the real cost per sign-up.",
-     ghi: "Across all 4 flights: 1,274 sign-ups from ads."}]},
   du_lieu: {
     dan: "Sales, customer and ad numbers usually sit across Excel, sales software, a CRM, Meta and Google. Each one reports a different figure, so there is plenty of data and decisions still rest on gut feel.",
     dh_t: "You need this when",
@@ -2083,17 +2046,6 @@ if (DATA.linkedin) $('#lk-li').href = DATA.linkedin; else $('#lk-li').remove();
 if (DATA.facebook) $('#lk-fb').href = DATA.facebook; else $('#lk-fb').remove();
 
 $('#ds-chot').innerHTML = DATA.chot.map(c => `<li>${esc(c)}</li>`).join('');
-
-/* trang chủ: 2 dự án nổi bật, mỗi thẻ một phát hiện */
-{
-  const T = DATA.noi_bat_tc;
-  $('#tc-noi').innerHTML = `<h2 class="dv-h">${esc(T.t)}</h2><div class="tc-luoi">${T.ds.map((x, i) => `<a class="tc-the" href="#/${x.du_an}" style="--i:${i}">
-    <span class="tc-nhan">${esc(DATA.du_an.find(d => d.id === x.du_an).thuong_hieu)} · ${esc(x.nhan)}</span>
-    <span class="tc-so" aria-hidden="true"><b>${esc(x.so[0])}</b><i>→</i><b class="moi">${esc(x.so[1])}</b></span><small class="tc-so-nhan">${esc(x.so_nhan)}</small>
-    <strong>${esc(x.phat_hien)}</strong><span class="tc-ct">${esc(x.chi_tiet)}</span>
-    <span class="tc-lam">${esc(x.lam)}</span><small class="tc-ghi">${esc(x.ghi)}</small>
-    <span class="tc-xem">${esc(T.xem)} <span aria-hidden="true">→</span></span></a>`).join('')}</div>`;
-}
 
 
 /* phễu minh hoạ: kiểm số, tìm bước rơi, sửa tracking, tăng ngân sách */
