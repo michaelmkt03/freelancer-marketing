@@ -118,15 +118,15 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){.trang-vao{animation:none}}
 body[data-xem] .da::before,body[data-xem] .da::after{display:none}
 body[data-xem] .da{padding-top:clamp(80px,12vw,150px)}
-/* thanh trang ở đáy màn hình, chỉ trên điện thoại và máy tính bảng */
+/* thanh nổi ở đáy màn hình, chỉ trên điện thoại và máy tính bảng */
 .thanh-duoi{display:none}
 @media (max-width:860px){
-  .thanh-duoi{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(14,17,22,.97);border-top:1px solid rgba(236,238,234,.1);padding-bottom:env(safe-area-inset-bottom)}
-  .thanh-duoi a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:60px;color:var(--xam-s);text-decoration:none;font:500 10.5px/1.1 var(--f-so);letter-spacing:.02em;text-align:center;-webkit-tap-highlight-color:transparent}
-  .thanh-duoi a::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35;transition:transform .25s,opacity .25s}
-  .thanh-duoi a[aria-current="page"]{color:var(--giay)}
-  .thanh-duoi a[aria-current="page"]::before{background:var(--nhan-s);opacity:1;transform:scale(1.5)}
-  .thanh-duoi a[aria-current="page"]::after{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;background:var(--nhan-s)}
+  .thanh-duoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;position:fixed;z-index:55;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;padding:5px;background:#1A1F29;border:1px solid #3A4252;border-radius:999px}
+  .thanh-duoi a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;color:var(--giay);text-decoration:none;font:600 13px/1.1 var(--f-so);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .thanh-duoi a[aria-current="page"]{background:#2B313D}
+  .thanh-duoi a.td-lienhe{background:var(--nhan);color:#fff}
+  .thanh-duoi a.td-lienhe[aria-current="page"]{box-shadow:inset 0 0 0 2px var(--giay)}
+  .thanh-duoi a:focus-visible{outline:2px solid var(--nhan-s);outline-offset:-2px}
   body{padding-bottom:0}
   .mo .wrap{padding-bottom:410px}
 }
@@ -900,7 +900,7 @@ td.tot{color:var(--nhan);font-weight:500}
 .duan-logo{height:30px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9;display:block;margin:0 0 14px}
 .to .logo-bb{height:30px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0);opacity:.85;display:block;margin:6px 0 0}
 @media (max-width:860px){.dong .b{justify-content:flex-start}.logo-th{height:22px}}
-/* điện thoại: vùng chạm tối thiểu 44px theo Apple HIG, chữ thanh dưới dễ đọc hơn */
+/* điện thoại: vùng chạm tối thiểu 44px theo Apple HIG */
 @media (max-width:860px){
   .logo{min-height:44px}
   .nut-ngu{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
@@ -913,7 +913,6 @@ td.tot{color:var(--nhan);font-weight:500}
   .dn-ky button{min-height:40px;padding:0 13px}
   .chip-so{position:relative}
   .chip-so::after{content:"";position:absolute;inset:-7px -2px}
-  .thanh-duoi a{font-size:11.5px}
   .lt-tuan span{font-size:10.5px}
   .the-n,.bl-ma{font-size:11px}
 }
@@ -954,11 +953,10 @@ p,li,dd{text-wrap:pretty}
 </header>
 
 <nav class="thanh-duoi" aria-label="Điều hướng nhanh" data-t-aria="thanh_duoi_aria">
-  <a href="#toi" data-t="nav1_ngan">Về mình</a>
   <a href="#dich-vu" data-t="nav5_ngan">Dịch vụ</a>
   <a href="#du-an" data-t="nav2">Dự án</a>
   <a href="#cach-lam" data-t="nav3">Cách làm</a>
-  <a href="#lien-he" data-t="nav4">Liên hệ</a>
+  <a class="td-lienhe" href="#lien-he" data-t="nav4">Liên hệ</a>
 </nav>
 
 <main id="noi-dung">
@@ -1966,7 +1964,7 @@ en: {
   doi_ngu: {href: '?', text: 'VI', lang: 'vi', aria: 'Chuyển sang tiếng Việt'},
   /* phần tĩnh */
   nhay: "Skip to content", logo_aria: "Dũng Digital, back to top", logo_mota: "Digital &amp; Performance Marketing",
-  nav_aria: "Main sections", nav0: "Home", nav1: "About", nav5: "Services", nav5_ngan: "Services", nav1_ngan: "About", nav6: "Data", nav2: "Work", nav3: "Process", nav4: "Contact",
+  nav_aria: "Main sections", nav0: "Home", nav1: "About", nav5: "Services", nav5_ngan: "Services", nav6: "Data", nav2: "Work", nav3: "Process", nav4: "Contact",
   tq_so: "OVERVIEW", h_tq: "Data-led thinking, <em>every touchpoint optimised</em>", loi_tat_aria: "Pages",
   h_dv: "Service plans, <em>from basic to advanced</em>",
   dv_dan: "Pick a service and drag to what you need: your ad budget or posts per month. The matching plan shows up right away. Meta Ads and Google Ads show a fee based on your ad budget, other services are quoted by scope.",
