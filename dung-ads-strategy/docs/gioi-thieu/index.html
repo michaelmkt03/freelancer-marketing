@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giới thiệu · Dũng Digital</title>
-<meta name="description" content="Đào Mạnh Dũng làm Digital &amp; Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking và dữ liệu. Hiện làm tại Silverland Hospitality và nhận dự án freelance.">
+<meta name="description" content="Đào Mạnh Dũng làm Digital &amp; Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking, dữ liệu. Hiện làm ở Silverland Hospitality, nhận freelance.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://dungdigital.vercel.app/gioi-thieu/">
 <link rel="alternate" hreflang="vi" href="https://dungdigital.vercel.app/gioi-thieu/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Dũng Digital">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Giới thiệu · Dũng Digital">
-<meta property="og:description" content="Đào Mạnh Dũng làm Digital &amp; Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking và dữ liệu. Hiện làm tại Silverland Hospitality và nhận dự án freelance.">
+<meta property="og:description" content="Đào Mạnh Dũng làm Digital &amp; Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking, dữ liệu. Hiện làm ở Silverland Hospitality, nhận freelance.">
 <meta property="og:url" content="https://dungdigital.vercel.app/gioi-thieu/">
 <meta property="og:image" content="https://dungdigital.vercel.app/assets/og/vi-home.png">
 <meta property="og:image:width" content="1200">
@@ -495,6 +495,7 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .chot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
 .chot li{font:500 13px/1 var(--f-so);border:1.5px solid var(--muc);padding:10px 14px;border-radius:999px}
 @media (max-width:860px){.toi{grid-template-columns:1fr}.the{max-width:none}}
+@media (max-width:360px){.toi>.the{margin-inline:12px}}
 @media (min-width:561px) and (max-width:860px){.the{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:26px;align-items:start}.the-dau,.ke-ma{grid-column:1/-1}.the .anh{margin:18px 0 0}.the dl{margin-top:18px;align-self:center}}
 
 /* phễu minh hoạ */
@@ -613,26 +614,23 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 @media (prefers-reduced-motion:reduce){.bc *{transition:none!important}}
 
 /* hành trình + công cụ */
-/* quá trình: tuyến ngang */
+/* quá trình: hai cột Full-time và Freelance, mỗi cột một tuyến dọc; điện thoại xếp chồng */
 .hanh-trinh{margin-top:clamp(60px,8vw,110px)}
-.hanh-trinh ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
-.hanh-trinh ol::before{content:"";position:absolute;left:0;right:calc(100% / 3);top:62px;height:2px;background:var(--muc);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
-.hanh-trinh.da-hien ol::before{transform:none}
-.hanh-trinh li{position:relative;padding:0 28px 0 0;opacity:0;transform:translateY(10px);transition:opacity .5s calc(.25s + var(--i)*.32s),transform .5s calc(.25s + var(--i)*.32s)}
+.ht-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,6vw,90px);align-items:start}
+.ht-cot h3{margin:0;padding:0 0 12px;border-bottom:2px solid var(--muc);font:800 clamp(1.7rem,2.6vw,2.2rem)/1.05 var(--f-tieu);font-stretch:77%;letter-spacing:.004em}
+.ht-cot ol{list-style:none;margin:0;padding:22px 0 0 28px}
+.ht-cot li{position:relative;padding:0 0 26px;opacity:0;transform:translateY(10px);transition:opacity .5s calc(.2s + var(--i)*.18s),transform .5s calc(.2s + var(--i)*.18s)}
+.ht-cot li:last-child{padding-bottom:0}
 .hanh-trinh.da-hien li{opacity:1;transform:none}
-.hanh-trinh time{display:block;font:800 clamp(34px,3.6vw,52px)/1 var(--f-tieu);font-stretch:80%;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px var(--muc);height:48px}
-.hanh-trinh li:last-child time{color:var(--muc)}
-.hanh-trinh li::before{content:"";position:absolute;left:0;top:55px;width:12px;height:12px;background:var(--giay);border:2px solid var(--muc);border-radius:50%;z-index:1}
-.hanh-trinh li:last-child::before{background:var(--nhan);border-color:var(--nhan);box-shadow:0 0 0 6px rgba(46,75,255,.16)}
-.hanh-trinh p{margin:34px 0 0;font-size:18px;line-height:1.45;max-width:22em}
-@media (max-width:860px){
-  .hanh-trinh ol{grid-template-columns:1fr;padding-left:26px}
-  .hanh-trinh ol::before{left:5px;right:auto;top:6px;bottom:60px;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
-  .hanh-trinh li{padding:0 0 26px}
-  .hanh-trinh li::before{left:-26px;top:10px}
-  .hanh-trinh time{height:auto;font-size:34px}
-  .hanh-trinh p{margin-top:8px}
-}
+.ht-cot li::before{content:"";position:absolute;left:-28px;top:3px;width:12px;height:12px;background:var(--giay);border:2px solid var(--muc);border-radius:50%;box-sizing:border-box;z-index:1}
+.ht-cot li:not(:last-child)::after{content:"";position:absolute;left:-23px;top:15px;bottom:-3px;width:2px;background:var(--muc)}
+.ht-cot li.nay::before{background:var(--nhan);border-color:var(--nhan);box-shadow:0 0 0 5px rgba(46,75,255,.16)}
+.ht-cot time{display:block;font:500 13px/1.4 var(--f-so);letter-spacing:.04em;color:var(--xam)}
+.ht-cot li.nay time{color:var(--nhan)}
+.ht-cot h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:4px 0 0;font:800 clamp(1.35rem,1.8vw,1.6rem)/1.15 var(--f-tieu);font-stretch:82%;letter-spacing:.004em;padding-top:.04em}
+.ht-cot h4 small{font:500 11px/1 var(--f-so);letter-spacing:.04em;color:var(--xam);border:1px solid var(--vien);border-radius:999px;padding:5px 9px}
+.ht-cot p{margin:5px 0 0;font-size:18px;line-height:1.45;max-width:28em}
+@media (max-width:860px){.ht-luoi{grid-template-columns:1fr}}
 /* công cụ + kỹ năng */
 .ve-sau{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);margin-top:clamp(56px,7vw,96px);align-items:start}
 .cc-dan{margin:-6px 0 22px;color:var(--xam);font-size:16px}
@@ -661,8 +659,8 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
   .cong-cu>ol{grid-template-columns:1fr 1fr;gap:26px 22px}
   .cong-cu>ol>li::before,.cong-cu>ol>li::after{display:none}
 }
-@media (prefers-reduced-motion:reduce){.hanh-trinh ol::before,.hanh-trinh li,.cong-cu li li,.ky-nang .kn-nhom li{transition:none}.cong-cu>ol>li::after{animation:none}}
-@media print{.hanh-trinh ol::before{transform:none!important}.hanh-trinh li,.cong-cu li li,.ky-nang .kn-nhom li{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.hanh-trinh li,.cong-cu li li,.ky-nang .kn-nhom li{transition:none}.cong-cu>ol>li::after{animation:none}}
+@media print{.hanh-trinh li,.cong-cu li li,.ky-nang .kn-nhom li{opacity:1!important;transform:none!important}}
 
 /* dự án */
 .da{background:var(--muc);color:var(--giay)}
@@ -685,6 +683,7 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .chi-so div{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .duan:hover .chi-so div:first-child{transform:translateY(-4px)}
 .duan-tren{display:flex;justify-content:space-between;gap:16px;font:500 12px/1.4 var(--f-so);color:var(--xam-s);letter-spacing:.05em;flex-wrap:wrap}
+.duan-loai{display:inline-block;margin-left:6px;font-style:normal;color:var(--nhan-s);border:1px solid rgba(143,162,255,.45);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .vach{display:flex;gap:3px;margin:16px 0 22px}
 .vach i{height:6px;flex:1;background:rgba(236,238,234,.14);border-radius:2px}
 .vach i.on{background:var(--nhan-s);box-shadow:0 0 12px rgba(143,162,255,.6)}
@@ -1117,7 +1116,7 @@ p,li,dd{text-wrap:pretty}
 
     <div class="hanh-trinh hien">
       <h2 data-t="h_qua_trinh">Quá trình làm việc</h2>
-      <ol id="ds-hanh-trinh"></ol>
+      <div class="ht-luoi" id="ds-hanh-trinh"></div>
     </div>
 
     <div class="ve-sau">
@@ -1283,19 +1282,21 @@ const LOGO = {
 /* Slug cho từng phần. Đổi ở đây thì chạy lại build.js để tạo lại thư mục. */
 const SLUG_MUC = {toi: {vi: "gioi-thieu", en: "about"}, "dich-vu": {vi: "dich-vu", en: "services"}, "du-an": {vi: "du-an", en: "projects"}, "cach-lam": {vi: "cach-lam", en: "process"}, "lien-he": {vi: "lien-he", en: "contact"}};
 const SLUG_DA = {human: "human", kbit: "kbit-k-beauty-meets", kla: "kla-center", cora: "cora", silverland: "silverland-hotels"};
+/* Dự án làm full-time. Dự án không có trong danh sách này được gắn nhãn Freelance. */
+const DA_FULL_TIME = ["silverland"];
 
 const NOI_DUNG = {
 /* ---------------------------- TIẾNG VIỆT ---------------------------- */
 vi: {
   chot: ["Meta Ads", "Google Ads", "SEO, GEO (hiển thị trên AI)", "GA4 và UTM", "Dashboard", "Website và nội dung"],
   so_lon: [
-    {nhan: "Kinh nghiệm marketing", phu: "digital và performance, từ 2023", so: "4", don: "năm"},
+    {nhan: "Kinh nghiệm marketing", phu: "digital và performance, từ cuối 2021", so: "4+", don: "năm"},
     {nhan: "Dự án đã triển khai", so: "10+", don: ""},
     {nhan: "Ngân sách quảng cáo đã quản lý", so: "7", don: "tỷ đồng"},
     {nhan: "Ngành đã làm", phu: "thẩm mỹ, làm đẹp, nha khoa, sự kiện, khách sạn", so: "5", don: "ngành"}
   ],
   bien_lai: {ten: "DŨNG DIGITAL", noi: "TP.HCM", phieu: "PHIẾU TỔNG QUAN SỐ 0001", hua: "Mục tiêu cuối", tong: "Doanh thu", chu: "Mỗi đồng quảng cáo được theo tới lượt khách đến và doanh thu thật, không dừng ở lượt click hay tin nhắn.", cuoi: "Giữ phiếu này để đối chiếu"},
-  thuong_hieu_khac: [{ten: "K-Jin", nganh: "Thẩm mỹ"}, {ten: "Spa Tấm Ơi", nganh: "Làm đẹp"}, {ten: "Nha khoa Việt Mỹ", nganh: "Nha khoa"}],
+  thuong_hieu_khac: [{ten: "K-Jin", nganh: "Thẩm mỹ"}, {ten: "Spa Tấm Ơi", nganh: "Làm đẹp"}],
   nganh: [
     {ten: "Thẩm mỹ",   thuong_hieu: "KLA Center",                  du_an: "kla", them: [{thuong_hieu: "CORA", du_an: "cora"}]},
     {ten: "Làm đẹp",   thuong_hieu: "Human",                       du_an: "human"},
@@ -1303,9 +1304,17 @@ vi: {
     {ten: "Khách sạn", thuong_hieu: "Silverland Hotels",           du_an: "silverland"}
   ],
   hanh_trinh: [
-    {nam: "2023", noi_dung: "Bắt đầu làm digital và performance marketing, nhận dự án cho spa và thẩm mỹ ở TP.HCM."},
-    {nam: "2025", noi_dung: "Vào Silverland Hospitality. Năm 2025, doanh thu đặt phòng trên web 3 khách sạn tăng 56,5% so với 2024."},
-    {nam: "2026", noi_dung: "Triển khai thêm mảng sự kiện: K-Beauty MEETS 2026 của KBIT, 1.274 lượt đăng ký từ quảng cáo."}
+    {cot: "Full-time", muc: [
+      {tg: "11/2021 đến 08/2022", ten: "HTP Pharma, ngành dược", mo: "Quảng cáo Meta, TikTok, sàn thương mại điện tử"},
+      {tg: "05/2023 đến 09/2024", ten: "Nha khoa Việt Mỹ", mo: "Quảng cáo Meta, Google, TikTok; fanpage, website, Zalo OA"},
+      {tg: "11/2024 đến nay", ten: "Silverland Hospitality", mo: "Google Ads, SEO, GEO cho 3 khách sạn. Doanh thu đặt phòng trên web năm 2025 tăng 56,5% so với 2024, kết quả cả team.", nay: true}
+    ]},
+    {cot: "Freelance", muc: [
+      {tg: "2023", ten: "Spa và thẩm mỹ", mo: "Nhận dự án ở TP.HCM"},
+      {tg: "2026", ten: "KBIT · K-Beauty MEETS", nhan: "Sự kiện", mo: "1.274 lượt đăng ký từ quảng cáo"},
+      {tg: "2026", ten: "KLA Center, CORA", nhan: "Thẩm mỹ"},
+      {tg: "2026", ten: "Human", nhan: "Làm đẹp"}
+    ]}
   ],
   ky_nang: [{nhom: "Chuyên môn", ds: ["Phân tích dữ liệu", "Thiết kế media", "Ứng dụng AI vào công việc", "Tạo workflow", "Tin học văn phòng"]}],
   cong_cu_dan: "Xếp theo đường đi của dữ liệu, từ lúc quảng cáo chạy tới lúc lên báo cáo",
@@ -1666,13 +1675,13 @@ vi: {
 en: {
   chot: ["Meta Ads", "Google Ads", "SEO and GEO (AI search)", "GA4 and UTM", "Dashboards", "Websites and content"],
   so_lon: [
-    {nhan: "Years in marketing", phu: "digital and performance, since 2023", so: "4", don: "years"},
+    {nhan: "Years in marketing", phu: "digital and performance, since late 2021", so: "4+", don: "years"},
     {nhan: "Projects delivered", so: "10+", don: ""},
     {nhan: "Ad spend managed", so: "7", don: "billion VND"},
     {nhan: "Industries", phu: "aesthetics, beauty, dental, events, hotels", so: "5", don: "industries"}
   ],
   bien_lai: {ten: "DŨNG DIGITAL", noi: "HO CHI MINH CITY", phieu: "OVERVIEW RECEIPT NO. 0001", hua: "End goal", tong: "Revenue", chu: "Every ad is tracked through to real customer visits and revenue, not just clicks or messages.", cuoi: "Keep this receipt to check later"},
-  thuong_hieu_khac: [{ten: "K-Jin", nganh: "Aesthetics"}, {ten: "Spa Tấm Ơi", nganh: "Beauty"}, {ten: "Nha khoa Việt Mỹ", nganh: "Dental"}],
+  thuong_hieu_khac: [{ten: "K-Jin", nganh: "Aesthetics"}, {ten: "Spa Tấm Ơi", nganh: "Beauty"}],
   nganh: [
     {ten: "Aesthetics", thuong_hieu: "KLA Center",                 du_an: "kla", them: [{thuong_hieu: "CORA", du_an: "cora"}]},
     {ten: "Beauty",     thuong_hieu: "Human",                      du_an: "human"},
@@ -1680,9 +1689,17 @@ en: {
     {ten: "Hotels",     thuong_hieu: "Silverland Hotels",          du_an: "silverland"}
   ],
   hanh_trinh: [
-    {nam: "2023", noi_dung: "Started in digital and performance marketing, taking projects for spas and aesthetic clinics in Ho Chi Minh City."},
-    {nam: "2025", noi_dung: "Joined Silverland Hospitality. In 2025, web booking revenue at its 3 hotels grew 56.5% over 2024."},
-    {nam: "2026", noi_dung: "Expanded into events: KBIT's K-Beauty MEETS 2026, 1,274 sign-ups from ads."}
+    {cot: "Full-time", muc: [
+      {tg: "Nov 2021 to Aug 2022", ten: "HTP Pharma, pharmaceuticals", mo: "Meta and TikTok ads, e-commerce marketplaces"},
+      {tg: "May 2023 to Sep 2024", ten: "Nha khoa Việt Mỹ", mo: "Meta, Google and TikTok ads; Facebook page, website, Zalo OA"},
+      {tg: "Nov 2024 to present", ten: "Silverland Hospitality", mo: "Google Ads, SEO and GEO for 3 hotels. Web booking revenue in 2025 up 56.5% on 2024, a result of the whole team.", nay: true}
+    ]},
+    {cot: "Freelance", muc: [
+      {tg: "2023", ten: "Spas and aesthetic clinics", mo: "Projects in Ho Chi Minh City"},
+      {tg: "2026", ten: "KBIT · K-Beauty MEETS", nhan: "Events", mo: "1,274 sign-ups from ads"},
+      {tg: "2026", ten: "KLA Center, CORA", nhan: "Aesthetics"},
+      {tg: "2026", ten: "Human", nhan: "Beauty"}
+    ]}
   ],
   ky_nang: [{nhom: "Expertise", ds: ["Data analytics", "Media design", "Applying AI at work", "Building workflows", "Office software"]}],
   cong_cu_dan: "Ordered the way data flows, from the ad running to the report",
@@ -2073,7 +2090,7 @@ vi: {
   lenh_rong: ["Chưa có dự án khớp", "Nhắn mình, có thể mình đã làm việc tương tự"],
   f_thieu: "Bạn điền giúp mình tên và thương hiệu nhé.", f_da_mo: "Đã mở bản nháp trong Gmail, bạn xem lại rồi bấm gửi. Nếu không thấy, nhắn mình qua Zalo.",
   f_chu_de: "Nhờ xem phễu: ", f_nhan: ["Tên", "Thương hiệu", "Ngành", "Vấn đề", "Dịch vụ quan tâm"],
-  chip_svl: "Doanh thu web 3 khách sạn Silverland Bến Thành, Sakyo, Jolie theo ngày đặt: năm 2025 đạt 20,59 tỷ, tăng 56,5% so với 13,15 tỷ năm 2024. Tháng 1 đến 10/2026 đạt 22,17 tỷ, tăng 35,1% so với cùng kỳ", chip_da: "5 dự án",
+  chip_svl: "Doanh thu web 3 khách sạn Silverland Bến Thành, Sakyo, Jolie theo ngày đặt: năm 2025 đạt 20,59 tỷ, tăng 56,5% so với 13,15 tỷ năm 2024. Tháng 1 đến 10/2026 đạt 22,17 tỷ, tăng 35,1% so với cùng kỳ", chip_da: "4 dự án freelance",
   doi_ngu: {href: '?lang=en', text: 'EN', lang: 'en', aria: 'Switch to English'}
 },
 en: {
@@ -2082,7 +2099,7 @@ en: {
   pheu: {t: "Where an ad dollar goes", aria: "Illustrated 5-step funnel and the 4 things I do, in order", tang: ["Impressions", "Clicks", "Messages", "Bookings", "Visits"], roi: "biggest drop", lich: "The first 30 days, week by week",
     buoc: [["Find where you lose customers", "Measure the rate between steps and fix the steepest drop first."], ["Know where customers come from", "Tag every visit with its source so you know which ad brought it."], ["Test and keep what brings customers", "One change a week. Keep what brings real customers."], ["Report, then decide on budget", "Every number has a source and a pull date. No budget increase before we know which ads bring customers."]]},
   cl_dua: "You share", cl_nhan: "You get",
-  tieu_de: "Đào Mạnh Dũng · Digital &amp; Performance Marketing in HCMC",
+  tieu_de: "Đào Mạnh Dũng · Performance Marketing",
   mo_ta_trang: "Dũng works in digital and performance marketing in Ho Chi Minh City: ads, SEO, GEO, tracking and reporting for aesthetics, beauty, dental, events and hotels. 5 projects, ordered by the funnel step where customers dropped off.",
   so_gia_dinh: "ILLUSTRATIVE FIGURES", so_that: "REAL FIGURES",
   kiem: "VERIFIED", suy: "HYPOTHESIS",
@@ -2110,7 +2127,7 @@ en: {
   lenh_rong: ["No matching project", "Message me, I may have done something similar"],
   f_thieu: "Please add your name and brand.", f_da_mo: "Your draft should now be open in Gmail. Check it, then send. If not, message me on Zalo.",
   f_chu_de: "Funnel review request: ", f_nhan: ["Name", "Brand", "Industry", "Problem", "Service"],
-  chip_svl: "Direct web revenue of 3 Silverland hotels (Bến Thành, Sakyo, Jolie) by booking date: VND 20.59B in 2025, up 56.5% from VND 13.15B in 2024. VND 22.17B in Jan to Oct 2026, up 35.1% year on year", chip_da: "5 projects",
+  chip_svl: "Direct web revenue of 3 Silverland hotels (Bến Thành, Sakyo, Jolie) by booking date: VND 20.59B in 2025, up 56.5% from VND 13.15B in 2024. VND 22.17B in Jan to Oct 2026, up 35.1% year on year", chip_da: "4 freelance projects",
   doi_ngu: {href: '?', text: 'VI', lang: 'vi', aria: 'Chuyển sang tiếng Việt'},
   /* phần tĩnh */
   nhay: "Skip to content", logo_aria: "Dũng Digital, back to top", logo_mota: "Digital &amp; Performance Marketing",
@@ -2389,7 +2406,7 @@ $('#ds-nganh').innerHTML = DATA.nganh.map((n, i) => {
 }).join('');
 
 $('#ds-th-khac').innerHTML = DATA.thuong_hieu_khac.map(t => `<li>${esc(t.ten)}<small>${esc(t.nganh)}</small></li>`).join('');
-$('#ds-hanh-trinh').innerHTML = DATA.hanh_trinh.map((h, i) => `<li class="${h.sap ? 'sap' : ''}" style="--i:${i}"><time>${esc(h.nam)}</time><p>${esc(h.noi_dung)}</p></li>`).join('');
+$('#ds-hanh-trinh').innerHTML = DATA.hanh_trinh.map(c => `<div class="ht-cot"><h3>${esc(c.cot)}</h3><ol>${c.muc.map((h, i) => `<li${h.nay ? ' class="nay"' : ''} style="--i:${i}"><time>${esc(h.tg)}</time><h4>${esc(h.ten)}${h.nhan ? ` <small>${esc(h.nhan)}</small>` : ''}</h4>${h.mo ? `<p>${esc(h.mo)}</p>` : ''}</li>`).join('')}</ol></div>`).join('');
 $('#ds-ky-nang').innerHTML = DATA.ky_nang.map((n, g) => `<div class="kn-nhom${g === 0 ? ' dam' : ''}">${DATA.ky_nang.length > 1 ? `<h3>${esc(n.nhom)}</h3>` : ''}<ul>${n.ds.map((k, i) => `<li style="--i:${i}"><span>${esc(k)}</span></li>`).join('')}</ul></div>`).join('');
 $('#cc-dan').textContent = DATA.cong_cu_dan;
 $('#ds-cong-cu').innerHTML = DATA.cong_cu.map((n, i) => `<li style="--i:${i}"><h3><b>0${i + 1}</b>${esc(n.nhom)}</h3><ul>${n.ds.map(t => `<li>${esc(t)}</li>`).join('')}</ul></li>`).join('');
@@ -2452,7 +2469,7 @@ function minhHoa(d) {
 const vach = k => `<div class="vach" role="img" aria-label="${esc(UI.vach(k + 1, GD[k]))}">${GD.map((_, i) => `<i class="${i === k ? 'on' : ''}"></i>`).join('')}</div>`;
 $('#ds-duan').innerHTML = DATA.du_an.map((d, i) => `
   <article class="duan hien" data-so="0${i + 1}" data-buoc="${d.buoc}" data-id="${d.id}" aria-labelledby="t-${d.id}">
-    <div class="duan-tren"><span>${UI.du_an_n('0' + (i + 1))} · ${esc(d.nganh.toUpperCase())} · ${esc(d.nam)}</span><span>${UI.buoc_n(d.buoc + 1).toUpperCase()}: ${esc(GD[d.buoc].toUpperCase())}</span></div>
+    <div class="duan-tren"><span>${UI.du_an_n('0' + (i + 1))} · ${esc(d.nganh.toUpperCase())} · ${esc(d.nam)} <em class="duan-loai">${DA_FULL_TIME.includes(d.id) ? 'Full-time' : 'Freelance'}</em></span><span>${UI.buoc_n(d.buoc + 1).toUpperCase()}: ${esc(GD[d.buoc].toUpperCase())}</span></div>
     ${vach(d.buoc)}
     ${LOGO[d.id] ? `<img class="duan-logo" src="${tep(LOGO[d.id])}" alt="Logo ${esc(d.thuong_hieu)}" loading="lazy">` : ''}
     <h2 id="t-${d.id}">${esc(d.thuong_hieu)}</h2>

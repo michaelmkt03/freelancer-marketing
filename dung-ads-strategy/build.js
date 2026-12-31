@@ -20,9 +20,9 @@ const DU_AN = layHang('SLUG_DA');
 
 const META = {
   vi: {
-    '': ['Đào Mạnh Dũng · Digital & Performance Marketing tại TP.HCM', 'Dũng giúp doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách, bằng cách đối chiếu số quảng cáo với lượt đăng ký, lịch hẹn, đơn đặt phòng.'],
-    toi: ['Giới thiệu · Dũng Digital', 'Đào Mạnh Dũng làm Digital & Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking và dữ liệu. Hiện làm tại Silverland Hospitality và nhận dự án freelance.'],
-    'dich-vu': ['Gói dịch vụ · Dũng Digital', 'Phí Meta Ads, Google Ads từ 2,5 triệu mỗi kênh một tháng. SEO và GEO, chăm sóc fanpage và website báo giá theo phạm vi. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
+    '': ['Đào Mạnh Dũng · Performance Marketing', 'Meta Ads, Google Ads cho thẩm mỹ, làm đẹp, sự kiện. Đo tới lịch hẹn và doanh thu.'],
+    toi: ['Giới thiệu · Dũng Digital', 'Đào Mạnh Dũng làm Digital & Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking, dữ liệu. Hiện làm ở Silverland Hospitality, nhận freelance.'],
+    'dich-vu': ['Gói dịch vụ · Dũng Digital', 'Phí Meta, Google Ads từ 2,5 triệu/kênh/tháng. SEO, GEO, chăm fanpage, website báo giá theo phạm vi. Dữ liệu, dashboard, web bán hàng, nội dung theo dự án.'],
     'du-an': ['Dự án · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: việc đã làm và kết quả đo được.'],
     'cach-lam': ['Cách làm việc · Dũng Digital', '4 bước trong 30 ngày đầu: tìm chỗ đang mất khách, biết khách đến từ đâu, thử và giữ cái ra khách, báo cáo rồi mới tính tăng tiền.'],
     'lien-he': ['Liên hệ · Dũng Digital', 'Gửi thương hiệu và kênh đang chạy, Dũng trả lời trong 24 giờ kèm nhận xét miễn phí.'],
@@ -30,14 +30,14 @@ const META = {
     kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Digital', 'Đợt 1, cùng 25,56 triệu đồng: Meta ghi nhận 128 lượt đăng ký, danh sách đối chiếu có 471. Tổng 1.274 lượt đăng ký từ quảng cáo qua 4 đợt.'],
     kla: ['KLA Center · Phòng khám thẩm mỹ · Dũng Digital', 'Tháng 9/2026, Pico + Meso thu 25,92 triệu đồng từ 10,54 triệu đồng quảng cáo, còn triệt lông thu 2,16 triệu đồng từ 8,38 triệu đồng.'],
     cora: ['CORA · Phòng khám thẩm mỹ · Dũng Digital', '51 tin nhắn, gần như không có khách đến khám. Thông điệp được đổi thế nào, và kế hoạch 30 ngày đề xuất cho cắt mí.'],
-    silverland: ['Silverland Hotels · Dũng Digital', 'Phát hiện Google Ads tính một lượt đặt phòng hai lần, đối chiếu theo từng mã đặt phòng. Doanh thu web 3 khách sạn tháng 1 đến 10/2026 tăng 35,1% so với cùng kỳ.']
+    silverland: ['Silverland Hotels · Dũng Digital', 'Phát hiện Google Ads tính một lượt đặt phòng hai lần, đối chiếu theo mã đặt phòng. Doanh thu web 3 khách sạn tháng 1 đến 10/2026 tăng 35,1% so với cùng kỳ.']
   },
   en: {
-    '': ['Đào Mạnh Dũng · Digital & Performance Marketing in HCMC', 'Dũng helps service businesses see which ads lead to bookings and sales, by matching ad numbers against real sign-ups, appointments and bookings.'],
-    toi: ['About · Dũng Digital', 'Đào Mạnh Dũng works in digital and performance marketing: Meta and Google Ads, SEO, GEO, tracking and data. Currently at Silverland Hospitality, with freelance projects on the side.'],
-    'dich-vu': ['Service plans · Dũng Digital', 'Meta Ads and Google Ads fees from VND 2.5M per channel a month. SEO and GEO, and page and site care, quoted by scope. Data analysis and dashboards, sales websites and brand content as projects.'],
+    '': ['Đào Mạnh Dũng · Performance Marketing', 'Meta and Google Ads for aesthetics, beauty and events, tracked to bookings and revenue.'],
+    toi: ['About · Dũng Digital', 'Đào Mạnh Dũng works in digital and performance marketing: Meta and Google Ads, SEO, GEO, tracking, data. At Silverland Hospitality, plus freelance work.'],
+    'dich-vu': ['Service plans · Dũng Digital', 'Meta and Google Ads fees from VND 2.5M/channel/month. SEO, GEO, page and site care quoted by scope. Data, dashboards, sales sites, content as projects.'],
     'du-an': ['Projects · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: the work and the measured results.'],
-    'cach-lam': ['Process · Dũng Digital', '4 steps in the first 30 days: find where you lose customers, know where customers come from, test and keep what brings customers, report, then decide on budget.'],
+    'cach-lam': ['Process · Dũng Digital', '4 steps in the first 30 days: find where you lose customers, know where they come from, test and keep what brings customers, report, then decide on budget.'],
     'lien-he': ['Contact · Dũng Digital', 'Send your brand and the channels you run. Dũng replies within 24 hours with free first feedback.'],
     human: ['Human · K-Beauty Expo 2026 · Dũng Digital', '284,170 people reached over a 3-day trade show, on VND 4.9 million in ad spend.'],
     kbit: ['KBIT · K-Beauty MEETS 2026 · Dũng Digital', 'Flight 1, same VND 25.56M: Meta recorded 128 sign-ups, the matched list had 471. 1,274 sign-ups from ads across 4 flights.'],
