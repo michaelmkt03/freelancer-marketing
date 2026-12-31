@@ -536,7 +536,7 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .pheu-buoc i{position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--nhan);transform:scaleX(0);transform-origin:left}
 .pheu.chay .pheu-buoc button[aria-pressed="true"] i{animation:tien var(--t,3.8s) linear forwards}
 @keyframes tien{to{transform:none}}
-@media (max-width:560px){.pheu-dau{flex-direction:column;gap:4px}.pheu-than{grid-template-columns:1fr}.pheu svg{max-width:290px;margin:0 auto}.pheu{padding:16px}.pheu .the-roi{transform:translateX(8px)}}
+@media (max-width:560px){.pheu-dau{flex-direction:column;gap:4px}.pheu-than{grid-template-columns:1fr}.pheu svg{max-width:290px;margin:0 auto}.pheu{padding:16px}}
 @media (prefers-reduced-motion:reduce){.pheu *{animation:none!important}}
 
 
@@ -1303,7 +1303,7 @@ vi: {
     {ten: "Thử và giữ cái ra khách", thoi_gian: "Tuần 2 đến 4", noi_dung: "Mỗi tuần mình thử một thay đổi. Tiền chỉ dồn vào nhóm quảng cáo đã ra khách thật.", dua: "Hình, video (phí quảng cáo không gồm làm hình, quay dựng)", duoc: "Biết quảng cáo nào ra khách thật"},
     {ten: "Báo cáo, rồi mới tính tăng tiền", thoi_gian: "Định kỳ", noi_dung: "Mình ghi rõ điều gì đã kiểm chứng, điều gì còn là dự đoán. Chưa biết khách đến từ đâu thì chưa tăng ngân sách.", dua: "Số khách đã đến, đã mua", duoc: "Báo cáo một trang theo tuần hoặc tháng, tuỳ gói"}
   ],
-  truc_tuan: {nhan: "30 ngày đầu", tuan: ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4", "Sau đó"]},
+  truc_tuan: {nhan: "Bước", tuan: ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4", "Sau đó"]},
   giai_doan: ["Hiển thị", "Click", "Liên hệ", "Đặt lịch", "Doanh thu"],
   nganh_form: ["Thẩm mỹ", "Làm đẹp", "Nha khoa", "Sự kiện", "Khách sạn", "Ngành khác"],
 
@@ -1651,7 +1651,7 @@ en: {
     {ten: "Test and keep what brings customers", thoi_gian: "Weeks 2 to 4", noi_dung: "I test one change a week. Budget only goes to ads that have brought real customers.", dua: "Images and video (ad fees do not cover design or video production)", duoc: "Which ads bring real customers"},
     {ten: "Report, then decide on budget", thoi_gian: "Ongoing", noi_dung: "I mark what is verified and what is still a guess. No budget increase until we know where customers come from.", dua: "How many customers visited and bought", duoc: "A one-page report, weekly or monthly depending on the plan"}
   ],
-  truc_tuan: {nhan: "First 30 days", tuan: ["Week 1", "Week 2", "Week 3", "Week 4", "After"]},
+  truc_tuan: {nhan: "Step", tuan: ["Week 1", "Week 2", "Week 3", "Week 4", "After"]},
   giai_doan: ["Impression", "Click", "Lead", "Booking", "Revenue"],
   nganh_form: ["Aesthetics", "Beauty", "Dental", "Events", "Hotels", "Other"],
 
@@ -2101,7 +2101,7 @@ $('#ds-chot').innerHTML = DATA.chot.map(c => `<li>${esc(c)}</li>`).join('');
     <div class="pheu-than">
       <svg viewBox="0 0 290 268" aria-hidden="true"><defs><linearGradient id="pheu-gr" x1="0" x2="1"><stop offset="0" stop-color="rgba(14,17,22,.13)"/><stop offset=".55" stop-color="rgba(14,17,22,.03)"/><stop offset="1" stop-color="rgba(14,17,22,.1)"/></linearGradient></defs>
         ${tang}
-        <g class="the-roi"><rect x="${CX - RX[ROI + 1] - 96}" y="${yRoi - 30}" width="${P.roi.length * 6.2 + 14}" height="17" rx="8.5"/><text x="${CX - RX[ROI + 1] - 89}" y="${yRoi - 18.5}">${esc(P.roi)}</text></g>
+        <g class="the-roi"><rect x="193" y="${yRoi + H}" width="${P.roi.length * 6.2 + 14}" height="17" rx="8.5"/><text x="200" y="${yRoi + H + 11.5}">${esc(P.roi)}</text></g>
         <line class="pheu-quet" x1="${CX - 92}" y1="${TOP - 8}" x2="${CX + 92}" y2="${TOP - 8}"/>
         <g class="hat"></g></svg>
       <div><ol class="pheu-buoc">${P.buoc.map((b, i) => `<li><button type="button" data-pha="${i}" aria-pressed="false"><span>0${i + 1}</span><b>${esc(b[0])}</b><small>${esc(b[1])}</small><i></i></button></li>`).join('')}</ol>
