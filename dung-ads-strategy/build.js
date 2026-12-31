@@ -22,7 +22,7 @@ const META = {
   vi: {
     '': ['Đào Mạnh Dũng · Digital & Performance Marketing tại TP.HCM', 'Dũng giúp doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách, bằng cách đối chiếu số quảng cáo với lượt đăng ký, lịch hẹn, đơn đặt phòng.'],
     toi: ['Giới thiệu · Dũng Digital', 'Đào Mạnh Dũng làm Digital & Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking và dữ liệu. Hiện làm tại Silverland Hospitality và nhận dự án freelance.'],
-    'dich-vu': ['Gói dịch vụ · Dũng Digital', 'Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website theo gói tháng, báo giá theo phạm vi. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
+    'dich-vu': ['Gói dịch vụ · Dũng Digital', 'Phí Meta Ads, Google Ads từ 2,5 triệu mỗi kênh một tháng. SEO và GEO, chăm sóc fanpage và website báo giá theo phạm vi. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
     'du-an': ['Dự án · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: việc đã làm và kết quả đo được.'],
     'cach-lam': ['Cách làm việc · Dũng Digital', '4 bước: chẩn đoán trong 3 ngày, sửa tracking, test mỗi tuần, báo cáo bằng số đã đối chiếu.'],
     'lien-he': ['Liên hệ · Dũng Digital', 'Gửi thương hiệu và kênh đang chạy, Dũng trả lời trong 24 giờ kèm nhận xét miễn phí.'],
@@ -35,7 +35,7 @@ const META = {
   en: {
     '': ['Đào Mạnh Dũng · Digital & Performance Marketing in HCMC', 'Dũng helps service businesses see which ads lead to bookings and sales, by matching ad numbers against real sign-ups, appointments and bookings.'],
     toi: ['About · Dũng Digital', 'Đào Mạnh Dũng works in digital and performance marketing: Meta and Google Ads, SEO, GEO, tracking and data. Currently at Silverland Hospitality, with freelance projects on the side.'],
-    'dich-vu': ['Service plans · Dũng Digital', 'Monthly plans for Meta Ads, Google Ads, SEO and GEO, and page and site care, quoted by scope. Data analysis and dashboards, sales websites and brand content as projects.'],
+    'dich-vu': ['Service plans · Dũng Digital', 'Meta Ads and Google Ads fees from VND 2.5M per channel a month. SEO and GEO, and page and site care, quoted by scope. Data analysis and dashboards, sales websites and brand content as projects.'],
     'du-an': ['Projects · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: the work and the measured results.'],
     'cach-lam': ['Process · Dũng Digital', '4 steps: a 3-day diagnosis, tracking fixes, weekly tests, and reports with reconciled numbers.'],
     'lien-he': ['Contact · Dũng Digital', 'Send your brand and the channels you run. Dũng replies within 24 hours with free first feedback.'],

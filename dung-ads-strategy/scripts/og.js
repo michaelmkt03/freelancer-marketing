@@ -18,7 +18,7 @@ const LINK_FONT = FONT ? '' : '<link href="https://fonts.googleapis.com/css2?fam
 const ANH = {
   vi: {
     home: {chan_dung: true, nhan: 'DIGITAL & PERFORMANCE MARKETING · TP.HCM', tieu: 'Đào Mạnh Dũng', nghieng: 'Khách rơi ở đâu, mình sửa ở đó', the: ['HỒ SƠ', 'SỐ 0001'], ky: ['Meta Ads', 'Google Ads', 'SEO, GEO', 'Tracking', 'Dashboard']},
-    'dich-vu': {nhan: 'GÓI DỊCH VỤ', tieu: 'Gói dịch vụ', nghieng: 'từ cơ bản tới nâng cao', so: 'Báo giá theo phạm vi', so_nhan: 'Meta Ads, Google Ads, SEO và GEO, fanpage và website'},
+    'dich-vu': {nhan: 'GÓI DỊCH VỤ', tieu: 'Gói dịch vụ', nghieng: 'từ cơ bản tới nâng cao', so: 'Từ 2,5 tr', so_nhan: 'phí Meta Ads, Google Ads mỗi kênh mỗi tháng. Dịch vụ khác báo giá theo phạm vi'},
     human: {nhan: 'DỰ ÁN 01 · LÀM ĐẸP', tieu: 'Human', nghieng: 'Gian hàng hội chợ làm đẹp 3 ngày', so: '284.170', so_nhan: 'người tiếp cận, 1.123 đ mỗi lượt xem trang'},
     kbit: {nhan: 'DỰ ÁN 02 · SỰ KIỆN', tieu: 'KBIT', nghieng: 'Sự kiện làm đẹp, 4 đợt đăng ký', so: '128 → 471', so_nhan: 'lượt đăng ký đợt 1: Meta ghi nhận và danh sách đối chiếu'},
     kla: {nhan: 'DỰ ÁN 03 · THẨM MỸ', tieu: 'KLA Center', nghieng: 'Phòng khám thẩm mỹ', so: '2,46 và 0,26', so_nhan: 'doanh thu trên mỗi đồng quảng cáo: Pico + Meso và triệt lông, tháng 9/2026'},
@@ -27,7 +27,7 @@ const ANH = {
   },
   en: {
     home: {chan_dung: true, nhan: 'DIGITAL & PERFORMANCE MARKETING · HCMC', tieu: 'Đào Mạnh Dũng', nghieng: 'See which ads lead to bookings and sales', the: ['PROFILE', 'NO. 0001'], ky: ['Meta Ads', 'Google Ads', 'SEO, GEO', 'Tracking', 'Dashboards']},
-    'dich-vu': {nhan: 'SERVICE PLANS', tieu: 'Service plans', nghieng: 'from basic to advanced', so: 'Quoted by scope', so_nhan: 'Meta Ads, Google Ads, SEO and GEO, page and site care'},
+    'dich-vu': {nhan: 'SERVICE PLANS', tieu: 'Service plans', nghieng: 'from basic to advanced', so: 'From VND 2.5M', so_nhan: 'Meta Ads and Google Ads fee per channel a month. Other services quoted by scope'},
     human: {nhan: 'PROJECT 01 · BEAUTY', tieu: 'Human', nghieng: 'A booth at a 3-day beauty trade show', so: '284,170', so_nhan: 'people reached, VND 1,123 per landing page view'},
     kbit: {nhan: 'PROJECT 02 · EVENTS', tieu: 'KBIT', nghieng: 'A beauty event, 4 sign-up flights', so: '128 → 471', so_nhan: 'flight 1 sign-ups: Meta recorded vs the matched list'},
     kla: {nhan: 'PROJECT 03 · AESTHETICS', tieu: 'KLA Center', nghieng: 'An aesthetics clinic', so: '2.46 vs 0.26', so_nhan: 'revenue per VND of ad spend: Pico + Meso vs hair removal, Sep 2026'},

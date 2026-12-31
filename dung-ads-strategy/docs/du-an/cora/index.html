@@ -1047,7 +1047,7 @@ p,li,dd{text-wrap:pretty}
 <section class="muc dv-trang" id="dich-vu" data-trang="dich-vu" aria-labelledby="h-dv">
   <div class="wrap">
     <div class="muc-dau hien"><span class="muc-so">02 / 05</span><h2 id="h-dv" data-t="h_dv">Gói dịch vụ <em>từ cơ bản tới nâng cao</em></h2></div>
-    <p class="dv-dan hien" data-t="dv_dan">Chọn dịch vụ, kéo tới mức bạn cần: ngân sách quảng cáo hoặc số bài mỗi tháng. Gói phù hợp hiện ra ngay, phí báo giá theo phạm vi.</p>
+    <p class="dv-dan hien" data-t="dv_dan">Chọn dịch vụ, kéo tới mức bạn cần: ngân sách quảng cáo hoặc số bài mỗi tháng. Gói phù hợp hiện ra ngay. Meta Ads và Google Ads có phí theo ngân sách, dịch vụ khác báo giá theo phạm vi.</p>
     <h2 class="dv-h" id="dv-goi" data-t="dv_h1">Gói theo tháng</h2>
     <a class="chua-ro" id="chua-ro" href="#lien-he" data-t="chua_ro_lk">Chưa rõ nên chọn dịch vụ nào? <b>Gửi tình hình, mình gợi ý gói</b> <span aria-hidden="true">→</span></a>
     <div class="kenh-tab" id="kenh-tab" role="tablist" aria-label="Chọn dịch vụ" data-t-aria="kenh_aria"></div>
@@ -1291,15 +1291,18 @@ vi: {
     phi_cot: ["Cách tính", "Áp dụng cho", "Chi tiết"],
     ns: "Ngân sách quảng cáo mỗi tháng", bai: "Số bài viết mỗi tháng", don_ns: "triệu đồng", don_bai: "bài viết mỗi tháng", tren: "Trên 60 triệu",
     moc: ["dưới 10 triệu", "10 đến 30 triệu", "31 đến 60 triệu", "trên 60 triệu"], moc_bai: ["2 bài", "4 bài", "8 bài"], moc_tren: "Ngân sách lớn",
-    bao_cao: "Báo cáo tháng cho bạn thấy:",
-    goi_y: "Kéo tới mức bạn đang chi, gói hợp với ngân sách đó hiện ra bên cạnh.", goi_y_bai: "Kéo tới số bài bạn cần mỗi tháng. SEO và GEO ký tối thiểu 3 tháng.",
-    muc_n: (i, n) => `MỨC ${i} / ${n}`,
+    phi_moc: f => f.pt ? `${f.pt}%, tối thiểu ${so(f.min)} tr` : `${so(f.v)} tr/tháng`,
+    tr: v => `${so(+v.toFixed(1))} triệu đ`, ns_tra: n => `Ngân sách trả cho ${n}`, phi_dv: "Phí dịch vụ của mình", tong: "Tổng mỗi tháng",
+    tong_aria: (a, b, c, n) => `Ngân sách ${a} trả cho ${n}, cộng phí dịch vụ ${b}, tổng ${c} mỗi tháng`, bao_cao: "Báo cáo tháng cho bạn thấy:",
+    phi_pt: f => `mỗi tháng, bằng ${f.pt}% ngân sách thực chi, tối thiểu ${Math.round(f.min * 1e6).toLocaleString('vi-VN')} đ`,
+    goi_y: "Kéo tới mức bạn đang chi, gói hợp với ngân sách đó và phí hiện ra bên cạnh.", goi_y_bai: "Kéo tới số bài bạn cần mỗi tháng. SEO và GEO ký tối thiểu 3 tháng.",
+    muc_n: (i, n) => `MỨC ${i} / ${n}`, theo_ns: "THEO NGÂN SÁCH", tien: v => `${Math.round(v * 1e6).toLocaleString('vi-VN')} đ`,
     gom_truoc: (n, c) => `Gồm toàn bộ ${c} việc của gói ${n}`, gia_tri: (v, g) => `${v} triệu đồng, gói ${g}`, gia_tri_bai: (v, g) => `${v} bài, gói ${g}`},
   goi_kenh: [
-    {ma: "facebook", ten: "Meta Ads", mo: "Facebook và Instagram", vd: "kla", nen_tang: "Meta",
+    {ma: "facebook", ten: "Meta Ads", mo: "Facebook và Instagram", vd: "kla", nen_tang: "Meta", tren_pt: 10, tren_min: 6,
      khong_gom: "thiết kế hình, quay dựng video, viết và đăng bài fanpage hằng ngày (có gói Fanpage, website riêng), ngân sách quảng cáo.",
      muc: [
-      {ten: "Cơ bản", ngan_sach: "Ngân sách quảng cáo dưới 10 triệu đồng mỗi tháng",
+      {ten: "Cơ bản", phi: 2.5, don_vi: "mỗi tháng", ngan_sach: "Ngân sách quảng cáo dưới 10 triệu đồng mỗi tháng",
        gom: ["Rà soát và tối ưu fanpage: ảnh bìa, giới thiệu, nút hành động, tin nhắn chào, trả lời nhanh, câu hỏi thường gặp",
              "Kết nối Business Manager, tài khoản quảng cáo, Instagram, cài Meta Pixel",
              "Nghiên cứu tệp khách và quảng cáo của 3 đối thủ trên Thư viện quảng cáo Meta",
@@ -1308,7 +1311,7 @@ vi: {
              "Theo dõi và tối ưu 2 lần mỗi tuần",
              "Kịch bản trả lời tin nhắn mẫu cho người trực page",
              "Báo cáo tháng: chi phí, tin nhắn, chi phí mỗi tin nhắn, số khách chốt"]},
-      {ten: "Tiêu chuẩn", ngan_sach: "Ngân sách quảng cáo 10 đến 30 triệu đồng mỗi tháng",
+      {ten: "Tiêu chuẩn", phi: 4, don_vi: "mỗi tháng", ngan_sach: "Ngân sách quảng cáo 10 đến 30 triệu đồng mỗi tháng",
        gom: ["Content plan chi tiết: tiêu đề và ý chính 12 bài mỗi tháng",
              "Brief hình và video cho 6 đến 8 mẫu quảng cáo, test mẫu mới mỗi tuần",
              "Tệp remarketing (người đã nhắn, tương tác, xem video) và tệp tương tự",
@@ -1316,31 +1319,31 @@ vi: {
              "Tối ưu mỗi ngày làm việc",
              "Đọc hội thoại inbox mỗi tháng, góp ý kịch bản chốt khách",
              "Báo cáo tuần và báo cáo tháng"]},
-      {ten: "Nâng cao", ngan_sach: "Ngân sách quảng cáo 31 đến 60 triệu đồng mỗi tháng",
+      {ten: "Nâng cao", phi: 5.5, don_vi: "mỗi tháng", ngan_sach: "Ngân sách quảng cáo 31 đến 60 triệu đồng mỗi tháng",
        gom: ["Phễu đủ 3 tầng: nhận diện, cân nhắc, chuyển đổi, tách theo từng dịch vụ hoặc sản phẩm",
              "10 đến 15 mẫu quảng cáo mỗi tháng, test thông điệp và trang đích",
              "Kế hoạch ưu đãi theo mùa và dịp lễ",
              "Dashboard tự cập nhật: chi phí, lead, lịch hẹn, doanh thu",
              "Họp review 2 tuần một lần"]}
      ]},
-    {ma: "google", ten: "Google Ads", mo: "Search, Performance Max, YouTube", vd: "silverland", nen_tang: "Google",
+    {ma: "google", ten: "Google Ads", mo: "Search, Performance Max, YouTube", vd: "silverland", nen_tang: "Google", tren_pt: 10, tren_min: 6,
      khong_gom: "thiết kế hình, quay dựng video, làm mới trang đích, ngân sách quảng cáo.",
      muc: [
-      {ten: "Cơ bản", ngan_sach: "Ngân sách quảng cáo dưới 10 triệu đồng mỗi tháng",
+      {ten: "Cơ bản", phi: 2.5, don_vi: "mỗi tháng", ngan_sach: "Ngân sách quảng cáo dưới 10 triệu đồng mỗi tháng",
        gom: ["Kiểm tra hoặc tạo tài khoản, liên kết GA4 và Google Business Profile",
              "Cài chuyển đổi: gọi điện, form, Zalo",
              "Nghiên cứu từ khoá và danh sách từ khoá phủ định",
              "1 đến 2 chiến dịch Search: viết quảng cáo, sitelink, callout, tiện ích gọi",
              "Rà cụm từ tìm kiếm và thêm từ khoá phủ định mỗi tuần",
              "Báo cáo tháng"]},
-      {ten: "Tiêu chuẩn", ngan_sach: "Ngân sách quảng cáo 10 đến 30 triệu đồng mỗi tháng",
+      {ten: "Tiêu chuẩn", phi: 4, don_vi: "mỗi tháng", ngan_sach: "Ngân sách quảng cáo 10 đến 30 triệu đồng mỗi tháng",
        gom: ["Thêm Performance Max hoặc Demand Gen, và remarketing",
              "Giá thầu theo CPA hoặc ROAS mục tiêu",
              "Góp ý trang đích: nội dung khớp quảng cáo, tốc độ tải, form",
              "Theo dõi đối thủ cùng đấu giá",
              "Gắn nguồn quảng cáo vào từng lead, đối chiếu với số lịch hẹn thật",
              "Báo cáo tuần"]},
-      {ten: "Nâng cao", ngan_sach: "Ngân sách quảng cáo 31 đến 60 triệu đồng mỗi tháng",
+      {ten: "Nâng cao", phi: 5.5, don_vi: "mỗi tháng", ngan_sach: "Ngân sách quảng cáo 31 đến 60 triệu đồng mỗi tháng",
        gom: ["Chạy nhiều thị trường, nhiều ngôn ngữ, thêm YouTube",
              "Đối soát chuyển đổi với CRM hoặc hệ thống đặt lịch, đặt phòng",
              "Dashboard tự cập nhật",
@@ -1636,15 +1639,18 @@ en: {
     phi_cot: ["Billing", "Applies to", "Details"],
     ns: "Your monthly ad budget", bai: "Articles per month", don_ns: "million VND", don_bai: "articles a month", tren: "Above 60M",
     moc: ["under 10M", "10M to 30M", "31M to 60M", "above 60M"], moc_bai: ["2 articles", "4 articles", "8 articles"], moc_tren: "Large budget",
-    bao_cao: "Your monthly report shows:",
-    goi_y: "Drag to what you spend now. The plan that fits that budget shows up alongside.", goi_y_bai: "Drag to how many articles you need a month. SEO and GEO run for at least 3 months.",
-    muc_n: (i, n) => `TIER ${i} / ${n}`,
+    phi_moc: f => f.pt ? `${f.pt}%, min VND ${f.min}M` : `VND ${f.v}M/mo`,
+    tr: v => `VND ${+v.toFixed(1)}M`, ns_tra: n => `Ad budget, paid to ${n}`, phi_dv: "My service fee", tong: "Total per month",
+    tong_aria: (a, b, c, n) => `Budget ${a} paid to ${n}, plus a ${b} service fee, total ${c} a month`, bao_cao: "Your monthly report shows:",
+    phi_pt: f => `a month, ${f.pt}% of actual spend, minimum VND ${f.min}M`,
+    goi_y: "Drag to what you spend now. The plan that fits that budget, and its fee, show up alongside.", goi_y_bai: "Drag to how many articles you need a month. SEO and GEO run for at least 3 months.",
+    muc_n: (i, n) => `TIER ${i} / ${n}`, theo_ns: "BY SPEND", tien: v => `VND ${+(v).toFixed(2)}M`,
     gom_truoc: (n, c) => `Everything in ${n} (${c} items)`, gia_tri: (v, g) => `VND ${v} million, ${g} plan`, gia_tri_bai: (v, g) => `${v} articles, ${g} plan`},
   goi_kenh: [
-    {ma: "facebook", ten: "Meta Ads", mo: "Facebook and Instagram", vd: "kla", nen_tang: "Meta",
+    {ma: "facebook", ten: "Meta Ads", mo: "Facebook and Instagram", vd: "kla", nen_tang: "Meta", tren_pt: 10, tren_min: 6,
      khong_gom: "graphic design, video production, writing and posting daily page content (see the Page and site plans), ad spend.",
      muc: [
-      {ten: "Basic", ngan_sach: "Ad budget under VND 10M a month",
+      {ten: "Basic", phi: 2.5, don_vi: "per month", ngan_sach: "Ad budget under VND 10M a month",
        gom: ["Facebook page review and clean-up: cover, about, action button, greeting, saved replies, FAQs",
              "Business Manager, ad account and Instagram connected, Meta Pixel installed",
              "Audience research and a look at 3 competitors in the Meta Ad Library",
@@ -1653,7 +1659,7 @@ en: {
              "Monitoring and optimisation twice a week",
              "A sample reply script for whoever answers your inbox",
              "A monthly report: spend, messages, cost per message, customers closed"]},
-      {ten: "Standard", ngan_sach: "Ad budget VND 10M to 30M a month",
+      {ten: "Standard", phi: 4, don_vi: "per month", ngan_sach: "Ad budget VND 10M to 30M a month",
        gom: ["A detailed content plan: headline and key points for 12 posts a month",
              "Image and video briefs for 6 to 8 ads, new ads tested every week",
              "Remarketing audiences (people who messaged, engaged or watched) and lookalikes",
@@ -1661,31 +1667,31 @@ en: {
              "Optimisation every working day",
              "A monthly read of inbox conversations, with feedback on your closing script",
              "Weekly and monthly reports"]},
-      {ten: "Advanced", ngan_sach: "Ad budget VND 31M to 60M a month",
+      {ten: "Advanced", phi: 5.5, don_vi: "per month", ngan_sach: "Ad budget VND 31M to 60M a month",
        gom: ["A full 3-stage funnel: awareness, consideration, conversion, split by service or product",
              "10 to 15 ads a month, with message and landing page tests",
              "A seasonal and holiday offer plan",
              "A self-updating dashboard: spend, leads, bookings, revenue",
              "A review call every 2 weeks"]}
      ]},
-    {ma: "google", ten: "Google Ads", mo: "Search, Performance Max, YouTube", vd: "silverland", nen_tang: "Google",
+    {ma: "google", ten: "Google Ads", mo: "Search, Performance Max, YouTube", vd: "silverland", nen_tang: "Google", tren_pt: 10, tren_min: 6,
      khong_gom: "graphic design, video production, rebuilding landing pages, ad spend.",
      muc: [
-      {ten: "Basic", ngan_sach: "Ad budget under VND 10M a month",
+      {ten: "Basic", phi: 2.5, don_vi: "per month", ngan_sach: "Ad budget under VND 10M a month",
        gom: ["Account check or setup, linked to GA4 and Google Business Profile",
              "Conversion tracking for calls, forms and Zalo",
              "Keyword research and a negative keyword list",
              "1 to 2 Search campaigns: ad copy, sitelinks, callouts, call extension",
              "Weekly search term review and negative keywords",
              "A monthly report"]},
-      {ten: "Standard", ngan_sach: "Ad budget VND 10M to 30M a month",
+      {ten: "Standard", phi: 4, don_vi: "per month", ngan_sach: "Ad budget VND 10M to 30M a month",
        gom: ["Performance Max or Demand Gen added, plus remarketing",
              "Target CPA or target ROAS bidding",
              "Landing page feedback: message match, load speed, forms",
              "Auction insights on competitors",
              "The ad source attached to every lead, checked against real bookings",
              "Weekly reports"]},
-      {ten: "Advanced", ngan_sach: "Ad budget VND 31M to 60M a month",
+      {ten: "Advanced", phi: 5.5, don_vi: "per month", ngan_sach: "Ad budget VND 31M to 60M a month",
        gom: ["Multiple markets and languages, plus YouTube",
              "Conversions reconciled with your CRM or booking system",
              "A self-updating dashboard",
@@ -1959,7 +1965,7 @@ en: {
   nav_aria: "Main sections", nav0: "Home", nav1: "About", nav5: "Services", nav5_ngan: "Services", nav1_ngan: "About", nav6: "Data", nav2: "Work", nav3: "Process", nav4: "Contact",
   tq_so: "OVERVIEW", h_tq: "Data-led thinking, <em>every touchpoint optimised</em>", loi_tat_aria: "Pages",
   h_dv: "Service plans, <em>from basic to advanced</em>",
-  dv_dan: "Pick a service and drag to what you need: your ad budget or posts per month. The matching plan shows up right away, and the fee is quoted by scope.",
+  dv_dan: "Pick a service and drag to what you need: your ad budget or posts per month. The matching plan shows up right away. Meta Ads and Google Ads show a fee based on your ad budget, other services are quoted by scope.",
   dv_chon_aria: "Jump to", dv_h1: "Monthly plans", dv_h2: "Bundles", dv_h5: "One-off services", dv_h3: "How billing works", dv_h4: "What I commit to", kenh_aria: "Choose a service",
   dv_ghi: "Quotes exclude ad spend, which is paid directly to Meta and Google through accounts in your company's name.",
   f_dv: "SERVICE YOU'RE INTERESTED IN",
@@ -2116,12 +2122,16 @@ $('#ds-loi-tat').innerHTML = DATA.loi_tat.map((l, i) => `<a class="hien" href="#
   const N = DATA.dv_nhan, K = DATA.goi_kenh, tenDa = id => DATA.du_an.find(x => x.id === id).thuong_hieu;
   $('#kenh-tab').innerHTML = K.map((k, i) => `<button type="button" role="tab" id="tab-${k.ma}" aria-controls="pan-kenh" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><b>${esc(k.ten)}</b><span>${esc(k.mo)}</span></button>`).join('');
   /* mỗi vùng trên thanh rộng bằng nhau: 3 đến 9, 10 đến 30, 31 đến 60, 61 đến 150 triệu.
-     Số hiện ra luôn khớp vùng, nên cùng một con số không ra hai gói. */
+     Số hiện ra luôn khớp vùng, nên cùng một con số không ra hai mức giá. */
   const VUNG = [[3, 9], [10, 30], [31, 60], [61, 150]], SEO_BAI = [2, 4, 8];
   const laSeo = k => k.ma === 'seo' || !!k.bai, baiCua = k => k.bai || SEO_BAI, soVung = k => laSeo(k) ? 3 : 4;
   const giaTri = (k, p) => laSeo(k) ? baiCua(k)[p] : (() => { const z = Math.min(3, Math.floor(p / 100)), [a, b] = VUNG[z]; return a + Math.floor((b - a + 1) * (p - z * 100) / 100); })();
   const vungCua = (k, p) => laSeo(k) ? p : Math.min(3, Math.floor(p / 100));
   const VI_TRI = {facebook: 150, google: 150, seo: 1, 'cham-soc': 0};
+  /* phí chỉ có ở kênh khai tren_pt (Meta, Google): phi (cố định theo gói), tren_pt + tren_min (trên 60 triệu: phần trăm, có mức tối thiểu).
+     Kênh khác báo giá theo phạm vi. */
+  const phiCua = (k, z, v) => z === 3 ? {pt: k.tren_pt, min: k.tren_min, v: v == null ? null : Math.max(v * k.tren_pt / 100, k.tren_min)} : {v: k.muc[z].phi};
+  window.__phiCua = (ma, v) => { const k = K.find(x => x.ma === ma), z = v < 10 ? 0 : v <= 30 ? 1 : v <= 60 ? 2 : 3, f = phiCua(k, z, v); return {goi: k.muc[Math.min(z, 2)].ten, phi: +f.v.toFixed(2), tong: +(v + f.v).toFixed(2)}; };
   $('#kenh-noi-dung').innerHTML = `<div id="pan-kenh" role="tabpanel" aria-labelledby="tab-${K[0].ma}">
     <div class="may" id="may-goi">
       <div class="may-trai">
@@ -2139,7 +2149,11 @@ $('#ds-loi-tat').innerHTML = DATA.loi_tat.map((l, i) => `<a class="hien" href="#
   let kenh = K[0], vungTruoc = -1;
   const keo = $('#may-keo');
   const veThe = (k, p) => {
-    const v = giaTri(k, p), z = vungCua(k, p), j = Math.min(z, 2), m = k.muc[j];
+    const v = giaTri(k, p), z = vungCua(k, p), j = Math.min(z, 2), m = k.muc[j], tren = z === 3;
+    const f = k.tren_pt ? phiCua(k, z, v) : null;
+    const gia = f ? N.tien(f.v) : DATA.dv_du_an.nhan_gia;
+    const donVi = f ? `<small>${esc(f.pt ? N.phi_pt(f) : m.don_vi)}</small>` : '';
+    const tong = f ? `<dl class="t-tong" aria-label="${esc(N.tong_aria(N.tr(v), N.tr(f.v), N.tr(v + f.v), k.nen_tang))}"><div><dt>${esc(N.ns_tra(k.nen_tang))}</dt><dd>${esc(N.tr(v))}</dd></div><div><dt>${esc(N.phi_dv)}</dt><dd>+ ${esc(N.tr(f.v))}</dd></div><div class="cong"><dt>${esc(N.tong)}</dt><dd>${esc(N.tr(v + f.v))}</dd></div></dl>` : '';
     const baoCao = m.bao_cao ? `<p class="t-bc"><b>${esc(N.bao_cao)}</b> ${esc(m.bao_cao)}</p>` : '';
     const truoc = j ? k.muc.slice(0, j).flatMap(x => x.gom) : [];
     $('#may-so').textContent = v; $('#may-don').textContent = laSeo(k) ? (k.don || N.don_bai) : N.don_ns;
@@ -2147,12 +2161,12 @@ $('#ds-loi-tat').innerHTML = DATA.loi_tat.map((l, i) => `<a class="hien" href="#
     const n = soVung(k);
     [...$('#may-vach').children].forEach((el, i) => { el.classList.toggle('on', i === z); el.style.setProperty('--d', laSeo(k) ? (i <= z ? '100%' : '0%') : (i < z ? '100%' : i > z ? '0%' : `${Math.max(4, p - i * 100)}%`)); });
     [...$('#may-moc').children].forEach((el, i) => el.classList.toggle('on', i === z));
-    $('#may-the').innerHTML = `<p class="t-so"><span>${esc(k.ten.toUpperCase())} · ${N.muc_n(j + 1, 3)}</span></p>
+    $('#may-the').innerHTML = `<p class="t-so"><span>${esc(k.ten.toUpperCase())} · ${N.muc_n(j + 1, 3)}</span>${tren ? `<i>${esc(N.theo_ns)}</i>` : ''}</p>
       <h3>${esc(m.ten)}</h3>
-      <div class="gia"><strong>${esc(DATA.dv_du_an.nhan_gia)}</strong></div>
+      <div class="gia"><strong>${esc(gia)}</strong>${donVi}</div>
       ${j ? `<details><summary>${esc(N.gom_truoc(k.muc[j - 1].ten, truoc.length))}</summary><ul>${truoc.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>` : ''}
       <ul>${m.gom.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
-      ${baoCao}<a class="chon" href="#lien-he" data-goi="${esc((k.ten_goi || k.ten) + ' ' + m.ten)}">${esc(N.chon_goi)} <span aria-hidden="true">→</span></a>`;
+      ${baoCao}${tong}<a class="chon" href="#lien-he" data-goi="${esc((k.ten_goi || k.ten) + ' ' + m.ten)}">${esc(N.chon_goi)} <span aria-hidden="true">→</span></a>`;
     if (z !== vungTruoc && vungTruoc !== -1 && !RM) { const t = $('#may-the'); t.classList.remove('doi'); void t.offsetWidth; t.classList.add('doi'); }
     vungTruoc = z;
     try { doiLienKet($('#may-the')); } catch (e) {}
@@ -2164,7 +2178,7 @@ $('#ds-loi-tat').innerHTML = DATA.loi_tat.map((l, i) => `<a class="hien" href="#
     $('#may-goi-y').textContent = laSeo(k) ? (k.goi_y || N.goi_y_bai) : N.goi_y;
     keo.min = 0; keo.max = laSeo(k) ? 2 : 399; keo.step = 1; keo.value = VI_TRI[k.ma];
     $('#may-vach').innerHTML = '<i></i>'.repeat(n);
-    $('#may-moc').innerHTML = Array.from({length: n}, (_, i) => `<li><b>${esc(i < 3 ? k.muc[i].ten : N.moc_tren)}</b><small>${esc(laSeo(k) ? (k.moc_bai || N.moc_bai)[i] : N.moc[i])}</small></li>`).join('');
+    $('#may-moc').innerHTML = Array.from({length: n}, (_, i) => `<li><b>${esc(i < 3 ? k.muc[i].ten : N.moc_tren)}</b><small>${esc(laSeo(k) ? (k.moc_bai || N.moc_bai)[i] : N.moc[i])}</small>${k.tren_pt ? `<em>${esc(N.phi_moc(phiCua(k, i)))}</em>` : ''}</li>`).join('');
     $('#kenh-chan').innerHTML = `<p><b>${esc(N.khong_gom)}:</b> ${esc(k.khong_gom)}</p>${k.vd ? `<a class="vd" href="#/${k.vd}">${esc(N.vd)}: ${esc(tenDa(k.vd))} →</a>` : ''}`;
     $('#pan-kenh').setAttribute('aria-labelledby', 'tab-' + k.ma);
     try { doiLienKet($('#kenh-chan')); } catch (e) {}
