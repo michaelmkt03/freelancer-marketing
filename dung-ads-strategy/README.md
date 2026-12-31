@@ -8,11 +8,12 @@ Website tĩnh, 2 ngôn ngữ, mỗi phần và mỗi dự án có đường dẫ
 |---|---|---|
 | Trang chủ | `/` | `/en/` |
 | Giới thiệu | `/gioi-thieu/` | `/en/about/` |
+| Gói dịch vụ | `/dich-vu/` | `/en/services/` |
 | Dự án | `/du-an/` | `/en/projects/` |
 | Silverland Hotels | `/du-an/silverland-hotels/` | `/en/projects/silverland-hotels/` |
 | KBIT | `/du-an/kbit-k-beauty-meets/` | `/en/projects/kbit-k-beauty-meets/` |
 | KLA Center | `/du-an/kla-center/` | `/en/projects/kla-center/` |
-| Nha khoa Việt Mỹ | `/du-an/nha-khoa-viet-my/` | `/en/projects/nha-khoa-viet-my/` |
+| CORA | `/du-an/cora/` | `/en/projects/cora/` |
 | Human | `/du-an/human/` | `/en/projects/human/` |
 | Cách làm | `/cach-lam/` | `/en/process/` |
 | Liên hệ | `/lien-he/` | `/en/contact/` |
@@ -56,7 +57,7 @@ Thêm logo: bỏ file PNG nền trong suốt vào `assets/logos/`, điền đư�
 
 ## Trước khi cho Google index
 
-`"cho_google_index": false` đang chặn Google. Chỉ đổi sang `true` khi số liệu 4 dự án freelance đã là số thật.
+`"cho_google_index": false` đang chặn Google: mọi trang có thẻ `noindex`, `robots.txt` vẫn cho crawl để Google đọc được thẻ đó. Chỉ đổi sang `true` khi số liệu 4 dự án freelance đã là số thật.
 
 ## Tạo lại ảnh chia sẻ
 

@@ -22,7 +22,7 @@ const META = {
   vi: {
     '': ['Đào Mạnh Dũng · Digital & Performance Marketing tại TP.HCM', 'Dũng giúp doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách, bằng cách đối chiếu số quảng cáo với lượt đăng ký, lịch hẹn, đơn đặt phòng.'],
     toi: ['Giới thiệu · Dũng Digital', 'Đào Mạnh Dũng làm Digital & Performance Marketing: quảng cáo Meta, Google, SEO, GEO, tracking và dữ liệu. Hiện làm tại Silverland Hospitality và nhận dự án freelance.'],
-    'dich-vu': ['Gói dịch vụ và bảng giá · Dũng Digital', 'Meta Ads từ 2,5 triệu, Google Ads từ 1,8 triệu mỗi tháng. SEO và GEO, chăm sóc fanpage và website từ 5 triệu. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
+    'dich-vu': ['Gói dịch vụ và bảng giá · Dũng Digital', 'Meta Ads từ 2,5 triệu, Google Ads từ 1,8 triệu mỗi tháng. SEO và GEO từ 3 triệu, chăm sóc fanpage và website từ 5 triệu. Phân tích dữ liệu, dashboard, website bán hàng và nội dung thương hiệu theo dự án.'],
     'du-an': ['Dự án · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: việc đã làm và kết quả đo được.'],
     'cach-lam': ['Cách làm việc · Dũng Digital', '4 bước: chẩn đoán trong 3 ngày, sửa tracking, test mỗi tuần, báo cáo bằng số đã đối chiếu.'],
     'lien-he': ['Liên hệ · Dũng Digital', 'Gửi thương hiệu và kênh đang chạy, Dũng trả lời trong 24 giờ kèm nhận xét miễn phí.'],
@@ -35,7 +35,7 @@ const META = {
   en: {
     '': ['Đào Mạnh Dũng · Digital & Performance Marketing in HCMC', 'Dũng helps service businesses see which ads lead to bookings and sales, by matching ad numbers against real sign-ups, appointments and bookings.'],
     toi: ['About · Dũng Digital', 'Đào Mạnh Dũng works in digital and performance marketing: Meta and Google Ads, SEO, GEO, tracking and data. Currently at Silverland Hospitality, with freelance projects on the side.'],
-    'dich-vu': ['Service plans and pricing · Dũng Digital', 'Meta Ads from VND 2.5M, Google Ads from VND 1.8M a month. SEO and GEO, page and site care from VND 5M. Data analysis and dashboards, sales websites and brand content as projects.'],
+    'dich-vu': ['Service plans and pricing · Dũng Digital', 'Meta Ads from VND 2.5M, Google Ads from VND 1.8M a month. SEO and GEO from VND 3M, page and site care from VND 5M. Data analysis and dashboards, sales websites and brand content as projects.'],
     'du-an': ['Projects · Dũng Digital', 'Silverland Hotels, KBIT, KLA Center, CORA, Human: the work and the measured results.'],
     'cach-lam': ['Process · Dũng Digital', '4 steps: a 3-day diagnosis, tracking fixes, weekly tests, and reports with reconciled numbers.'],
     'lien-he': ['Contact · Dũng Digital', 'Send your brand and the channels you run. Dũng replies within 24 hours with free first feedback.'],
@@ -113,8 +113,50 @@ for (const t of TRANG) {
   fs.mkdirSync(thuMuc, {recursive: true});
   fs.writeFileSync(path.join(thuMuc, 'index.html'), dung(mau, t, root));
 }
-// trang 404: dùng đường dẫn gốc tuyệt đối vì có thể mở ở bất kỳ độ sâu nào
-fs.writeFileSync(path.join(RA, '404.html'), dung(mau, TRANG[0], BASE_404).replace('<meta name="robots" content="noindex">', '').replace('<title>', '<meta name="robots" content="noindex">\n<title>'));
+// trang 404: trang riêng, gọn, song ngữ. Dùng đường dẫn gốc tuyệt đối vì có thể mở ở bất kỳ độ sâu nào
+const TRANG_404 = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Không tìm thấy trang · Page not found · ${TEN}</title>
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="${BASE_404}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${BASE_404}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${BASE_404}assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#ECEEEA;color:#0E1116;font:400 19px/1.6 Georgia,serif;text-align:center}
+main{width:100%;max-width:480px}
+.ma{margin:0;font:700 72px/1 system-ui,sans-serif;color:#2E4BFF}
+h1,h2{margin:12px 0 4px;font:700 28px/1.25 system-ui,sans-serif}
+h2{margin-top:0;font-size:22px}
+p{margin:0 0 16px}
+a{display:inline-block;padding:12px 22px;border:1.6px solid #0E1116;border-radius:999px;color:#0E1116;font:500 16px/1.2 system-ui,sans-serif;text-decoration:none}
+a:hover,a:focus-visible{background:#0E1116;color:#ECEEEA}
+hr{margin:24px 0;border:0;border-top:1px solid rgba(14,17,22,.16)}
+</style>
+</head>
+<body>
+<main>
+<p class="ma">404</p>
+<h1>Không tìm thấy trang</h1>
+<p>Đường link này không có hoặc đã đổi.</p>
+<p><a href="${BASE_404}">Về trang chủ</a></p>
+<hr>
+<div lang="en">
+<h2>Page not found</h2>
+<p>This link does not exist or has changed.</p>
+<p><a href="${BASE_404}en/" hreflang="en">Go to the home page</a></p>
+</div>
+</main>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(RA, '404.html'), TRANG_404);
+// trình duyệt tự hỏi /favicon.ico ở gốc website
+fs.copyFileSync(path.join(__dirname, 'assets/favicon.ico'), path.join(RA, 'favicon.ico'));
 fs.writeFileSync(path.join(RA, '.nojekyll'), '');
 
 // robots.txt và sitemap.xml
