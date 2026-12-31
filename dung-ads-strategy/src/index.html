@@ -76,6 +76,9 @@ img{max-width:100%}
 .mo-duoi{display:grid;gap:26px;max-width:34rem;margin-top:30px}
 .mo-duoi p{margin:0;font-size:clamp(18px,1.5vw,21px);color:#C9CED6}
 .mo-nut{display:flex;gap:12px;flex-wrap:wrap}
+/* 3 nút: màn rộng đứng một hàng (đoạn dẫn vẫn hẹp), điện thoại thì nút chính rộng hết hàng, chữ được xuống 2 dòng */
+@media (min-width:1200px){.mo-duoi{max-width:48rem}.mo-duoi p{max-width:34rem}}
+@media (max-width:480px){.mo-nut .dac{width:100%;justify-content:center;text-align:center;line-height:1.4;padding-block:14px}}
 .nut{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--f-so);text-decoration:none;padding:17px 22px;border-radius:999px;border:1.5px solid currentColor;transition:transform .2s,background .2s,color .2s;cursor:pointer;background:none;color:inherit}
 .nut:hover{transform:translateY(-2px)}
 .nut.dac{background:var(--nhan);border-color:var(--nhan);color:var(--tren-nhan)}
@@ -949,7 +952,8 @@ p,li,dd{text-wrap:pretty}
     <div class="mo-duoi">
       <p data-t="mo_dan">Mình là Dũng. Mình giúp các doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách. Mình đối chiếu số liệu quảng cáo với lượt đăng ký, lịch hẹn hoặc đơn đặt phòng để tìm ra việc nên sửa trước khi bạn chi thêm.</p>
       <div class="mo-nut">
-        <a class="nut dac" href="#du-an"><span data-t="mo_nut1">Xem 5 dự án</span> <span aria-hidden="true">→</span></a>
+        <a class="nut dac" href="#lien-he"><span data-t="mo_nut0">Gửi fanpage, nhận nhận xét miễn phí</span> <span aria-hidden="true">→</span></a>
+        <a class="nut" href="#du-an"><span data-t="mo_nut1">Xem 5 dự án</span> <span aria-hidden="true">→</span></a>
         <a class="nut" href="#dich-vu" data-t="mo_nut2">Xem dịch vụ</a>
       </div>
     </div>
@@ -1955,7 +1959,7 @@ en: {
   mo_nhan: '<span>Digital &amp; Performance Marketing</span><span>Ho Chi Minh City</span>',
   h1: '<span class="hh"><span>See which ads</span></span><span class="hh"><span>lead to bookings</span></span><em class="hh"><span>and sales.</span></em>',
   mo_dan: "I'm Dũng. I help service businesses find out which ads actually bring in customers. I match your ad numbers against real sign-ups, appointments and bookings, so you know what to fix before you spend more.",
-  mo_nut1: "See 5 projects", mo_nut2: "See services",
+  mo_nut0: "Send your page, get free feedback", mo_nut1: "See 5 projects", mo_nut2: "See services",
   mo_ghi_aria: "Try fixing the simulated funnel", mo_ghi: "Simulation: grey dots are people leaving the funnel. Click the funnel or fix a step:", dat_lai: "Reset",
   h_toi: "About me, <em>and what I've done</em>", the_aria: "Profile card", the_dau: "PROFILE", the_so: "NO. 0001",
   anh_alt: "Portrait of Đào Mạnh Dũng", the_ten: "Name", the_sinh: "Born", the_que: "Hometown", the_hoc: "Education", the_hoc_v: "University of Economics Ho Chi Minh City (UEH)", the_vai: "Role", the_noi: "Based in", the_noi_v: "Ho Chi Minh City", the_ngu: "Languages", the_ngu_v: "Vietnamese, English",
@@ -2438,6 +2442,7 @@ apDung(docDuongDan(), false);
     <div class="dl-dh"><h3 class="dv-h">${esc(D.dh_t)}</h3><ul>${D.dh.map((t, i) => `<li><span>0${i + 1}</span>${esc(t)}</li>`).join('')}</ul></div>`;
   $('#dl-chan').innerHTML = `<div><h3 class="dv-h">${esc(D.da_t)}</h3><ul class="dl-da">${D.da.map(x => `<li><a href="#/${x.du_an}"><b>${esc(tenDa(x.du_an))}</b><span>${esc(x.mo)}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ul></div>
     <div class="dl-cta"><p class="dl-gia">${esc(D.gia)}</p><a class="nut dac" href="#lien-he" data-goi="${esc(D.goi)}">${esc(D.cta)} <span aria-hidden="true">→</span></a></div>`;
+  doiLienKet($('#dl-chan'));
 
   /* định dạng số */
   const tp = (v, d) => VI ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
