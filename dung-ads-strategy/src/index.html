@@ -890,16 +890,80 @@ td.tot{color:var(--nhan);font-weight:500}
 .mh-roas .nhan{display:flex;justify-content:space-between;font:400 12px/1.4 var(--f-so);color:var(--xam-s);margin-top:10px;gap:12px}
 .mh-roas .tren{font:500 12px/1.4 var(--f-so);color:var(--xam-s);margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mh-roas .tren b{color:var(--giay);font-weight:500}
-@media (prefers-reduced-motion:reduce){.mh *,.so-lon::before,.ts i{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.mh *,.so-lon::before{transition:none!important}}
 
-/* biểu đồ trước sau trong biên bản */
-.ts{display:grid;gap:3px;margin-top:8px;max-width:260px}
-.ts i{display:block;height:6px;border-radius:2px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1) .25s}
-.ts i.t{background:rgba(14,17,22,.28)}.ts i.s{background:var(--nhan)}
-.ts.chay i{width:var(--w)}
-.chu-thich{display:flex;gap:16px;font:400 12px/1 var(--f-so);color:var(--xam);margin-top:10px}
-.chu-thich span::before{content:"";display:inline-block;width:14px;height:6px;border-radius:2px;margin-right:6px;vertical-align:1px;background:rgba(14,17,22,.28)}
-.chu-thich span+span::before{background:var(--nhan)}
+/* số trong hồ sơ: nền đặc để đọc được trên giấy kẻ dòng */
+.to .hs-bd,.to .hs-o,.to .hs-the,.to .hs-tong,.to table.hs-bang{margin:10px 0 18px}
+.to .hs-bd,.hs-so,.hs-the>div,.to .hs-tong,.to table.hs-bang{background:#FAFAF6;border:1px solid var(--vien);border-radius:10px}
+.to .hs-bd{padding:14px 16px 16px;font:400 13px/1.35 var(--f-so)}
+.hs-bd figcaption{font:600 11px/1.45 var(--f-so);letter-spacing:.06em;text-transform:uppercase;color:var(--xam);margin-bottom:10px}
+.to .hs-bd p{margin:0;font:400 13px/1.45 var(--f-so)}
+.to .hs-bd .hs-pt{font-weight:600;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--vien)}
+.to .hs-bd figcaption+.hs-pt{margin-top:0;padding-top:0;border-top:0}
+.to .hs-bd .hs-nt{font-weight:500;margin:10px 0 3px}
+.hs-nt em{font-style:normal;font-weight:600;color:var(--nhan);margin-left:8px}
+.hs-cg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--xam);margin:0 0 6px}
+.hs-cg span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;background:rgba(14,17,22,.3)}
+.hs-cg span.b::before{background:var(--nhan)}
+.hs-cg span.m::before{width:2px;height:12px;border-radius:0;vertical-align:-2px;background:var(--muc)}
+.hs-d{display:grid;grid-template-columns:min(var(--ten),38%) minmax(0,1fr) var(--so);column-gap:12px;align-items:center;padding:3px 0}
+.hs-d.khong-ten{grid-template-columns:minmax(0,1fr) var(--so)}
+.hs-t{position:relative;display:block;height:10px}
+.hs-t i{display:block;width:var(--w);height:100%;border-radius:2px;background:rgba(14,17,22,.3)}
+.hs-t i.b{background:var(--nhan)}
+.hs-t u{position:absolute;left:var(--m);top:-4px;bottom:-4px;width:2px;margin-left:-2px;background:var(--muc)}
+.hs-d b{font-weight:500;text-align:right}
+.to .hs-bd .hs-chu{margin-top:10px;font-size:12px;color:var(--xam)}
+.hs-o{display:flex;flex-wrap:wrap;gap:8px}
+.hs-cap{display:flex;flex:2 1 250px;gap:8px}
+.hs-so{flex:1 1 110px;min-width:0;padding:11px 13px}
+.hs-o>.hs-so{flex-basis:130px}
+.hs-so strong{display:block;font:800 1.7rem/1.1 var(--f-tieu);font-stretch:79%;padding-top:.08em}
+.hs-so span{display:block;font:400 12px/1.45 var(--f-so);color:var(--xam);margin-top:4px}
+.hs-mui{align-self:center;flex:none;font:500 22px/1 var(--f-so);font-style:normal;color:var(--nhan)}
+.hs-the{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.hs-the>div{padding:13px 14px}
+.to .hs-the p{margin:0 0 8px;font:500 12px/1.45 var(--f-so);color:var(--xam)}
+.hs-the strong{display:block;font:800 2rem/1.1 var(--f-tieu);font-stretch:79%;padding-top:.08em}
+.hs-the span{display:block;font:400 13px/1.45 var(--f-so)}
+.hs-the small{display:block;font:500 12px/1.45 var(--f-so);margin-top:10px;padding-top:8px;border-top:1px solid var(--vien)}
+.to .hs-the>.kh{background:var(--giay);border:1.5px dashed var(--nhan)}
+.to .hs-tong{padding:10px 14px;line-height:1.4}
+.to .hs-bd .hs-tong{margin:12px 0 0}
+.to .hs-tong p{margin:0 0 2px;font:500 12px/1.45 var(--f-so);color:var(--xam)}
+.hs-tong div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:400 13px/1.4 var(--f-so)}
+.hs-tong b{font:800 1.6rem/1.15 var(--f-tieu);font-stretch:79%;color:var(--nhan)}
+.hs-tong i{font-style:normal;color:var(--xam)}
+.to .hs-tong.noi{background:var(--muc);border-color:var(--muc);color:var(--giay)}
+.to .hs-tong.noi p,.hs-tong.noi i{color:var(--xam-s)}
+.hs-tong.noi b{color:var(--nhan-s)}
+.to table.hs-bang{border-collapse:separate;border-spacing:0;padding:0 14px 2px}
+.to table.hs-bang th,.to table.hs-bang td{padding:8px 8px 8px 0}
+.to table.hs-bang th:last-child,.to table.hs-bang td:last-child{padding-right:0}
+.to table.hs-bang tbody tr:last-child td{border-bottom:0}
+@media (max-width:720px){
+  .to table.hs-bang thead{display:table-header-group}
+  .to table.hs-bang tr{display:table-row;border:0;padding:0}
+  .to table.hs-bang td{border-bottom:1px solid var(--vien);padding:8px 6px 8px 0}
+  .to table.hs-bang td:first-child{margin:0}
+  .to table.hs-bang td.n{text-align:right;white-space:normal}
+  .to table.hs-bang td.n::before{content:none}
+  .to li>.hs-bd,.to li>.hs-o,.to li>.hs-the,.to li>table.hs-bang{margin-left:-22px}
+  .to li>table.hs-bang{width:calc(100% + 22px)}
+}
+@media (max-width:560px){
+  .to .hs-bd{padding:12px}
+  .hs-d,.hs-d.khong-ten{grid-template-columns:minmax(min-content,1fr) auto;row-gap:3px;padding:5px 0}
+  .hs-d .hs-n{grid-area:1/1}
+  .hs-d b{grid-area:1/2}
+  .hs-d.khong-ten b{grid-area:1/1/2/3;text-align:left}
+  .hs-d .hs-t{grid-area:2/1/3/3}
+  .gon .hs-d.khong-ten{grid-template-columns:minmax(0,1fr) var(--so);column-gap:8px;padding:3px 0}
+  .gon .hs-d.khong-ten .hs-t{grid-area:1/1}
+  .gon .hs-d.khong-ten b{grid-area:1/2;text-align:right}
+  .to table.hs-bang{padding:0 10px 2px;font-size:13px}
+  .to table.hs-bang th{white-space:normal}
+}
 
 /* logo thương hiệu */
 .dong .b{display:flex;align-items:center;justify-content:flex-end;gap:14px}
@@ -1422,9 +1486,11 @@ vi: {
       ],
       boi_canh: "Human tham gia K-Beauty Expo Vietnam 2026 và Saigon Beauty Show tại SECC, gian H03, từ 29 đến 31/10/2026. Quảng cáo cần kéo người quan tâm làm đẹp biết gian hàng và ưu đãi soi da tại chỗ.",
       chan_doan: [
-        ["kiem", "Ưu đãi soi da có chi phí 6.735 đ mỗi 1.000 người tiếp cận, thấp hơn benchmark trong báo cáo 28,1%."],
-        ["kiem", "Chiến dịch tin nhắn tiêu 1,35 triệu đồng, có 45 lượt click link nhưng Meta không ghi nhận cuộc trò chuyện nào."],
-        ["kiem", "Cả đợt có 7.693 lượt tương tác, chi phí 638 đ mỗi lượt."],
+        ["kiem", "Ưu đãi soi da có chi phí tiếp cận thấp hơn benchmark trong báo cáo.",
+          {l: "thanh", td: "Chi phí mỗi 1.000 người tiếp cận", phan: [{nhom: [{h: [[9367, "≈ 9.370 đ", "a", "Benchmark trong báo cáo"], [6735, "6.735 đ · −28,1%", "b", "Ưu đãi soi da của Human"]]}]}],
+            chu: "Benchmark tính ngược từ mức chênh 28,1% ghi trong báo cáo."}],
+        ["kiem", "Chiến dịch tin nhắn có lượt click link nhưng Meta không ghi nhận cuộc trò chuyện nào.",
+          {l: "o", o: [["1,35 triệu đ", "đã tiêu"], ["45", "lượt click link"], ["0", "cuộc trò chuyện"]]}],
         ["suy",  "Sự kiện chỉ diễn ra 3 ngày, khách cần biết địa điểm và ưu đãi hơn là nhắn tin hỏi trước. Chưa có số khách ghé gian hàng để kiểm chứng."]
       ],
       lam: ["Chia ngân sách theo mục tiêu: tiếp cận để nhiều người biết gian hàng, xem trang đích cho người muốn tìm hiểu, tin nhắn để thử nhu cầu hỏi trước.",
@@ -1434,8 +1500,8 @@ vi: {
         hang: [["Benchmark trong báo cáo", [9367, "≈ 9.370 đ"]], ["Ưu đãi soi da của Human", [6735, "6.735 đ"], 1]],
         chu: "Benchmark tính ngược từ mức chênh 28,1% ghi trong báo cáo. Riêng chiến dịch tin nhắn: 1,35 triệu đồng, 45 click, 0 cuộc trò chuyện."},
       bang_cot: ["Kết quả", "Chi phí"],
-      bang: [["Người tiếp cận", "284.170", "4,91 triệu đ tổng chi phí"], ["Lượt hiển thị", "360.750", "cùng ngân sách"], ["Lượt xem trang đích", "1.823", "1.123 đ mỗi lượt"], ["Lượt tương tác", "7.693", "638 đ mỗi lượt"], ["Cuộc trò chuyện từ chiến dịch tin nhắn", "0", "1,35 triệu đ đã tiêu"]],
-      bai_hoc: "Sự kiện 3 ngày thì đo bằng chi phí tiếp cận và lượt xem trang. Lần này chiến dịch tin nhắn tiêu 1,35 triệu đồng mà không ra cuộc trò chuyện nào, lần sau dồn phần đó sang tiếp cận."
+      bang: [["Người tiếp cận", "284.170", "4,91 triệu đ tổng chi phí"], ["Lượt hiển thị", "360.750", "cùng ngân sách"], ["Lượt xem trang đích", "1.823", "1.123 đ mỗi lượt"], ["Lượt tương tác", "7.693", "638 đ mỗi lượt"]],
+      bai_hoc: "Sự kiện 3 ngày thì đo bằng chi phí tiếp cận và lượt xem trang. Lần này chiến dịch tin nhắn không ra cuộc trò chuyện nào, lần sau dồn phần ngân sách đó sang tiếp cận."
     },
     {
       id: "kbit", gia_dinh: false, thuong_hieu: "KBIT", phu: "K-Beauty MEETS 2026", nganh: "Sự kiện", nam: "2026", buoc: 2,
@@ -1448,9 +1514,13 @@ vi: {
       ],
       boi_canh: "KBIT tổ chức K-Beauty MEETS 2026, chuỗi 3 sự kiện cho bác sĩ và chủ cơ sở thẩm mỹ: Symposium ngày 03/10 và K.A.T ngày 04/10 tại TP.HCM, Congress ngày 17 và 18/10 tại Hà Nội. Quảng cáo Meta chạy 4 đợt để kéo lượt đăng ký, ngân sách kế hoạch 70 triệu đồng, mục tiêu 2.600 lượt.",
       chan_doan: [
-        ["kiem", "Đợt 1 (27/08 đến 07/09/2026), Ads Manager ghi 128 lượt đăng ký với 25,56 triệu đồng, tức 199.697 đ mỗi lượt. Danh sách đăng ký thật có 471 lượt từ quảng cáo, tức 54.270 đ mỗi lượt."],
+        ["kiem", "Đợt 1, Ads Manager ghi ít lượt đăng ký hơn danh sách đăng ký thật từ quảng cáo.",
+          {l: "thanh", td: "Đợt 1 · đăng ký từ quảng cáo", phan: [{nhom: [
+              {t: "Lượt đăng ký", th: "l", h: [[128, "128", "a", "Meta Ads Manager báo"], [471, "471", "b", "Danh sách đăng ký thật"]]},
+              {t: "Chi phí mỗi lượt đăng ký", th: "p", h: [[199697, "199.697 đ", "a", "Meta Ads Manager báo"], [54270, "54.270 đ", "b", "Danh sách đăng ký thật"]]}]}],
+            chu: "Cùng 25,56 triệu đồng chi phí quảng cáo, từ 27/08 đến 07/09/2026."}],
         ["kiem", "Link quảng cáo chưa có utm_content, nên lượt đăng ký chỉ truy được tới mức facebook / paid, chưa tới từng mẫu quảng cáo."],
-        ["kiem", "Symposium vượt mục tiêu với 522 trên 400 lượt. Congress ở Hà Nội đạt 939 trên 1.600, và chi phí mỗi lượt đăng ký ở các đợt sau tăng lên khoảng 65.000 đến 172.000 đ."],
+        ["kiem", "Symposium vượt mục tiêu, Congress ở Hà Nội chưa đạt, và chi phí mỗi lượt đăng ký ở các đợt sau tăng lên khoảng 65.000 đến 172.000 đ."],
         ["suy",  "Meta không ghi nhận hết lượt gửi form, nên nếu tối ưu theo số Meta báo thì dễ tắt nhầm quảng cáo đang ra đăng ký."]
       ],
       lam: ["Gom lượt đăng ký từ form về một bảng, tách nguồn marketing và nguồn quảng cáo theo utm_source và utm_medium.",
@@ -1459,8 +1529,7 @@ vi: {
       minh_hoa: {loai: "cot", tieu_de: "ĐỢT 1 · ĐĂNG KÝ TỪ QUẢNG CÁO", cot: ["LƯỢT ĐĂNG KÝ", "CHI PHÍ MỖI LƯỢT"],
         hang: [["Meta Ads Manager báo", [128, "128"], [199697, "199.697 đ"]], ["Danh sách đăng ký thật", [471, "471"], [54270, "54.270 đ"], 1]],
         chu: "Cùng 25,56 triệu đồng chi phí quảng cáo, từ 27/08 đến 07/09/2026."},
-      bang_cot: ["Meta / mục tiêu", "Thực tế"],
-      bang: [["Lượt đăng ký đợt 1", "128", "471", 128, 471], ["Chi phí mỗi lượt đăng ký đợt 1", "199.697 đ", "54.270 đ", 199697, 54270], ["Symposium", "mục tiêu 400", "522", 400, 522], ["K.A.T", "mục tiêu 600", "457", 600, 457], ["Congress", "mục tiêu 1.600", "939", 1600, 939]],
+      kq: [{l: "thanh", td: "Lượt đăng ký so với mục tiêu", cg: [["b", "Thực tế"], ["m", "Mục tiêu"]], phan: [{nhom: [{h: [[522, "522 · mục tiêu 400", "b", "Symposium", 400], [457, "457 · mục tiêu 600", "b", "K.A.T", 600], [939, "939 · mục tiêu 1.600", "b", "Congress", 1600]]}]}]}],
       bai_hoc: "Số đăng ký thật cao gấp gần 3,7 lần số Meta tự báo. Muốn biết quảng cáo nào hiệu quả thì phải đối chiếu với danh sách đăng ký thật."
     },
     {
@@ -1474,10 +1543,17 @@ vi: {
       ],
       boi_canh: "KLA Center là phòng khám thẩm mỹ, chạy quảng cáo tin nhắn trên Meta. Hai dịch vụ chính là Pico + Meso và triệt lông. Đội tư vấn ghi từng khách vào bảng theo dõi: nhu cầu, lịch hẹn, có đến khám không, doanh thu.",
       chan_doan: [
-        ["kiem", "Tháng 9/2026, chiến dịch Pico + Meso chi 10,54 triệu đồng, có 180 tin nhắn, 12 lịch hẹn, 10 khách đến khám và thu 25,92 triệu đồng, tức 2,46 đồng doanh thu trên mỗi đồng quảng cáo."],
-        ["kiem", "Cùng tháng, chiến dịch triệt lông chi 8,38 triệu đồng, có 97 tin nhắn, 5 lịch hẹn, 3 khách đến khám và thu 2,16 triệu đồng, tức 0,26 đồng doanh thu trên mỗi đồng quảng cáo."],
-        ["kiem", "Tháng 10/2026, Pico + Meso có giá mỗi tin nhắn thấp hơn tháng 9 (50.656 đ so với 58.539 đ) nhưng doanh thu chỉ 3,6 triệu đồng."],
-        ["kiem", "Tháng 9, khách rơi nhiều nhất ở bước từ tin nhắn sang lịch hẹn: Pico + Meso 180 tin ra 12 lịch, triệt lông 97 tin ra 5 lịch."],
+        ["kiem", "Tháng 9/2026, Pico + Meso thu nhiều hơn tiền quảng cáo đã chi, còn triệt lông thu ít hơn.",
+          {l: "bang", cot: ["Tháng 9/2026", "Pico + Meso", "Triệt lông"], h: [
+              ["Chi quảng cáo (triệu đ)", "10,54", "8,38"],
+              ["Tin nhắn", "180", "97"],
+              ["Lịch hẹn", "12", "5"],
+              ["Khách đến khám", "10", "3"],
+              ["Doanh thu (triệu đ)", "25,92", "2,16"],
+              ["Thu trên 1 đồng quảng cáo (đồng)", "2,46", "0,26"]]}],
+        ["kiem", "Tháng 10/2026, Pico + Meso có giá mỗi tin nhắn thấp hơn tháng 9 nhưng doanh thu thấp hơn nhiều.",
+          {l: "bang", cot: ["Pico + Meso", "Giá mỗi tin nhắn (đ)", "Doanh thu (triệu đ)"], h: [["Tháng 9/2026", "58.539", "25,92"], ["Tháng 10/2026", "50.656", "3,6"]]}],
+        ["kiem", "Tháng 9, khách rơi nhiều nhất ở bước từ tin nhắn sang lịch hẹn, ở cả hai dịch vụ."],
         ["kiem", "Bảng theo dõi ghi chiến dịch và dịch vụ, chưa ghi ID quảng cáo, nên chưa so được từng nhóm quảng cáo."]
       ],
       lam: ["Lập bảng theo dõi theo dịch vụ: tin nhắn, lịch hẹn, khách đến, doanh thu. So dịch vụ bằng doanh thu, không lấy giá mỗi tin nhắn làm thước đo chính.",
@@ -1485,8 +1561,10 @@ vi: {
       minh_hoa: {loai: "cot", tieu_de: "THÁNG 9/2026 · THEO DỊCH VỤ", cot: ["TIN NHẮN", "DOANH THU"],
         hang: [["Pico + Meso", [180, "180"], [25.92, "25,92 tr"], 1], ["Triệt lông", [97, "97"], [2.16, "2,16 tr"]]],
         chu: "Doanh thu tính theo khách đã đến khám. Số tin nhắn chênh chưa tới 2 lần, doanh thu chênh 12 lần, nên ngân sách cần chia theo doanh thu từng dịch vụ."},
-      bang_dau: "Tháng · dịch vụ", bang_cot: ["Khách đến khám", "Doanh thu"],
-      bang: [["Tháng 8/2026 · Pico + Meso", "3", "3,28 triệu đ"], ["Tháng 8/2026 · Triệt lông", "11", "7,98 triệu đ"], ["Tháng 9/2026 · Pico + Meso", "10", "25,92 triệu đ"], ["Tháng 9/2026 · Triệt lông", "3", "2,16 triệu đ"], ["Tháng 10/2026 · Pico + Meso", "5", "3,6 triệu đ"], ["Tháng 10/2026 · Triệt lông", "0", "0 đ"]],
+      kq: [{l: "thanh", td: "Doanh thu theo tháng và dịch vụ · khách đến khám", cg: [["b", "Pico + Meso"], ["a", "Triệt lông"]], phan: [{nhom: [
+          {t: "Tháng 8/2026", h: [[3.28, "3,28 triệu đ · 3 khách", "b"], [7.98, "7,98 triệu đ · 11 khách", "a"]]},
+          {t: "Tháng 9/2026", h: [[25.92, "25,92 triệu đ · 10 khách", "b"], [2.16, "2,16 triệu đ · 3 khách", "a"]]},
+          {t: "Tháng 10/2026", h: [[3.6, "3,6 triệu đ · 5 khách", "b"], [0, "0 đ · 0 khách", "a"]]}]}]}],
       ghi_chu: "Đếm theo chiến dịch quảng cáo, mỗi khách tính một lần theo tháng nhắn tin đầu tiên. Chỉ gồm hai dịch vụ chính và chỉ khách từ chiến dịch quảng cáo. Doanh thu của cả hai dịch vụ chỉ tính lịch đầu, chưa gồm mua thêm.",
       bai_hoc: "Tin nhắn rẻ nhất chưa chắc ra tiền. Phải nhìn tới doanh thu từng dịch vụ rồi mới chia ngân sách."
     },
@@ -1501,9 +1579,10 @@ vi: {
       ],
       boi_canh: "CORA là phòng khám chuyên khoa thẩm mỹ ở Quận 10, TP.HCM, được Sở Y tế cấp phép, làm nâng mũi, cắt mí và căng chỉ. Mình chạy Meta Ads từ tháng 6/2026: 3 tuần đầu để phủ nhận diện, sau đó chuyển sang quảng cáo tin nhắn với ngân sách dưới 30 triệu đồng mỗi tháng.",
       chan_doan: [
-        ["kiem", "Đợt nhận diện từ 01 đến 21/06/2026 chi 10 triệu đồng, tiếp cận 287.837 người, CPM 27.868 đ, tần suất 1,25 lần mỗi người."],
-        ["kiem", "Từ 30/07 đến 28/08/2026, 2 tài khoản quảng cáo chi 14,89 triệu đồng, ra 51 tin nhắn. Phần lớn khách hỏi giá rồi im, gần như không ai đến phòng khám."],
-        ["kiem", "Quảng cáo dẫn bằng giá cắt mí 4 triệu đồng, trong khi 3 phòng khám lớn đang quảng cáo từ 7,2 đến 12 triệu đồng (tra Thư viện quảng cáo Meta ngày 05/09/2026)."],
+        ["kiem", "Đợt nhận diện từ 01 đến 21/06/2026 có CPM 27.868 đ và tần suất 1,25 lần mỗi người."],
+        ["kiem", "Từ 30/07 đến 28/08/2026, quảng cáo tin nhắn chạy trên 2 tài khoản. Phần lớn khách hỏi giá rồi im, gần như không ai đến phòng khám."],
+        ["kiem", "Quảng cáo dẫn bằng giá cắt mí thấp hơn 3 phòng khám lớn (tra Thư viện quảng cáo Meta ngày 05/09/2026).",
+          {l: "thanh", td: "Giá cắt mí trong quảng cáo", phan: [{nhom: [{h: [[4, "4 triệu", "b", "CORA, quảng cáo cũ"], [7.2, "7,2 triệu", "a", "Phòng khám lớn A"], [10, "10 triệu", "a", "Phòng khám lớn B"], [12, "12 triệu", "a", "Phòng khám lớn C"]]}]}]}],
         ["suy",  "Giá thấp hơn mặt bằng kéo về người đi so giá, và khiến khách đang cân nhắc phẫu thuật lo về độ an toàn. Cần số lịch hẹn sau kế hoạch mới để kiểm chứng."]
       ],
       lam: ["Dựng bảng theo dõi phễu 7 bước cho phòng khám: tin nhắn, lead đủ điều kiện, lịch hẹn, đến khám, ca chốt, doanh thu, ghép với chi phí từng chiến dịch.",
@@ -1512,8 +1591,10 @@ vi: {
       minh_hoa: {loai: "cot", tieu_de: "GIÁ CẮT MÍ TRONG QUẢNG CÁO, 05/09/2026", cot: ["GIÁ"],
         hang: [["CORA, quảng cáo cũ", [4, "4 triệu"], 1], ["Phòng khám lớn A", [7.2, "7,2 triệu"]], ["Phòng khám lớn B", [10, "10 triệu"]], ["Phòng khám lớn C", [12, "12 triệu"]]],
         chu: "Tra Thư viện quảng cáo Meta ngày 05/09/2026. Giá của CORA thấp nhất, nhưng tin nhắn về không thành lịch hẹn."},
-      bang_cot: ["Kết quả", "Chi phí"],
-      bang: [["Đợt nhận diện, 01 đến 21/06/2026", "287.837 người tiếp cận", "10 triệu đ"], ["Quảng cáo tin nhắn, 30/07 đến 28/08/2026", "51 tin nhắn", "14,89 triệu đ"], ["Kế hoạch 30 ngày, trình ngày 05/09/2026", "dồn vào cắt mí", "18 triệu đ"]],
+      kq: [{l: "the", the: [
+          {t: "Đợt nhận diện, 01 đến 21/06/2026", so: "287.837", n: "người tiếp cận", phu: "chi 10 triệu đ"},
+          {t: "Quảng cáo tin nhắn, 30/07 đến 28/08/2026", so: "51", n: "tin nhắn", phu: "chi 14,89 triệu đ"},
+          {t: "Kế hoạch 30 ngày, trình ngày 05/09/2026", so: "18 triệu đ", n: "dồn vào cắt mí", kh: true}]}],
       ghi_chu: "Kế hoạch 30 ngày trình chủ phòng khám ngày 05/09/2026. Hồ sơ này chưa có số lịch hẹn và doanh thu sau kế hoạch.",
       bai_hoc: "Với dịch vụ phẫu thuật, giá rẻ trong quảng cáo kéo về người hỏi giá. Khách thật cần thấy giấy phép, bác sĩ và giá trọn gói trước khi đặt lịch."
     },
@@ -1528,10 +1609,14 @@ vi: {
       ],
       boi_canh: "Silverland Hospitality có chuỗi khách sạn boutique 4 sao ở Quận 1, TP.HCM. Mục tiêu là tăng khách đặt phòng trực tiếp trên website, bớt phụ thuộc vào OTA như Booking.com, Agoda. Mình phụ trách Google Ads, SEO và GEO cho 3 khách sạn Bến Thành, Sakyo và Jolie.",
       chan_doan: [
-        ["kiem", "Từ 08/2025 đến 12/2025, tài khoản Google Ads của Bến Thành có 2 hành động mua hàng cùng được đặt là chuyển đổi chính, nên một lượt đặt phòng bị tính 2 lần và ROAS trên báo cáo cao hơn thực tế. Sau khi chỉ giữ 1 chuyển đổi chính, ROAS tháng 10/2025 là 15,0."],
-        ["kiem", "Từ 23/09/2026, tỷ lệ khách vào bước thanh toán rồi đặt phòng thành công giảm từ khoảng 27% xuống 7,5%. Lỗi nằm ở khâu đặt phòng trên web, không nằm ở ngân sách."],
-        ["kiem", "Trong 21 tháng, 50 chiến dịch có ROAS dưới 5 đã tiêu 160 triệu đồng. Phần lớn là chiến dịch PMax bị tắt khi chưa qua giai đoạn học (learning)."],
-        ["kiem", "Lượt đặt phòng từ người dùng ở Việt Nam gần như đến từ trình duyệt tiếng Anh: 10 lượt đặt từ 5.118 phiên tiếng Anh, so với 1 lượt đặt từ 20.350 phiên tiếng Việt."]
+        ["kiem", "Từ 08/2025 đến 12/2025, tài khoản Google Ads của Bến Thành đặt cả hai hành động mua hàng làm chuyển đổi chính, nên một lượt đặt phòng bị tính hai lần và ROAS trên báo cáo cao hơn thực tế.",
+          {l: "o", mui: true, o: [["2", "chuyển đổi chính mỗi lượt đặt phòng, trước khi sửa"], ["1", "chuyển đổi chính sau khi sửa"], ["15,0", "ROAS tháng 10/2025, sau khi sửa"]]}],
+        ["kiem", "Từ 23/09/2026, tỷ lệ khách vào bước thanh toán rồi đặt phòng thành công giảm. Lỗi nằm ở khâu đặt phòng trên web, không nằm ở ngân sách.",
+          {l: "thanh", td: "Vào bước thanh toán rồi đặt được phòng", phan: [{nhom: [{h: [[27, "khoảng 27%", "a", "Trước đó"], [7.5, "7,5%", "b", "Từ 23/09/2026"]]}]}]}],
+        ["kiem", "Phần lớn chiến dịch ROAS thấp là PMax bị tắt khi chưa qua giai đoạn học (learning).",
+          {l: "o", o: [["50", "chiến dịch có ROAS dưới 5"], ["160 triệu đ", "đã tiêu"], ["21 tháng", "khoảng thời gian tính"]]}],
+        ["kiem", "Lượt đặt phòng từ người dùng ở Việt Nam gần như đến từ trình duyệt tiếng Anh.",
+          {l: "bang", cot: ["Trình duyệt", "Phiên", "Lượt đặt"], h: [["Tiếng Anh", "5.118", "10"], ["Tiếng Việt", "20.350", "1"]]}]
       ],
       lam: ["Chỉ giữ 1 hành động chuyển đổi chính, các hành động còn lại chuyển sang phụ (chỉ để theo dõi).",
             "Đối chiếu số đặt phòng giữa Google Ads, GA4 và hệ thống đặt phòng theo từng mã booking, cập nhật tự động bằng Apps Script.",
@@ -1541,11 +1626,19 @@ vi: {
       minh_hoa: {loai: "cot", tieu_de: "DOANH THU WEB THEO NGÀY ĐẶT, TĂNG SO VỚI CÙNG KỲ", cot: ["CẢ NĂM 2025", "THÁNG 1 ĐẾN 10/2026"],
         hang: [["Bến Thành", [85.3, "+85,3%"], [29.0, "+29,0%"]], ["Sakyo", [26.1, "+26,1%"], [86.2, "+86,2%"]], ["Jolie", [7.3, "+7,3%"], [14.1, "+14,1%"]]],
         chu: "Cộng 3 khách sạn: 13,15 tỷ (2024) lên 20,59 tỷ (2025). Tháng 1 đến 10: 16,42 tỷ (2025) lên 22,17 tỷ (2026). Tính đến 26/11/2026, doanh thu web năm 2026 đạt 24,33 tỷ, đã vượt cả năm 2025."},
-      bang_dau: "Doanh thu web theo ngày đặt",
-      bang: [["Bến Thành, cả năm", "7,70 tỷ (2024)", "14,26 tỷ (2025)", 7.70, 14.26], ["Sakyo, cả năm", "2,50 tỷ (2024)", "3,16 tỷ (2025)", 2.50, 3.16], ["Jolie, cả năm", "2,95 tỷ (2024)", "3,17 tỷ (2025)", 2.95, 3.17], ["Cộng 3 khách sạn, cả năm", "13,15 tỷ (2024)", "20,59 tỷ (2025)", 13.15, 20.59],
-             ["Bến Thành, tháng 1 đến 10", "11,41 tỷ (2025)", "14,72 tỷ (2026)", 11.41, 14.72], ["Sakyo, tháng 1 đến 10", "2,41 tỷ (2025)", "4,49 tỷ (2026)", 2.41, 4.49], ["Jolie, tháng 1 đến 10", "2,60 tỷ (2025)", "2,96 tỷ (2026)", 2.60, 2.96], ["Cộng 3 khách sạn, tháng 1 đến 10", "16,42 tỷ (2025)", "22,17 tỷ (2026)", 16.42, 22.17],
-             ["Cộng 3 khách sạn, 2026 so với cả năm 2025", "20,59 tỷ (2025)", "24,33 tỷ (đến 26/11/2026)", 20.59, 24.33]],
-      ghi_chu: "Năm 2026 so tháng 1 đến 10 với cùng kỳ 2025 vì tháng 11 chưa hết. Dòng cuối bảng tính tới ngày 26/11/2026. Doanh thu là kết quả của cả team Silverland. Phần việc của mình là quảng cáo, tracking, SEO và GEO.",
+      kq: [{l: "thanh", td: "Doanh thu web theo ngày đặt", phan: [
+          {t: "Cả năm", cg: [["a", "2024"], ["b", "2025"]], nhom: [
+              {t: "Bến Thành", pct: "+85,3%", h: [[7.70, "7,70 tỷ", "a"], [14.26, "14,26 tỷ", "b"]]},
+              {t: "Sakyo", pct: "+26,1%", h: [[2.50, "2,50 tỷ", "a"], [3.16, "3,16 tỷ", "b"]]},
+              {t: "Jolie", pct: "+7,3%", h: [[2.95, "2,95 tỷ", "a"], [3.17, "3,17 tỷ", "b"]]}],
+            tong: {t: "Cộng 3 khách sạn, cả năm", tu: "13,15 tỷ (2024)", den: "20,59 tỷ (2025)"}},
+          {t: "Tháng 1 đến 10", cg: [["a", "2025"], ["b", "2026"]], nhom: [
+              {t: "Bến Thành", pct: "+29,0%", h: [[11.41, "11,41 tỷ", "a"], [14.72, "14,72 tỷ", "b"]]},
+              {t: "Sakyo", pct: "+86,2%", h: [[2.41, "2,41 tỷ", "a"], [4.49, "4,49 tỷ", "b"]]},
+              {t: "Jolie", pct: "+14,1%", h: [[2.60, "2,60 tỷ", "a"], [2.96, "2,96 tỷ", "b"]]}],
+            tong: {t: "Cộng 3 khách sạn, tháng 1 đến 10", tu: "16,42 tỷ (2025)", den: "22,17 tỷ (2026)"}}]},
+        {l: "tong", noi: true, t: "Cộng 3 khách sạn, 2026 so với cả năm 2025", tu: "20,59 tỷ (2025)", den: "24,33 tỷ (đến 26/11/2026)"}],
+      ghi_chu: "Năm 2026 so tháng 1 đến 10 với cùng kỳ 2025 vì tháng 11 chưa hết. Số cuối cùng tính tới ngày 26/11/2026. Doanh thu là kết quả của cả team Silverland. Phần việc của mình là quảng cáo, tracking, SEO và GEO.",
       bai_hoc: "Sửa số liệu trước rồi mới sửa chiến dịch. ROAS đẹp mà sai thì mọi quyết định ngân sách sau đó cũng sai theo."
     }
   ]
@@ -1770,9 +1863,11 @@ en: {
       ],
       boi_canh: "Human exhibited at K-Beauty Expo Vietnam 2026 and Saigon Beauty Show at SECC, booth H03, from 29 to 31 Oct 2026. The ads had to make beauty shoppers aware of the booth and its on-site skin-test offer.",
       chan_doan: [
-        ["kiem", "The skin-test offer cost VND 6,735 per 1,000 people reached, 28.1% below the benchmark in the report."],
-        ["kiem", "The messaging campaign spent VND 1.35 million and got 45 link clicks, but Meta recorded no conversations."],
-        ["kiem", "The whole flight drove 7,693 engagements at VND 638 each."],
+        ["kiem", "The skin-test offer cost less per person reached than the benchmark in the report.",
+          {l: "thanh", td: "Cost per 1,000 people reached", phan: [{nhom: [{h: [[9367, "≈ VND 9,370", "a", "Benchmark in the report"], [6735, "VND 6,735 · −28.1%", "b", "Human skin-test offer"]]}]}],
+            chu: "The benchmark is worked back from the 28.1% gap stated in the report."}],
+        ["kiem", "The messaging campaign got link clicks, but Meta recorded no conversations.",
+          {l: "o", o: [["VND 1.35M", "spent"], ["45", "link clicks"], ["0", "conversations"]]}],
         ["suy",  "With a show lasting only 3 days, people needed the location and the offer more than a chance to message first. There is no booth visitor count to confirm this."]
       ],
       lam: ["Split the budget by objective: reach so more people knew about the booth, landing page views for people who wanted details, and messages to test demand for asking ahead.",
@@ -1782,8 +1877,8 @@ en: {
         hang: [["Benchmark in the report", [9367, "≈ VND 9,370"]], ["Human skin-test offer", [6735, "VND 6,735"], 1]],
         chu: "The benchmark is worked back from the 28.1% gap stated in the report. The messaging campaign alone: VND 1.35 million, 45 clicks, 0 conversations."},
       bang_cot: ["Result", "Cost"],
-      bang: [["People reached", "284,170", "VND 4.91M total spend"], ["Impressions", "360,750", "same budget"], ["Landing page views", "1,823", "VND 1,123 each"], ["Engagements", "7,693", "VND 638 each"], ["Conversations from the messaging campaign", "0", "VND 1.35M spent"]],
-      bai_hoc: "For a 3-day show, judge the ads on cost per reach and landing page views. This time the messaging campaign spent VND 1.35 million without a single conversation, so next time that money goes to reach."
+      bang: [["People reached", "284,170", "VND 4.91M total spend"], ["Impressions", "360,750", "same budget"], ["Landing page views", "1,823", "VND 1,123 each"], ["Engagements", "7,693", "VND 638 each"]],
+      bai_hoc: "For a 3-day show, judge the ads on cost per reach and landing page views. This time the messaging campaign did not produce a single conversation, so next time that budget goes to reach."
     },
     {
       id: "kbit", gia_dinh: false, thuong_hieu: "KBIT", phu: "K-Beauty MEETS 2026", nganh: "Events", nam: "2026", buoc: 2,
@@ -1796,9 +1891,13 @@ en: {
       ],
       boi_canh: "KBIT organises K-Beauty MEETS 2026, a series of 3 events for doctors and aesthetic clinic owners: the Symposium on 3 Oct and K.A.T on 4 Oct in Ho Chi Minh City, and the Congress on 17 and 18 Oct in Hanoi. Meta ads ran in 4 flights to drive sign-ups, with a planned budget of VND 70 million and a target of 2,600 sign-ups.",
       chan_doan: [
-        ["kiem", "In flight 1 (27 Aug to 7 Sep 2026), Ads Manager showed 128 sign-ups for VND 25.56 million, or VND 199,697 each. The real sign-up list had 471 from ads, or VND 54,270 each."],
+        ["kiem", "In flight 1, Ads Manager showed fewer sign-ups than the real sign-up list had from ads.",
+          {l: "thanh", td: "Flight 1 · sign-ups from ads", phan: [{nhom: [
+              {t: "Sign-ups", th: "l", h: [[128, "128", "a", "Meta Ads Manager reported"], [471, "471", "b", "Real sign-up list"]]},
+              {t: "Cost per sign-up", th: "p", h: [[199697, "VND 199,697", "a", "Meta Ads Manager reported"], [54270, "VND 54,270", "b", "Real sign-up list"]]}]}],
+            chu: "Same VND 25.56 million in ad spend, 27 Aug to 7 Sep 2026."}],
         ["kiem", "Ad links had no utm_content, so sign-ups could only be traced to facebook / paid, not to a specific ad."],
-        ["kiem", "The Symposium beat its target with 522 against 400. The Hanoi Congress reached 939 of 1,600, and cost per sign-up in later flights rose to roughly VND 65,000 to 172,000."],
+        ["kiem", "The Symposium beat its target, the Hanoi Congress fell short, and cost per sign-up in later flights rose to roughly VND 65,000 to 172,000."],
         ["suy",  "Meta did not record every form submission, so optimising on Meta's own numbers risks switching off ads that are actually bringing in sign-ups."]
       ],
       lam: ["Pulled sign-ups from the form into one sheet, splitting marketing and paid sources by utm_source and utm_medium.",
@@ -1807,8 +1906,7 @@ en: {
       minh_hoa: {loai: "cot", tieu_de: "FLIGHT 1 · SIGN-UPS FROM ADS", cot: ["SIGN-UPS", "COST PER SIGN-UP"],
         hang: [["Meta Ads Manager reported", [128, "128"], [199697, "VND 199,697"]], ["Real sign-up list", [471, "471"], [54270, "VND 54,270"], 1]],
         chu: "Same VND 25.56 million in ad spend, 27 Aug to 7 Sep 2026."},
-      bang_cot: ["Meta / target", "Actual"],
-      bang: [["Sign-ups, flight 1", "128", "471", 128, 471], ["Cost per sign-up, flight 1", "VND 199,697", "VND 54,270", 199697, 54270], ["Symposium", "target 400", "522", 400, 522], ["K.A.T", "target 600", "457", 600, 457], ["Congress", "target 1,600", "939", 1600, 939]],
+      kq: [{l: "thanh", td: "Sign-ups against target", cg: [["b", "Actual"], ["m", "Target"]], phan: [{nhom: [{h: [[522, "522 · target 400", "b", "Symposium", 400], [457, "457 · target 600", "b", "K.A.T", 600], [939, "939 · target 1,600", "b", "Congress", 1600]]}]}]}],
       bai_hoc: "The real sign-up count was nearly 3.7 times what Meta reported. To know which ads work, check them against the real sign-up list."
     },
     {
@@ -1822,10 +1920,17 @@ en: {
       ],
       boi_canh: "KLA Center is an aesthetic clinic running Meta messaging ads. The two main treatments are Pico + Meso and hair removal. The consultants log every customer in a tracking sheet: need, appointment, whether they showed up, and revenue.",
       chan_doan: [
-        ["kiem", "In Sep 2026, the Pico + Meso campaign spent VND 10.54 million and got 180 messages, 12 appointments, 10 clinic visits and VND 25.92 million in revenue, or VND 2.46 for every VND 1 of ads."],
-        ["kiem", "In the same month, the hair removal campaign spent VND 8.38 million and got 97 messages, 5 appointments, 3 clinic visits and VND 2.16 million in revenue, or VND 0.26 for every VND 1 of ads."],
-        ["kiem", "In Oct 2026, Pico + Meso paid less per message than in Sep (VND 50,656 vs VND 58,539), but revenue was only VND 3.6 million."],
-        ["kiem", "In Sep, the biggest drop-off was between message and appointment: 180 messages became 12 appointments for Pico + Meso, and 97 became 5 for hair removal."],
+        ["kiem", "In Sep 2026, Pico + Meso brought in more than it spent on ads, while hair removal brought in less.",
+          {l: "bang", cot: ["Sep 2026", "Pico + Meso", "Hair removal"], h: [
+              ["Ad spend (VND M)", "10.54", "8.38"],
+              ["Messages", "180", "97"],
+              ["Appointments", "12", "5"],
+              ["Clinic visits", "10", "3"],
+              ["Revenue (VND M)", "25.92", "2.16"],
+              ["Revenue per VND 1 of ads (VND)", "2.46", "0.26"]]}],
+        ["kiem", "In Oct 2026, Pico + Meso paid less per message than in Sep, but revenue was much lower.",
+          {l: "bang", cot: ["Pico + Meso", "Cost per message (VND)", "Revenue (VND M)"], h: [["Sep 2026", "58,539", "25.92"], ["Oct 2026", "50,656", "3.6"]]}],
+        ["kiem", "In Sep, the biggest drop-off was between message and appointment, for both treatments."],
         ["kiem", "The tracking sheet records campaign and treatment but not the ad ID, so individual ad sets cannot be compared yet."]
       ],
       lam: ["Built a tracking view by treatment: messages, appointments, visits, revenue. Treatments are compared on revenue, and cost per message is not the main yardstick.",
@@ -1833,8 +1938,10 @@ en: {
       minh_hoa: {loai: "cot", tieu_de: "SEP 2026 · BY TREATMENT", cot: ["MESSAGES", "REVENUE"],
         hang: [["Pico + Meso", [180, "180"], [25.92, "25.92M"], 1], ["Hair removal", [97, "97"], [2.16, "2.16M"]]],
         chu: "Revenue counts only customers who visited the clinic. Message volume differs by less than 2 times and revenue by 12 times, so the budget should follow revenue per treatment."},
-      bang_dau: "Month · treatment", bang_cot: ["Clinic visits", "Revenue"],
-      bang: [["Aug 2026 · Pico + Meso", "3", "VND 3.28M"], ["Aug 2026 · Hair removal", "11", "VND 7.98M"], ["Sep 2026 · Pico + Meso", "10", "VND 25.92M"], ["Sep 2026 · Hair removal", "3", "VND 2.16M"], ["Oct 2026 · Pico + Meso", "5", "VND 3.6M"], ["Oct 2026 · Hair removal", "0", "VND 0"]],
+      kq: [{l: "thanh", td: "Revenue by month and treatment · clinic visits", cg: [["b", "Pico + Meso"], ["a", "Hair removal"]], phan: [{nhom: [
+          {t: "Aug 2026", h: [[3.28, "VND 3.28M · 3 visits", "b"], [7.98, "VND 7.98M · 11 visits", "a"]]},
+          {t: "Sep 2026", h: [[25.92, "VND 25.92M · 10 visits", "b"], [2.16, "VND 2.16M · 3 visits", "a"]]},
+          {t: "Oct 2026", h: [[3.6, "VND 3.6M · 5 visits", "b"], [0, "VND 0 · 0 visits", "a"]]}]}]}],
       ghi_chu: "Counted by ad campaign, with each customer counted once, in the month of their first message. Only the two main treatments and only customers from ad campaigns. Revenue for both treatments covers the first appointment only, not repeat purchases.",
       bai_hoc: "The cheapest message is not always the one that pays. Look at revenue per treatment before you split the budget."
     },
@@ -1849,9 +1956,10 @@ en: {
       ],
       boi_canh: "CORA is a licensed aesthetic surgery clinic in District 10, Ho Chi Minh City, offering rhinoplasty, eyelid surgery and thread lifts. I ran Meta Ads from June 2026: three weeks of brand awareness first, then message ads on a budget under VND 30 million a month.",
       chan_doan: [
-        ["kiem", "The awareness flight, 1 to 21 Jun 2026, spent VND 10 million and reached 287,837 people at a VND 27,868 CPM and a frequency of 1.25."],
-        ["kiem", "From 30 Jul to 28 Aug 2026, two ad accounts spent VND 14.89 million and brought in 51 messages. Most people asked the price and went quiet, and almost nobody came to the clinic."],
-        ["kiem", "The ads led with a VND 4 million eyelid surgery price, while 3 large clinics were advertising VND 7.2 to 12 million (checked in the Meta Ad Library on 5 Sep 2026)."],
+        ["kiem", "The awareness flight, 1 to 21 Jun 2026, ran at a VND 27,868 CPM and a frequency of 1.25."],
+        ["kiem", "From 30 Jul to 28 Aug 2026, message ads ran on two ad accounts. Most people asked the price and went quiet, and almost nobody came to the clinic."],
+        ["kiem", "The ads led with a lower eyelid surgery price than 3 large clinics were advertising (checked in the Meta Ad Library on 5 Sep 2026).",
+          {l: "thanh", td: "Eyelid surgery price in ads", phan: [{nhom: [{h: [[4, "VND 4M", "b", "CORA, old ads"], [7.2, "VND 7.2M", "a", "Large clinic A"], [10, "VND 10M", "a", "Large clinic B"], [12, "VND 12M", "a", "Large clinic C"]]}]}]}],
         ["suy",  "A price well below the market draws bargain hunters and makes people weighing surgery worry about safety. Booking numbers after the new plan are needed to confirm this."]
       ],
       lam: ["Built a 7-step funnel tracker for the clinic: messages, qualified leads, bookings, visits, closed cases, revenue, matched to the cost of each campaign.",
@@ -1860,8 +1968,10 @@ en: {
       minh_hoa: {loai: "cot", tieu_de: "EYELID SURGERY PRICE IN ADS, 5 SEP 2026", cot: ["PRICE"],
         hang: [["CORA, old ads", [4, "VND 4M"], 1], ["Large clinic A", [7.2, "VND 7.2M"]], ["Large clinic B", [10, "VND 10M"]], ["Large clinic C", [12, "VND 12M"]]],
         chu: "Checked in the Meta Ad Library on 5 Sep 2026. CORA had the lowest price, yet the messages did not turn into bookings."},
-      bang_cot: ["Result", "Cost"],
-      bang: [["Awareness flight, 1 to 21 Jun 2026", "287,837 people reached", "VND 10M"], ["Message ads, 30 Jul to 28 Aug 2026", "51 messages", "VND 14.89M"], ["30-day plan, presented 5 Sep 2026", "all on eyelid surgery", "VND 18M"]],
+      kq: [{l: "the", the: [
+          {t: "Awareness flight, 1 to 21 Jun 2026", so: "287,837", n: "people reached", phu: "VND 10M spent"},
+          {t: "Message ads, 30 Jul to 28 Aug 2026", so: "51", n: "messages", phu: "VND 14.89M spent"},
+          {t: "30-day plan, presented 5 Sep 2026", so: "VND 18M", n: "all on eyelid surgery", kh: true}]}],
       ghi_chu: "The 30-day plan was presented to the clinic owner on 5 Sep 2026. This case does not yet include bookings or revenue after the plan.",
       bai_hoc: "For surgery, a cheap price in the ad brings in price-checkers. Real patients need to see the licence, the doctor and an all-in price before they book."
     },
@@ -1876,10 +1986,14 @@ en: {
       ],
       boi_canh: "Silverland Hospitality runs a chain of 4-star boutique hotels in District 1, Ho Chi Minh City. The goal is more direct bookings on the hotel website and less reliance on OTAs such as Booking.com and Agoda. I run Google Ads, SEO and GEO for 3 of the hotels: Bến Thành, Sakyo and Jolie.",
       chan_doan: [
-        ["kiem", "From Aug to Dec 2025, the Bến Thành Google Ads account had 2 purchase actions both set as primary conversions, so each booking was counted twice and reported ROAS ran higher than reality. After keeping a single primary conversion, ROAS for Oct 2025 was 15.0."],
-        ["kiem", "From 23 Sep 2026, the share of checkouts that became bookings fell from about 27% to 7.5%. The problem was in the website booking flow, not the budget."],
-        ["kiem", "Over 21 months, 50 campaigns with ROAS below 5 spent VND 160 million. Most were PMax campaigns paused before they finished the learning period."],
-        ["kiem", "Bookings from users in Vietnam came almost entirely from English-language browsers: 10 bookings from 5,118 English sessions, against 1 booking from 20,350 Vietnamese sessions."]
+        ["kiem", "From Aug to Dec 2025, the Bến Thành Google Ads account had both purchase actions set as primary conversions, so each booking was counted twice and reported ROAS ran higher than reality.",
+          {l: "o", mui: true, o: [["2", "primary conversions per booking, before the fix"], ["1", "primary conversion after the fix"], ["15.0", "ROAS for Oct 2025, after the fix"]]}],
+        ["kiem", "From 23 Sep 2026, the share of checkouts that became bookings fell. The problem was in the website booking flow, not the budget.",
+          {l: "thanh", td: "Checkouts that became bookings", phan: [{nhom: [{h: [[27, "about 27%", "a", "Before"], [7.5, "7.5%", "b", "From 23 Sep 2026"]]}]}]}],
+        ["kiem", "Most of the low-ROAS campaigns were PMax paused before they finished the learning period.",
+          {l: "o", o: [["50", "campaigns with ROAS below 5"], ["VND 160M", "spent"], ["21 months", "period counted"]]}],
+        ["kiem", "Bookings from users in Vietnam came almost entirely from English-language browsers.",
+          {l: "bang", cot: ["Browser", "Sessions", "Bookings"], h: [["English", "5,118", "10"], ["Vietnamese", "20,350", "1"]]}]
       ],
       lam: ["Kept one primary conversion action and moved the rest to secondary (observation only).",
             "Reconciled bookings across Google Ads, GA4 and the booking engine by booking number, updated automatically with Apps Script.",
@@ -1889,11 +2003,19 @@ en: {
       minh_hoa: {loai: "cot", tieu_de: "WEB REVENUE BY BOOKING DATE, GROWTH YEAR ON YEAR", cot: ["FULL YEAR 2025", "JAN TO OCT 2026"],
         hang: [["Bến Thành", [85.3, "+85.3%"], [29.0, "+29.0%"]], ["Sakyo", [26.1, "+26.1%"], [86.2, "+86.2%"]], ["Jolie", [7.3, "+7.3%"], [14.1, "+14.1%"]]],
         chu: "All 3 hotels: VND 13.15B (2024) to 20.59B (2025). Jan to Oct: VND 16.42B (2025) to 22.17B (2026). As of 26 Nov 2026, web revenue for 2026 has reached VND 24.33B, already above the whole of 2025."},
-      bang_dau: "Web revenue by booking date",
-      bang: [["Bến Thành, full year", "VND 7.70B (2024)", "VND 14.26B (2025)", 7.70, 14.26], ["Sakyo, full year", "VND 2.50B (2024)", "VND 3.16B (2025)", 2.50, 3.16], ["Jolie, full year", "VND 2.95B (2024)", "VND 3.17B (2025)", 2.95, 3.17], ["All 3 hotels, full year", "VND 13.15B (2024)", "VND 20.59B (2025)", 13.15, 20.59],
-             ["Bến Thành, Jan to Oct", "VND 11.41B (2025)", "VND 14.72B (2026)", 11.41, 14.72], ["Sakyo, Jan to Oct", "VND 2.41B (2025)", "VND 4.49B (2026)", 2.41, 4.49], ["Jolie, Jan to Oct", "VND 2.60B (2025)", "VND 2.96B (2026)", 2.60, 2.96], ["All 3 hotels, Jan to Oct", "VND 16.42B (2025)", "VND 22.17B (2026)", 16.42, 22.17],
-             ["All 3 hotels, 2026 vs full year 2025", "VND 20.59B (2025)", "VND 24.33B (to 26 Nov 2026)", 20.59, 24.33]],
-      ghi_chu: "2026 compares January to October with the same months of 2025, because November is not over yet. The last table row runs to 26 November 2026. Revenue is the result of the whole Silverland team. My part was ads, tracking, SEO and GEO.",
+      kq: [{l: "thanh", td: "Web revenue by booking date", phan: [
+          {t: "Full year", cg: [["a", "2024"], ["b", "2025"]], nhom: [
+              {t: "Bến Thành", pct: "+85.3%", h: [[7.70, "VND 7.70B", "a"], [14.26, "VND 14.26B", "b"]]},
+              {t: "Sakyo", pct: "+26.1%", h: [[2.50, "VND 2.50B", "a"], [3.16, "VND 3.16B", "b"]]},
+              {t: "Jolie", pct: "+7.3%", h: [[2.95, "VND 2.95B", "a"], [3.17, "VND 3.17B", "b"]]}],
+            tong: {t: "All 3 hotels, full year", tu: "VND 13.15B (2024)", den: "VND 20.59B (2025)"}},
+          {t: "Jan to Oct", cg: [["a", "2025"], ["b", "2026"]], nhom: [
+              {t: "Bến Thành", pct: "+29.0%", h: [[11.41, "VND 11.41B", "a"], [14.72, "VND 14.72B", "b"]]},
+              {t: "Sakyo", pct: "+86.2%", h: [[2.41, "VND 2.41B", "a"], [4.49, "VND 4.49B", "b"]]},
+              {t: "Jolie", pct: "+14.1%", h: [[2.60, "VND 2.60B", "a"], [2.96, "VND 2.96B", "b"]]}],
+            tong: {t: "All 3 hotels, Jan to Oct", tu: "VND 16.42B (2025)", den: "VND 22.17B (2026)"}}]},
+        {l: "tong", noi: true, t: "All 3 hotels, 2026 vs full year 2025", tu: "VND 20.59B (2025)", den: "VND 24.33B (to 26 Nov 2026)"}],
+      ghi_chu: "2026 compares January to October with the same months of 2025, because November is not over yet. The last figure runs to 26 November 2026. Revenue is the result of the whole Silverland team. My part was ads, tracking, SEO and GEO.",
       bai_hoc: "Fix the numbers before you fix the campaigns. A ROAS figure that looks good but is wrong makes every budget decision after it wrong too."
     }
   ]
@@ -2345,6 +2467,28 @@ $('#ds-duan').innerHTML = DATA.du_an.map((d, i) => `
   document.querySelectorAll('.duan').forEach(el => io.observe(el));
 })();
 
+/* số trong hồ sơ: thanh so sánh (chung thang theo th, thanh bắt đầu từ 0), ô số, thẻ, số cộng, bảng nhỏ */
+function veKhoi(k) {
+  if (k.l === 'o') {
+    const o = k.o.map(([so, nhan]) => `<div class="hs-so"><strong>${esc(so)}</strong><span>${esc(nhan)}</span></div>`);
+    return `<div class="hs-o">${k.mui ? `<div class="hs-cap">${o[0]}<i class="hs-mui" aria-hidden="true">→</i>${o[1]}</div>${o.slice(2).join('')}` : o.join('')}</div>`;
+  }
+  if (k.l === 'the') return `<div class="hs-the">${k.the.map(t => `<div${t.kh ? ' class="kh"' : ''}><p>${esc(t.t)}</p><strong>${esc(t.so)}</strong><span>${esc(t.n)}</span>${t.phu ? `<small>${esc(t.phu)}</small>` : ''}</div>`).join('')}</div>`;
+  if (k.l === 'tong') return `<div class="hs-tong${k.noi ? ' noi' : ''}"><p>${esc(k.t)}</p><div><span>${esc(k.tu)}</span><i aria-hidden="true">→</i><b>${esc(k.den)}</b></div></div>`;
+  if (k.l === 'bang') return `<table class="hs-bang"><thead><tr>${k.cot.map((c, i) => `<th${i ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${k.h.map(r => `<tr>${r.map((x, i) => `<td${i ? ' class="n"' : ''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const tran = {}, hang = [];
+  k.phan.forEach(p => p.nhom.forEach(n => n.h.forEach(h => { const [v, , , , moc] = h, th = n.th || ''; tran[th] = Math.max(tran[th] || 0, v, moc || 0); hang.push(h); })));
+  const dai = j => Math.max(0, ...hang.map(h => (h[j] || '').length));
+  const chuGiai = cg => cg ? `<div class="hs-cg">${cg.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('')}</div>` : '';
+  return `<figure class="hs-bd${dai(1) <= 12 ? ' gon' : ''}" style="--ten:${dai(3)}ch;--so:${dai(1)}ch"><figcaption>${esc(k.td)}</figcaption>${chuGiai(k.cg)}${k.phan.map(p => {
+    const cg = p.cg || k.cg;
+    return `${p.t ? `<p class="hs-pt">${esc(p.t)}</p>` : ''}${chuGiai(p.cg)}${p.nhom.map(n => {
+      const tr = tran[n.th || ''], pt = v => (v / tr * 100).toFixed(1) + '%';
+      return `${n.t ? `<p class="hs-nt">${esc(n.t)}${n.pct ? `<em>${esc(n.pct)}</em>` : ''}</p>` : ''}${n.h.map(([v, so, mau, ten, moc]) => `<div class="hs-d${ten ? '' : ' khong-ten'}">${ten ? `<span class="hs-n">${esc(ten)}</span>` : ''}<span class="hs-t" aria-hidden="true"><i class="${mau}" style="--w:${v ? pt(v) : '0%'}"></i>${moc ? `<u style="--m:${pt(moc)}"></u>` : ''}</span><b>${!ten && cg ? `<span class="an">${esc((cg.find(c => c[0] === mau) || [])[1] || '')}: </span>` : ''}${esc(so)}</b></div>`).join('')}`;
+    }).join('')}${p.tong ? veKhoi({l: 'tong', ...p.tong}) : ''}`;
+  }).join('')}${k.chu ? `<p class="hs-chu">${esc(k.chu)}</p>` : ''}</figure>`;
+}
+
 /* hồ sơ dự án */
 const bb = $('#bb');
 function moBienBan(id) {
@@ -2366,12 +2510,11 @@ function moBienBan(id) {
       <div><dt>${UI.vai_tro}</dt><dd>${esc(d.vai_tro)}</dd></div>
     </dl>
     <h3>${UI.m1}</h3><p>${esc(d.boi_canh)}</p>
-    <h3>${UI.m2}</h3><ul>${d.chan_doan.map(c => `<li><span class="the-n ${c[0]}">${c[0] === 'kiem' ? UI.kiem : UI.suy}</span>${esc(c[1])}</li>`).join('')}</ul>
+    <h3>${UI.m2}</h3><ul>${d.chan_doan.map(c => `<li><span class="the-n ${c[0]}">${c[0] === 'kiem' ? UI.kiem : UI.suy}</span>${esc(c[1])}${c[2] ? veKhoi(c[2]) : ''}</li>`).join('')}</ul>
     <h3>${UI.m3}</h3><ol>${d.lam.map(l => `<li>${esc(l)}</li>`).join('')}</ol>
     <h3>${UI.m4}</h3>
-    <table><thead><tr><th>${d.bang_dau ? esc(d.bang_dau) : UI.chi_so}</th><th class="n">${d.bang_cot ? esc(d.bang_cot[0]) : UI.truoc}</th><th class="n">${d.bang_cot ? esc(d.bang_cot[1]) : UI.sau}</th></tr></thead>
-    <tbody>${d.bang.map(r => { const mx = Math.max(r[3] || 0, r[4] || 0) || 1; return `<tr><td>${esc(r[0])}${r[3] != null ? `<div class="ts" aria-hidden="true"><i class="t" style="--w:${(r[3] / mx * 100).toFixed(0)}%"></i><i class="s" style="--w:${(r[4] / mx * 100).toFixed(0)}%"></i></div>` : ''}</td><td class="n" data-nhan="${d.bang_cot ? esc(d.bang_cot[0]) : UI.truoc}">${esc(r[1])}</td><td class="n tot" data-nhan="${d.bang_cot ? esc(d.bang_cot[1]) : UI.sau}">${esc(r[2])}</td></tr>`; }).join('')}</tbody></table>
-    ${d.bang.some(r => r[3] != null) ? `<div class="chu-thich" aria-hidden="true"><span>${d.bang_cot ? esc(d.bang_cot[0]) : UI.truoc}</span><span>${d.bang_cot ? esc(d.bang_cot[1]) : UI.sau}</span></div>` : ''}
+    ${d.kq ? d.kq.map(veKhoi).join('') : `<table><thead><tr><th>${UI.chi_so}</th><th class="n">${esc(d.bang_cot[0])}</th><th class="n">${esc(d.bang_cot[1])}</th></tr></thead>
+    <tbody>${d.bang.map(r => `<tr><td>${esc(r[0])}</td><td class="n" data-nhan="${esc(d.bang_cot[0])}">${esc(r[1])}</td><td class="n tot" data-nhan="${esc(d.bang_cot[1])}">${esc(r[2])}</td></tr>`).join('')}</tbody></table>`}
     ${d.ghi_chu ? `<p style="margin-top:12px;font:400 14px/1.6 var(--f-so);color:var(--xam)">${esc(d.ghi_chu)}</p>` : ''}
     <h3>${UI.m5}</h3><p>${esc(d.bai_hoc)}</p>
     ${d.gia_dinh ? `<p class="mau-ghi">${UI.ban_nhap}</p>` : ''}
@@ -2379,7 +2522,6 @@ function moBienBan(id) {
   if (!bb.open) bb.showModal();
   $('.to', bb).scrollTop = 0;
   $('#bb-ten').focus();
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#bb .ts').forEach(t => t.classList.add('chay'))));
   doiLienKet($('#bb-noi-dung'));
 }
 function dongBienBan() { if (bb.open) bb.close(); }
