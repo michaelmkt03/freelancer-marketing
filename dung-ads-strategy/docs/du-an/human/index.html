@@ -1993,7 +1993,7 @@ en: {
       chan_doan: [
         ["kiem", "The awareness flight, 1 to 21 Jun 2026, ran at a VND 27,868 CPM and a frequency of 1.25."],
         ["kiem", "From 30 Jul to 28 Aug 2026, message ads ran on two ad accounts. Most people asked the price and went quiet, and almost nobody came to the clinic."],
-        ["kiem", "The ads led with a lower eyelid surgery price than 3 large clinics were advertising (checked in the Meta Ad Library on 5 Sep 2026).",
+        ["kiem", "The ads led with a lower price for eyelid surgery than 3 large clinics were advertising (checked in the Meta Ad Library on 5 Sep 2026).",
           {l: "thanh", td: "Eyelid surgery price in ads", phan: [{nhom: [{h: [[4, "VND 4M", "b", "CORA, old ads"], [7.2, "VND 7.2M", "a", "Large clinic A"], [10, "VND 10M", "a", "Large clinic B"], [12, "VND 12M", "a", "Large clinic C"]]}]}]}],
         ["suy",  "A price well below the market draws bargain hunters and makes people weighing surgery worry about safety. Booking numbers after the new plan are needed to confirm this."]
       ],
@@ -2089,6 +2089,7 @@ vi: {
   ],
   lenh_rong: ["Chưa có dự án khớp", "Nhắn mình, có thể mình đã làm việc tương tự"],
   f_thieu: "Bạn điền giúp mình tên và thương hiệu nhé.", f_da_mo: "Đã mở bản nháp trong Gmail, bạn xem lại rồi bấm gửi. Nếu không thấy, nhắn mình qua Zalo.",
+  f_ghi_cam_ung: "Ứng dụng email trên máy sẽ mở một bản nháp đã điền sẵn, bạn xem lại rồi mới bấm gửi.", f_da_mo_cam_ung: "Bạn xem lại bản nháp trong ứng dụng email rồi bấm gửi. Nếu ứng dụng không mở, nhắn mình qua Zalo.",
   f_chu_de: "Nhờ xem phễu: ", f_nhan: ["Tên", "Thương hiệu", "Ngành", "Vấn đề", "Dịch vụ quan tâm"],
   chip_svl: "Doanh thu web 3 khách sạn Silverland Bến Thành, Sakyo, Jolie theo ngày đặt: năm 2025 đạt 20,59 tỷ, tăng 56,5% so với 13,15 tỷ năm 2024. Tháng 1 đến 10/2026 đạt 22,17 tỷ, tăng 35,1% so với cùng kỳ", chip_da: "4 dự án freelance",
   doi_ngu: {href: '?lang=en', text: 'EN', lang: 'en', aria: 'Switch to English'}
@@ -2126,6 +2127,7 @@ en: {
   ],
   lenh_rong: ["No matching project", "Message me, I may have done something similar"],
   f_thieu: "Please add your name and brand.", f_da_mo: "Your draft should now be open in Gmail. Check it, then send. If not, message me on Zalo.",
+  f_ghi_cam_ung: "Your email app opens a pre-filled draft, so you can check it before you send.", f_da_mo_cam_ung: "Check the draft in your email app, then send. If no app opened, message me on Zalo.",
   f_chu_de: "Funnel review request: ", f_nhan: ["Name", "Brand", "Industry", "Problem", "Service"],
   chip_svl: "Direct web revenue of 3 Silverland hotels (Bến Thành, Sakyo, Jolie) by booking date: VND 20.59B in 2025, up 56.5% from VND 13.15B in 2024. VND 22.17B in Jan to Oct 2026, up 35.1% year on year", chip_da: "4 freelance projects",
   doi_ngu: {href: '?', text: 'VI', lang: 'vi', aria: 'Chuyển sang tiếng Việt'},
@@ -2202,6 +2204,9 @@ if (LANG === 'en') {
   document.querySelectorAll('[data-t-alt]').forEach(el => el.setAttribute('alt', UI[el.dataset.tAlt]));
   $('#f-vd').placeholder = UI.f_vd_goi_y;
 }
+/* máy cảm ứng soạn thư bằng ứng dụng email (Gmail bản web đòi đăng nhập Google), dòng ghi dưới nút đổi theo */
+const CAM_UNG = matchMedia('(pointer: coarse)').matches;
+if (CAM_UNG) $('#form-ghi').textContent = UI.f_ghi_cam_ung;
 const capNhatNgu = () => { const d = UI.doi_ngu, a = $('#doi-ngu'); a.href = BUILT ? duongDan(docDuongDan(), d.lang) : (d.href === '?' ? location.pathname : d.href) + location.hash; };
 { const d = UI.doi_ngu, a = $('#doi-ngu'); capNhatNgu(); a.textContent = d.text; a.lang = d.lang; a.hreflang = d.lang; a.setAttribute('aria-label', d.aria); }
 const chipSvl = `<a class="chip-so" href="#/silverland" title="${esc(UI.chip_svl)}"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="2" y="5.8" width="7" height="10.2" rx="1" fill="#9AA1AA"/><rect x="13" y="0" width="7" height="16" rx="1" fill="#2E4BFF"/></svg><span class="tang">+${so('56.5')}%</span></a>`;
@@ -2812,12 +2817,17 @@ addEventListener('beforeprint', () => document.querySelectorAll('.hien, .quet, .
   dl.addEventListener('click', e => { if (e.target === dl) dl.close(); });
 })();
 
-/* form: mở Gmail soạn sẵn, không cần máy chủ */
+/* form: soạn email sẵn, không cần máy chủ. Máy cảm ứng mở ứng dụng email, máy tính mở Gmail */
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target), n = UI.f_nhan;
   if (!f.get('ten') || !f.get('thuong_hieu')) { $('#form-ghi').textContent = UI.f_thieu; return; }
   const body = `${n[0]}: ${f.get('ten')}\n${n[1]}: ${f.get('thuong_hieu')}\n${n[2]}: ${f.get('nganh')}\n${n[4]}: ${f.get('dich_vu')}\n${n[3]}: ${f.get('van_de')}`;
+  if (CAM_UNG) {
+    location.href = `mailto:${DATA.email}?subject=${encodeURIComponent(UI.f_chu_de + f.get('thuong_hieu'))}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+    $('#form-ghi').textContent = UI.f_da_mo_cam_ung;
+    return;
+  }
   const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DATA.email)}&su=${encodeURIComponent(UI.f_chu_de + f.get('thuong_hieu'))}&body=${encodeURIComponent(body)}`;
   const tab = window.open(url, '_blank');
   if (tab) tab.opener = null; else location.href = url;
