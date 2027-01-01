@@ -94,8 +94,7 @@ img{max-width:100%}
 .mo-duoi{display:grid;gap:26px;max-width:34rem;margin-top:30px}
 .mo-duoi p{margin:0;font-size:clamp(18px,1.5vw,21px);color:#C9CED6}
 .mo-nut{display:flex;gap:12px;flex-wrap:wrap}
-/* 3 nút nằm trong cột chữ để không đè phễu và chú thích. Điện thoại thì nút chính rộng hết hàng, chữ được xuống 2 dòng */
-@media (max-width:480px){.mo-nut .dac{width:100%;justify-content:center;text-align:center;line-height:1.4;padding-block:14px}}
+/* 2 nút nằm trong cột chữ để không đè phễu và chú thích */
 .nut{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--f-so);text-decoration:none;padding:17px 22px;border-radius:999px;border:1.5px solid currentColor;transition:transform .2s,background .2s,color .2s;cursor:pointer;background:none;color:inherit}
 .nut:hover{transform:translateY(-2px)}
 .nut.dac{background:var(--nhan);border-color:var(--nhan);color:var(--tren-nhan)}
@@ -154,6 +153,7 @@ body[data-xem] .da{padding-top:clamp(80px,12vw,150px)}
 .bl-nhan{display:flex;flex-direction:column;max-width:66%}
 .bl-nhan small{font-size:11px;color:var(--xam);line-height:1.4}
 .bl-cham{flex:1;border-bottom:1.5px dotted rgba(14,17,22,.45);margin-bottom:.45em;min-width:12px}
+@media (max-width:360px){.bl-dong li{gap:6px}.bl-cham{min-width:4px}}   /* màn 320: chữ "pharmaceuticals" không đẩy dòng tràn */
 .bl-dong b,.bl-tong b{font:850 clamp(2rem,3vw,2.6rem)/.9 var(--f-tieu);font-stretch:73%;letter-spacing:.004em;white-space:nowrap;padding-top:.06em}
 .bl-dong b em{font:italic 400 15px/1 var(--f-van);letter-spacing:0;color:var(--nhan)}
 .bl-tong{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0;padding:16px 0 4px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:12px;border-bottom:3px double rgba(14,17,22,.55);padding-bottom:12px}
@@ -491,6 +491,7 @@ footer.ft::after{content:"";position:absolute;left:50%;top:0;width:38px;height:3
 .ke-ma{margin-top:16px;height:34px;background:repeating-linear-gradient(90deg,var(--giay) 0 2px,transparent 2px 5px,var(--giay) 5px 6px,transparent 6px 10px);opacity:.75}
 .toi-chu .lon{font:400 clamp(26px,2.7vw,36px)/1.32 var(--f-van);margin:0 0 28px;letter-spacing:-.01em}
 .toi-chu .lon b{font-weight:600;background:linear-gradient(transparent 62%,rgba(46,75,255,.2) 62%)}
+.toi-chu .lon .giu-o{white-space:nowrap}   /* ô số đi liền chữ đứng trước và dấu câu sau nó */
 .toi-chu p{max-width:40em}
 .chot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
 .chot li{font:500 13px/1 var(--f-so);border:1.5px solid var(--muc);padding:10px 14px;border-radius:999px}
@@ -1030,8 +1031,8 @@ p,li,dd{text-wrap:pretty}
     <nav aria-label="Mục chính" data-t-aria="nav_aria">
       <a href="#dau-trang" data-t="nav0">Trang chủ</a>
       <a href="#toi" data-t="nav1">Giới thiệu</a>
-      <a href="#dich-vu" data-t="nav5">Gói dịch vụ</a>
       <a href="#du-an" data-t="nav2">Dự án</a>
+      <a href="#dich-vu" data-t="nav5">Gói dịch vụ</a>
       <a href="#cach-lam" data-t="nav3">Cách làm</a>
       <a href="#lien-he" data-t="nav4">Liên hệ</a>
     </nav>
@@ -1041,8 +1042,8 @@ p,li,dd{text-wrap:pretty}
 </header>
 
 <nav class="thanh-duoi" aria-label="Điều hướng nhanh" data-t-aria="thanh_duoi_aria">
-  <a href="#dich-vu" data-t="nav5_ngan">Dịch vụ</a>
   <a href="#du-an" data-t="nav2">Dự án</a>
+  <a href="#dich-vu" data-t="nav5_ngan">Dịch vụ</a>
   <a href="#cach-lam" data-t="nav3">Cách làm</a>
   <a class="td-lienhe" href="#lien-he" data-t="nav4">Liên hệ</a>
 </nav>
@@ -1056,7 +1057,6 @@ p,li,dd{text-wrap:pretty}
     <div class="mo-duoi">
       <p data-t="mo_dan">Mình là Dũng. Mình giúp các doanh nghiệp dịch vụ biết kênh quảng cáo nào mang về khách. Mình đối chiếu số liệu quảng cáo với lượt đăng ký, lịch hẹn hoặc đơn đặt phòng để tìm ra việc nên sửa trước khi bạn chi thêm.</p>
       <div class="mo-nut">
-        <a class="nut dac" href="#lien-he"><span data-t="mo_nut0">Gửi fanpage để được góp ý miễn phí</span> <span aria-hidden="true">→</span></a>
         <a class="nut" href="#du-an"><span data-t="mo_nut1">Xem 5 dự án</span> <span aria-hidden="true">→</span></a>
         <a class="nut" href="#dich-vu" data-t="mo_nut2">Xem dịch vụ</a>
       </div>
@@ -1101,7 +1101,7 @@ p,li,dd{text-wrap:pretty}
       </figure>
 
       <div class="toi-chu hien">
-        <p class="lon" data-t="lon">Mình làm Digital &amp; Performance Marketing từ cuối 2021. Hiện mình phụ trách Google Ads, SEO và GEO (hiển thị trên AI) cho chuỗi khách sạn ở Quận 1 của <b>Silverland Hospitality</b> {{CHIP_SVL}}. Ngoài giờ, mình nhận thêm dự án freelance trong các ngành <b>thẩm mỹ, làm đẹp, nha khoa và sự kiện</b> {{CHIP_DA}}.</p>
+        <p class="lon" data-t="lon">Mình làm Digital &amp; Performance Marketing từ cuối 2021. Hiện mình phụ trách Google Ads, SEO và GEO (hiển thị trên AI) cho chuỗi khách sạn ở Quận 1 của <b>Silverland </b><span class="giu-o"><b>Hospitality</b> {{CHIP_SVL}}.</span> Ngoài giờ, mình nhận thêm dự án freelance trong các ngành <b>thẩm mỹ, làm đẹp, nha khoa và </b><span class="giu-o"><b>sự kiện</b> {{CHIP_DA}}.</span></p>
         <p data-t="toi_p2">Khách tìm đến mình thường gặp chung một chuyện: quảng cáo vẫn tiêu tiền nhưng không ra khách. Ở các dự án mình đã làm, tiền hay mất ở bước sau quảng cáo: tin nhắn không thành lịch hẹn, lịch hẹn không thành khách đến.</p>
         <ul class="chot" id="ds-chot"></ul>
         <figure class="pheu hien" id="pheu"></figure>
@@ -1133,10 +1133,24 @@ p,li,dd{text-wrap:pretty}
   </div>
 </section>
 
-<!-- 02 DỊCH VỤ -->
+<!-- 02 DỰ ÁN -->
+<section class="muc da" id="du-an" data-trang="du-an" aria-labelledby="h-da">
+  <div class="wrap">
+    <div class="muc-dau hien"><span class="muc-so">02 / 05</span><h1 id="h-da" data-t="h_da">5 dự án, <em>xếp theo bước khách rơi</em></h1></div>
+    <div class="da-luoi">
+      <aside class="phieu-dinh" aria-hidden="true">
+        <svg id="svg-phieu" viewBox="0 0 300 470"></svg>
+        <p class="phieu-ghi" id="phieu-ghi" data-t="phieu_ghi">Cuộn xuống để xem mỗi dự án nằm ở bước nào.</p>
+      </aside>
+      <div class="ds-duan" id="ds-duan"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DỊCH VỤ -->
 <section class="muc dv-trang" id="dich-vu" data-trang="dich-vu" aria-labelledby="h-dv">
   <div class="wrap">
-    <div class="muc-dau hien"><span class="muc-so">02 / 05</span><h2 id="h-dv" data-t="h_dv">Gói dịch vụ <em>từ cơ bản tới nâng cao</em></h2></div>
+    <div class="muc-dau hien"><span class="muc-so">03 / 05</span><h2 id="h-dv" data-t="h_dv">Gói dịch vụ <em>từ cơ bản tới nâng cao</em></h2></div>
     <p class="dv-dan hien" data-t="dv_dan">Chọn dịch vụ, kéo tới mức bạn cần: ngân sách quảng cáo hoặc số bài mỗi tháng. Gói phù hợp hiện ra ngay. Meta Ads và Google Ads có phí theo ngân sách, dịch vụ khác báo giá theo phạm vi.</p>
     <h2 class="dv-h" id="dv-goi" data-t="dv_h1">Gói theo tháng</h2>
     <a class="chua-ro" id="chua-ro" href="#lien-he" data-t="chua_ro_lk">Chưa rõ nên chọn dịch vụ nào? <b>Gửi tình hình, mình gợi ý gói</b> <span aria-hidden="true">→</span></a>
@@ -1154,21 +1168,7 @@ p,li,dd{text-wrap:pretty}
   </div>
 </section>
 
-<!-- 04 DỰ ÁN -->
-<section class="muc da" id="du-an" data-trang="du-an" aria-labelledby="h-da">
-  <div class="wrap">
-    <div class="muc-dau hien"><span class="muc-so">03 / 05</span><h1 id="h-da" data-t="h_da">5 dự án, <em>xếp theo bước khách rơi</em></h1></div>
-    <div class="da-luoi">
-      <aside class="phieu-dinh" aria-hidden="true">
-        <svg id="svg-phieu" viewBox="0 0 300 470"></svg>
-        <p class="phieu-ghi" id="phieu-ghi" data-t="phieu_ghi">Cuộn xuống để xem mỗi dự án nằm ở bước nào.</p>
-      </aside>
-      <div class="ds-duan" id="ds-duan"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 CÁCH LÀM -->
+<!-- 04 CÁCH LÀM -->
 <section class="muc" id="cach-lam" data-trang="cach-lam" aria-labelledby="h-cl">
   <div class="wrap">
     <div class="muc-dau hien"><span class="muc-so">04 / 05</span><h2 id="h-cl" data-t="h_cl">4 bước trong <em>30 ngày đầu</em></h2></div>
@@ -1177,7 +1177,7 @@ p,li,dd{text-wrap:pretty}
   </div>
 </section>
 
-<!-- 06 LIÊN HỆ -->
+<!-- 05 LIÊN HỆ -->
 <section class="muc lh" id="lien-he" data-trang="lien-he" aria-labelledby="h-lh">
   <div class="wrap">
     <div class="muc-dau"><span class="muc-so">05 / 05</span><h2 id="h-lh" data-t="h_lh">Khách của bạn đang rơi ở bước nào?</h2></div>
@@ -1293,7 +1293,7 @@ vi: {
     {nhan: "Kinh nghiệm marketing", phu: "digital và performance, từ cuối 2021", so: "4+", don: "năm"},
     {nhan: "Dự án đã triển khai", so: "10+", don: ""},
     {nhan: "Ngân sách quảng cáo đã quản lý", so: "7", don: "tỷ đồng"},
-    {nhan: "Ngành đã làm", phu: "thẩm mỹ, làm đẹp, nha khoa, sự kiện, khách sạn", so: "5", don: "ngành"}
+    {nhan: "Ngành đã làm", phu: "thẩm mỹ, làm đẹp, nha khoa, dược, sự kiện, khách sạn", so: "6", don: "ngành"}
   ],
   bien_lai: {ten: "DŨNG DIGITAL", noi: "TP.HCM", phieu: "PHIẾU TỔNG QUAN SỐ 0001", hua: "Mục tiêu cuối", tong: "Doanh thu", chu: "Mỗi đồng quảng cáo được theo tới lượt khách đến và doanh thu thật, không dừng ở lượt click hay tin nhắn.", cuoi: "Giữ phiếu này để đối chiếu"},
   thuong_hieu_khac: [{ten: "K-Jin", nganh: "Thẩm mỹ"}, {ten: "Spa Tấm Ơi", nganh: "Làm đẹp"}],
@@ -1307,7 +1307,7 @@ vi: {
     {cot: "Full-time", muc: [
       {tg: "11/2021 đến 08/2022", ten: "HTP Pharma, ngành dược", mo: "Quảng cáo Meta, TikTok, sàn thương mại điện tử"},
       {tg: "05/2023 đến 09/2024", ten: "Nha khoa Việt Mỹ", mo: "Quảng cáo Meta, Google, TikTok; fanpage, website, Zalo OA"},
-      {tg: "11/2024 đến nay", ten: "Silverland Hospitality", mo: "Google Ads, SEO, GEO cho 3 khách sạn. Doanh thu đặt phòng trên web năm 2025 tăng 56,5% so với 2024, kết quả cả team.", nay: true}
+      {tg: "11/2024 đến nay", ten: "Silverland Hospitality", nhan: "MVP năm 2025", mo: "Google Ads, SEO, GEO cho 3 khách sạn. Doanh thu đặt phòng trên web năm 2025 tăng 56,5% so với 2024, 10 tháng đầu 2026 tăng 35,1% so với cùng kỳ 2025.", nay: true}
     ]},
     {cot: "Freelance", muc: [
       {tg: "2023", ten: "Spa và thẩm mỹ", mo: "Nhận dự án ở TP.HCM"},
@@ -1382,8 +1382,8 @@ vi: {
 
   loi_tat: [
     {dich: "toi",      ten: "Giới thiệu", mo: "Mình là ai, quá trình làm việc, công cụ dùng hằng ngày."},
-    {dich: "dich-vu",  ten: "Gói dịch vụ", mo: "Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website, chia theo gói tháng. Website bán hàng và nội dung thương hiệu làm theo dự án."},
     {dich: "du-an",    ten: "Dự án",      mo: "5 dự án có số liệu, xếp theo bước khách rơi khỏi phễu."},
+    {dich: "dich-vu",  ten: "Gói dịch vụ", mo: "Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website, chia theo gói tháng. Website bán hàng và nội dung thương hiệu làm theo dự án."},
     {dich: "cach-lam", ten: "Cách làm",   mo: "4 bước trong 30 ngày đầu."},
     {dich: "lien-he",  ten: "Liên hệ",    mo: "Trả lời trong 24 giờ, kèm nhận xét đầu tiên về phễu."}
   ],
@@ -1612,7 +1612,7 @@ vi: {
           {l: "thanh", td: "Giá cắt mí trong quảng cáo", phan: [{nhom: [{h: [[4, "4 triệu", "b", "CORA, quảng cáo cũ"], [7.2, "7,2 triệu", "a", "Phòng khám lớn A"], [10, "10 triệu", "a", "Phòng khám lớn B"], [12, "12 triệu", "a", "Phòng khám lớn C"]]}]}]}],
         ["suy",  "Giá thấp hơn mặt bằng kéo về người đi so giá, và khiến khách đang cân nhắc phẫu thuật lo về độ an toàn. Cần số lịch hẹn sau kế hoạch mới để kiểm chứng."]
       ],
-      lam: ["Dựng bảng theo dõi phễu 7 bước cho phòng khám: tin nhắn, lead đủ điều kiện, lịch hẹn, đến khám, ca chốt, doanh thu, ghép với chi phí từng chiến dịch.",
+      lam: ["Dựng bảng theo dõi phễu 6 bước cho phòng khám: tin nhắn, lead đủ điều kiện, lịch hẹn, đến khám, ca chốt, doanh thu, ghép với chi phí từng chiến dịch.",
             "Xem quảng cáo đang chạy của 11 phòng khám và bệnh viện thẩm mỹ ở TP.HCM, rồi đổi thông điệp: dẫn bằng giấy phép, bác sĩ và giá trọn gói thay vì giá rẻ.",
             "Lập kế hoạch 30 ngày với 18 triệu đồng (15 triệu quảng cáo, 3 triệu quay video), dồn hết vào cắt mí, bán buổi thăm khám 20 phút miễn phí thay vì bán ca mổ qua tin nhắn."],
       minh_hoa: {loai: "cot", tieu_de: "GIÁ CẮT MÍ TRONG QUẢNG CÁO, 05/09/2026", cot: ["GIÁ"],
@@ -1678,7 +1678,7 @@ en: {
     {nhan: "Years in marketing", phu: "digital and performance, since late 2021", so: "4+", don: "years"},
     {nhan: "Projects delivered", so: "10+", don: ""},
     {nhan: "Ad spend managed", so: "7", don: "billion VND"},
-    {nhan: "Industries", phu: "aesthetics, beauty, dental, events, hotels", so: "5", don: "industries"}
+    {nhan: "Industries", phu: "aesthetics, beauty, dental, pharmaceuticals, events, hotels", so: "6", don: "industries"}
   ],
   bien_lai: {ten: "DŨNG DIGITAL", noi: "HO CHI MINH CITY", phieu: "OVERVIEW RECEIPT NO. 0001", hua: "End goal", tong: "Revenue", chu: "Every ad is tracked through to real customer visits and revenue, not just clicks or messages.", cuoi: "Keep this receipt to check later"},
   thuong_hieu_khac: [{ten: "K-Jin", nganh: "Aesthetics"}, {ten: "Spa Tấm Ơi", nganh: "Beauty"}],
@@ -1692,7 +1692,7 @@ en: {
     {cot: "Full-time", muc: [
       {tg: "Nov 2021 to Aug 2022", ten: "HTP Pharma, pharmaceuticals", mo: "Meta and TikTok ads, e-commerce marketplaces"},
       {tg: "May 2023 to Sep 2024", ten: "Nha khoa Việt Mỹ", mo: "Meta, Google and TikTok ads; Facebook page, website, Zalo OA"},
-      {tg: "Nov 2024 to present", ten: "Silverland Hospitality", mo: "Google Ads, SEO and GEO for 3 hotels. Web booking revenue in 2025 up 56.5% on 2024, a result of the whole team.", nay: true}
+      {tg: "Nov 2024 to present", ten: "Silverland Hospitality", nhan: "MVP of the Year 2025", mo: "Google Ads, SEO and GEO for 3 hotels. Web booking revenue up 56.5% in 2025 on 2024, and 35.1% year on year in Jan to Oct 2026.", nay: true}
     ]},
     {cot: "Freelance", muc: [
       {tg: "2023", ten: "Spas and aesthetic clinics", mo: "Projects in Ho Chi Minh City"},
@@ -1767,8 +1767,8 @@ en: {
 
   loi_tat: [
     {dich: "toi",      ten: "About",    mo: "Who I am, my career so far, the tools I use every day."},
-    {dich: "dich-vu",  ten: "Services", mo: "Meta Ads, Google Ads, SEO and GEO, page and site care, in monthly plans. Sales websites and brand content as projects."},
     {dich: "du-an",    ten: "Work",     mo: "5 projects with real numbers, ordered by where customers dropped off."},
+    {dich: "dich-vu",  ten: "Services", mo: "Meta Ads, Google Ads, SEO and GEO, page and site care, in monthly plans. Sales websites and brand content as projects."},
     {dich: "cach-lam", ten: "Process",  mo: "4 steps in the first 30 days."},
     {dich: "lien-he",  ten: "Contact",  mo: "A reply within 24 hours, with a first take on your funnel."}
   ],
@@ -1997,7 +1997,7 @@ en: {
           {l: "thanh", td: "Eyelid surgery price in ads", phan: [{nhom: [{h: [[4, "VND 4M", "b", "CORA, old ads"], [7.2, "VND 7.2M", "a", "Large clinic A"], [10, "VND 10M", "a", "Large clinic B"], [12, "VND 12M", "a", "Large clinic C"]]}]}]}],
         ["suy",  "A price well below the market draws bargain hunters and makes people weighing surgery worry about safety. Booking numbers after the new plan are needed to confirm this."]
       ],
-      lam: ["Built a 7-step funnel tracker for the clinic: messages, qualified leads, bookings, visits, closed cases, revenue, matched to the cost of each campaign.",
+      lam: ["Built a 6-step funnel tracker for the clinic: messages, qualified leads, bookings, visits, closed cases, revenue, matched to the cost of each campaign.",
             "Reviewed the live ads of 11 aesthetic clinics and hospitals in Ho Chi Minh City, then changed the message: lead with the licence, the doctor and an all-in price instead of a low price.",
             "Wrote a 30-day plan on VND 18 million (VND 15 million ads, VND 3 million video), all on eyelid surgery, selling a free 20-minute consultation instead of selling surgery in the inbox."],
       minh_hoa: {loai: "cot", tieu_de: "EYELID SURGERY PRICE IN ADS, 5 SEP 2026", cot: ["PRICE"],
@@ -2076,13 +2076,13 @@ vi: {
   cta_bb: "Khách của bạn cũng rơi ở bước này? Nhắn mình →",
   tuan: "T", ctr_aria: (a, b, c) => `CTR giảm từ ${a}% xuống ${b}% rồi tăng lên ${c}%`,
   roas_aria: (a, b, c) => `ROAS báo cáo ${a}, trong đó ${b} là thật và ${c} do đếm trùng`,
-  muc: {'toi': '01 Giới thiệu', 'dich-vu': '02 Gói dịch vụ', 'du-lieu': '02 Gói dịch vụ', 'du-an': '03 Dự án', 'cach-lam': '04 Cách làm', 'lien-he': '05 Liên hệ'}, mo_dau: '00 Trang chủ',
+  muc: {'toi': '01 Giới thiệu', 'du-an': '02 Dự án', 'dich-vu': '03 Gói dịch vụ', 'du-lieu': '03 Gói dịch vụ', 'cach-lam': '04 Cách làm', 'lien-he': '05 Liên hệ'}, mo_dau: '00 Trang chủ',
   ten_trang: {'toi': 'Giới thiệu', 'dich-vu': 'Gói dịch vụ', 'du-an': 'Dự án', 'cach-lam': 'Cách làm', 'lien-he': 'Liên hệ'}, tiep: 'Trang tiếp theo',
   phan_minh: 'Phần mình làm', tang_cuoi: 'Khách đã thanh toán', phieu_ti: ti => `${ti}% NGƯỜI XEM ĐÃ THANH TOÁN`, phieu_ti_gon: ti => `${ti}% ĐÃ THANH TOÁN · CHẠM VÀO PHỄU ĐỂ SỬA`,
   lenh_goi_y: "Gõ ngành, thương hiệu hoặc vấn đề: lead, nha khoa, ROAS", lenh_aria: "Tìm dự án hoặc mục",
   lenh_muc: [
     {ten: 'Giới thiệu', mo: 'Mình là ai, quá trình làm việc, công cụ', the: 'Trang 01', href: '#toi', tim: 'gioi thieu toi la ai kinh nghiem qua trinh cong cu'},
-    {ten: 'Gói dịch vụ', mo: 'Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website, kéo để xem gói', the: 'Trang 02', href: '#dich-vu', tim: 'dich vu goi bang gia phi ngan sach tracking quang cao meta google seo geo dashboard cham soc fanpage website content viet bai thiet ke anh hashtag'},
+    {ten: 'Gói dịch vụ', mo: 'Meta Ads, Google Ads, SEO và GEO, chăm sóc fanpage và website, kéo để xem gói', the: 'Trang 03', href: '#dich-vu', tim: 'dich vu goi bang gia phi ngan sach tracking quang cao meta google seo geo dashboard cham soc fanpage website content viet bai thiet ke anh hashtag'},
     {ten: 'Phân tích dữ liệu', mo: 'Dashboard mẫu theo ngành, trong Gói dịch vụ', the: 'Dịch vụ', href: '#du-lieu', tim: 'du lieu phan tich data analyst dashboard bao cao power bi looker khach san tham my ban le nha hang'},
     {ten: 'Cách làm', mo: '4 bước trong 30 ngày đầu', the: 'Trang 04', href: '#cach-lam', tim: 'cach lam quy trinh chan doan bao cao mat khach nguon khach 30 ngay'},
     {ten: 'Liên hệ', mo: 'Zalo, điện thoại, email, LinkedIn, Facebook', the: 'Trang 05', href: '#lien-he', tim: 'lien he zalo email dien thoai linkedin facebook form'}
@@ -2113,13 +2113,13 @@ en: {
   cta_bb: "Losing customers at this step too? Message me →",
   tuan: "W", ctr_aria: (a, b, c) => `CTR fell from ${a}% to ${b}%, then rose to ${c}%`,
   roas_aria: (a, b, c) => `Reported ROAS ${a}, of which ${b} is real and ${c} is double-counted`,
-  muc: {'toi': '01 About', 'dich-vu': '02 Services', 'du-lieu': '02 Services', 'du-an': '03 Work', 'cach-lam': '04 Process', 'lien-he': '05 Contact'}, mo_dau: '00 Home',
+  muc: {'toi': '01 About', 'du-an': '02 Work', 'dich-vu': '03 Services', 'du-lieu': '03 Services', 'cach-lam': '04 Process', 'lien-he': '05 Contact'}, mo_dau: '00 Home',
   ten_trang: {'toi': 'About', 'dich-vu': 'Services', 'du-an': 'Work', 'cach-lam': 'Process', 'lien-he': 'Contact'}, tiep: 'Next page',
   phan_minh: 'My part', tang_cuoi: 'Paying customers', phieu_ti: ti => `${ti}% OF VIEWERS PAID`, phieu_ti_gon: ti => `${ti}% PAID · TAP THE FUNNEL TO FIX A STEP`,
   lenh_goi_y: "Type an industry, brand or problem: lead, dental, ROAS", lenh_aria: "Search projects and sections",
   lenh_muc: [
     {ten: 'About', mo: 'Who I am, career so far, tools', the: 'Page 01', href: '#toi', tim: 'about me experience career tools'},
-    {ten: 'Services', mo: 'Meta Ads, Google Ads, SEO and GEO, page and site care, drag to see the plan', the: 'Page 02', href: '#dich-vu', tim: 'services package pricing price fee budget tracking ads meta google seo geo dashboard page care fanpage website content posts design hashtag'},
+    {ten: 'Services', mo: 'Meta Ads, Google Ads, SEO and GEO, page and site care, drag to see the plan', the: 'Page 03', href: '#dich-vu', tim: 'services package pricing price fee budget tracking ads meta google seo geo dashboard page care fanpage website content posts design hashtag'},
     {ten: 'Data analysis', mo: 'Sample industry dashboards, under Services', the: 'Service', href: '#du-lieu', tim: 'data analyst analysis dashboard report power bi looker hotel aesthetics retail restaurant'},
     {ten: 'Process', mo: '4 steps in the first 30 days', the: 'Page 04', href: '#cach-lam', tim: 'process how i work diagnose report lose customers source budget 30 days'},
     {ten: 'Contact', mo: 'Zalo, phone, email, LinkedIn, Facebook', the: 'Page 05', href: '#lien-he', tim: 'contact zalo email phone linkedin facebook form'}
@@ -2146,7 +2146,7 @@ en: {
   mo_ghi_aria: "Try fixing the simulated funnel", mo_ghi: "Simulation: grey dots are people leaving the funnel. Click the funnel or fix a step:", dat_lai: "Reset",
   h_toi: "About me, <em>and what I've done</em>", the_aria: "Profile card", the_dau: "PROFILE", the_so: "NO. 0001",
   anh_alt: "Portrait of Đào Mạnh Dũng", the_ten: "Name", the_sinh: "Born", the_que: "Hometown", the_hoc: "Education", the_hoc_v: "University of Economics Ho Chi Minh City (UEH)", the_vai: "Role", the_noi: "Based in", the_noi_v: "Ho Chi Minh City", the_ngu: "Languages", the_ngu_v: "Vietnamese, English",
-  lon: "I have worked in digital and performance marketing since late 2021. I currently run Google Ads, SEO and GEO (AI search) for the District 1 hotels of <b>Silverland Hospitality</b> {{CHIP_SVL}}. Outside office hours, I also take on freelance projects in <b>aesthetics, beauty, dental and events</b> {{CHIP_DA}}.",
+  lon: "I have worked in digital and performance marketing since late 2021. I currently run Google Ads, SEO and GEO (AI search) for the District 1 hotels of <b>Silverland </b><span class=\"giu-o\"><b>Hospitality</b> {{CHIP_SVL}}.</span> Outside office hours, I also take on freelance projects in <b>aesthetics, beauty, dental and </b><span class=\"giu-o\"><b>events</b> {{CHIP_DA}}.</span>",
   toi_p2: "Most clients come to me with the same issue: the ads keep spending, but customers don't come. In the projects I have run, the money usually leaks after the ad: messages that never become bookings, bookings that never turn up.",
   h_nganh: "Industries and brands", h_th_khac: "Other brands I have worked with", h_qua_trinh: "Career so far", ds_tim: "quick search", h_ky_nang: "Skills", h_cong_cu: "Tools I use every day",
   h_da: "5 projects, <em>ordered by where customers dropped off</em>", phieu_ghi: "Scroll to see which step each project sits on.",
@@ -2563,7 +2563,7 @@ function dongBienBan() { if (bb.open) bb.close(); }
 function route() { apDung(hashSangDich(location.hash), false); }
 
 /* Mỗi mục menu là một trang riêng: chỉ hiện phần của trang đó, không cuộn cả site dài */
-const THU_TU = ['dau-trang', 'toi', 'dich-vu', 'du-an', 'cach-lam', 'lien-he'];
+const THU_TU = ['dau-trang', 'toi', 'du-an', 'dich-vu', 'cach-lam', 'lien-he'];
 /* trang Dữ liệu cũ đã gộp vào Gói dịch vụ: 'du-lieu' mở Gói dịch vụ rồi cuộn tới khối dữ liệu */
 const cuonDuLieu = () => requestAnimationFrame(() => { const e = $('#du-lieu'); if (e) e.scrollIntoView({block: 'start'}); });
 const links = [...document.querySelectorAll('.dau nav a, .thanh-duoi a')];
