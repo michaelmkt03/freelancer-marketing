@@ -840,7 +840,7 @@ td.tot{color:var(--nhan);font-weight:500}
 .duan.da-hien .mh-link .them{max-width:32ch}
 .mh-cot{display:grid;gap:10px;font:400 13px/1.3 var(--f-so);color:#D5DAE2}
 .mh-cot .h{display:grid;grid-template-columns:minmax(0,190px) repeat(var(--n),minmax(0,1fr));gap:14px;align-items:center}
-.mh-cot .dau span{font-size:11px;letter-spacing:.08em;color:#8A93A0}
+.mh-cot .cot-ten span{font-size:11px;letter-spacing:.08em;color:#8A93A0}
 .mh-cot .o{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 .mh-cot .c{height:10px;border-radius:3px;background:rgba(236,238,234,.08);overflow:hidden}
 .mh-cot .c i{display:block;height:100%;width:0;background:rgba(143,162,255,.4);border-radius:3px;transition:width 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.4s + var(--i) * .18s)}
@@ -849,7 +849,7 @@ td.tot{color:var(--nhan);font-weight:500}
 .duan.da-hien .mh-cot .c i{width:var(--w)}
 .mh-cot b{font-weight:500;color:#fff;min-width:6ch;text-align:right}
 .mh-chu{margin:4px 0 0;color:#9AA3AF;font:400 12px/1.5 var(--f-so)}
-@media (max-width:640px){.mh-cot .h{grid-template-columns:1fr;gap:6px}.mh-cot .dau{display:none}.mh-cot[style*="--n:2"] .o::before{content:attr(data-c);grid-column:1/-1;font-size:10px;letter-spacing:.08em;color:#8A93A0}}
+@media (max-width:640px){.mh-cot .h{grid-template-columns:1fr;gap:6px}.mh-cot .cot-ten{display:none}.mh-cot[style*="--n:2"] .o::before{content:attr(data-c);grid-column:1/-1;font-size:10px;letter-spacing:.08em;color:#8A93A0}}
 .mh-bao{display:grid;gap:8px;margin-top:14px;font:400 13px/1.3 var(--f-so);color:#D5DAE2}
 .mh-bao .h{display:grid;grid-template-columns:minmax(0,200px) 1fr 44px;gap:10px;align-items:center}
 .mh-bao .h:first-child{display:block}
@@ -2434,7 +2434,7 @@ function minhHoa(d) {
     than = `<div class="mh-chat">${cot(m.nhan_truoc, m.truoc, m.page_cu)}${cot(m.nhan_sau, m.sau, m.page_moi)}</div>`;
   } else if (m.loai === 'cot') {
     const ns = m.cot.length, mx = m.cot.map((_, k) => Math.max(...m.hang.map(h => h[1 + k][0])) || 1);
-    than = `<div class="mh-cot" style="--n:${ns}">${ns > 1 ? `<div class="h dau"><span></span>${m.cot.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+    than = `<div class="mh-cot" style="--n:${ns}">${ns > 1 ? `<div class="h cot-ten"><span></span>${m.cot.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
       ${m.hang.map((h, i) => `<div class="h${h[1 + ns] ? ' noi' : ''}" style="--i:${i}"><span class="ten">${esc(h[0])}</span>${m.cot.map((c, k) => `<span class="o" data-c="${esc(c)}"><span class="c"><i style="--w:${Math.max(1.5, h[1 + k][0] / mx[k] * 100).toFixed(1)}%"></i></span><b>${esc(h[1 + k][1])}</b></span>`).join('')}</div>`).join('')}
       ${m.chu ? `<p class="mh-chu">${esc(m.chu)}</p>` : ''}</div>`;
   } else if (m.loai === 'roas') {
